@@ -31,6 +31,9 @@ export const api = {
 };
 
 export function defaultPlatforms(p: Piece): ApproveBody['platforms'] {
+  // the planner's choice first (DepthMe slots name their platforms); carousels never go to YouTube
+  const own = (p.platforms || []).filter((x) => ['youtube', 'instagram', 'tiktok'].includes(x) && !(p.format === '4x5' && x === 'youtube'));
+  if (own.length) return own as ApproveBody['platforms'];
   if (p.format === '4x5') return ['instagram', 'tiktok'];
   if (p.format === '16x9') return ['youtube'];
   return (p.brand === 'depthme' ? ['instagram', 'tiktok'] : ['youtube', 'instagram', 'tiktok']) as ApproveBody['platforms'];

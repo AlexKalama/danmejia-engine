@@ -75,6 +75,7 @@ export function PostCard({ piece, hooks }: { piece: Piece; hooks: Hooks }) {
       <div className="post-text">
         <p className="post-status">
           Ready for review{piece.duration_s ? ` · ${fmtDur(piece.duration_s)}` : ''}{count ? ` · ${count} slides` : ''}
+          {piece.slot != null && <span className="slot-chip" title={piece.meta?.device ? `${piece.meta.device} · ${piece.meta.trigger || ''}` : undefined}>Slot {piece.slot}{piece.meta?.guide ? ` · ${String(piece.meta.guide).replace(/-/g, ' ')}` : ''}</span>}
         </p>
         {piece.format === '16x9' && piece.title && <p className="post-title">{piece.title}</p>}
         <Caption hook={piece.hook || piece.title || ''} text={piece.caption} />
@@ -201,7 +202,7 @@ function CarouselMedia({ piece, onIndex, onDoubleTap }: { piece: Piece; onIndex:
   const tap = useTaps(() => {}, onDoubleTap);
   const v = encodeURIComponent(piece.slides?.rendered_at || piece.updated_at);
   return (
-    <div className="media m45 carousel" onClick={tap}>
+    <div className={`media ${piece.slides?.aspect === '3x4' ? 'm34' : 'm45'} carousel`} onClick={tap}>
       <div className="embla" ref={emblaRef}>
         <div className="embla-track">
           {slides.map((s, k) => (

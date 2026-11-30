@@ -9,6 +9,7 @@ import type { Brand } from './brands';
 import { renderCarousel, renderPlannedCarousels } from './carousel';
 import { maybeCollect } from './analytics';
 import { notify } from './notify';
+import { planDate } from './slots';
 
 // Publisher: approved pieces -> Postiz. Runs inside the app container (instrumentation.ts starts it).
 //
@@ -40,7 +41,7 @@ type JobRow = {
   result: { media?: { video?: Media; thumb?: Media; slides?: Media[] }; create_calls?: string[]; error?: string } | null;
 };
 type PieceRow = {
-  id: string; brand: Brand; format: '9x16' | '16x9' | '4x5'; slides: Slides | null; title: string | null; hook: string | null; caption: string | null;
+  id: string; brand: Brand; slot: number | null; format: '9x16' | '16x9' | '4x5'; slides: Slides | null; title: string | null; hook: string | null; caption: string | null;
   hashtags: string[] | null; platforms: string[]; video_key: string | null; thumb_key: string | null; status: string;
 };
 
@@ -221,7 +222,7 @@ async function publishOne(): Promise<boolean> {
   if (!job) return false;
   try {
     const [piece] = await q<PieceRow>(
-      `SELECT id, brand, format, title, hook, caption, hashtags, platforms, video_key, thumb_key, status, slides FROM pieces WHERE id=$1`,
+      `SELECT id, brand, slot, format, title, hook, caption, hashtags, platforms, video_key, thumb_key, status, slides FROM pieces WHERE id=$1`,
       [job.piece_id],
     );
     if (!piece || piece.status !== 'approved') {
@@ -266,13 +267,14 @@ async function publishOne(): Promise<boolean> {
       await saveResult(job.id, { media });
     }
 
-    // 2. Date.
+    // 2. Date: "now", the piece's DepthMe slot, or the latest of Postiz's next free slots; then platform_caps
+    //    (a channel at its per_day cap moves the post to the next day, recorded in jobs.result.rolled).
     let type: 'now' | 'schedule' = 'schedule';
     let date = new Date(Date.now() + 60_000);
     if (job.payload.when === 'now') {
       type = 'now';
       date = new Date();
-    } else {
+    } else if (piece.slot == null) {
       for (const tg of targets) {
         const p = tg.platform;
         try {
@@ -284,6 +286,11 @@ async function publishOne(): Promise<boolean> {
         }
       }
     }
+    const plan = await planDate({ pieceId: piece.id, brand: piece.brand, slot: piece.slot, keys: targets.map((t) => t.key), when: job.payload.when === 'now' ? 'now' : 'slot', base: date });
+    date = plan.date;
+    if (plan.date.getTime() > Date.now() + 120_000) type = 'schedule';
+    await saveResult(job.id, { rolled: plan.rolled });
+    if (plan.rolled) log(`job ${job.id}: ${plan.rolled.reason} -> ${plan.rolled.to}`);
 
     // 3. Create (rate-limited). Record the call before sending so a crash still counts it.
     const body: CreatePostRequest = { type, date: date.toISOString(), shortLink: false, tags: [], posts: buildPosts(piece, job, targets, media) };

@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import type { ApproveBody, Piece, Stats, UndoToken } from '@/lib/types';
-import { api, defaultChannels, defaultPlatforms } from './api';
+import { api, defaultChannels, defaultPlatforms, fmtWhen } from './api';
 import type { BrandFilter } from '@/lib/brands';
 export { defaultPlatforms };
 import { ApproveSheet, FixSheet, RejectSheet } from './Sheets';
@@ -74,6 +74,11 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
       hooks.removed();
       try {
         const r = await call();
+        // slot pieces and daily caps: say when it really goes out
+        const at = r.undo?.scheduled_at;
+        if (at && new Date(at).getTime() > Date.now() + 120_000) {
+          msg = `${msg.replace(/ · (next slot|now)$/, '')} · ${fmtWhen(at)}${r.undo?.rolled ? ` (${r.undo.rolled.reason})` : ''}`;
+        }
         show({ msg, token: r.undo, piece, hooks, until: Date.now() + UNDO_MS });
         refreshStats();
       } catch (e) {

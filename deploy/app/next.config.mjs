@@ -8,7 +8,7 @@ const nextConfig = {
   serverExternalPackages: ['pg', 'bcryptjs'],
   // slide renderer fonts + the carousel research rules Claude drafts with, shipped inside the standalone build
   outputFileTracingIncludes: {
-    '/**': ['./assets/fonts/**', './research/CAROUSEL_STORYTELLING.md'],
+    '/**': ['./assets/fonts/**', './assets/depthme/**', './research/CAROUSEL_STORYTELLING.md'],
   },
 };
 export default nextConfig;

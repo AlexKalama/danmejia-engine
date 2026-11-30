@@ -7,7 +7,9 @@ import { renderSlidePng, type RenderOpts } from './carousel-render';
 import { judge, measure, type SlideQa } from './carousel-qa';
 import { PNG } from 'pngjs';
 import jpeg from 'jpeg-js';
-import type { Slide, Slides } from './types';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { SLIDE_LAYOUTS, type Slide, type Slides, type ThemeId } from './types';
 
 // Carousel pipeline (format 4x5). The app renders slides itself (no GPU bundle):
 //   planned 4x5 piece with slides  -> license Storyblocks images -> render PNGs -> R2 -> status 'ready'
@@ -50,13 +52,51 @@ export function normalizeSlides(input: Slides): Slides {
     n: i + 1,
     text: String(s.text || '').slice(0, 400),
     sub: s.sub ? String(s.sub).slice(0, 900) : undefined,
-    layout: (['cover', 'point', 'quote', 'list', 'story', 'split', 'cta'] as const).includes(s.layout) ? s.layout : 'story',
+    layout: SLIDE_LAYOUTS.includes(s.layout) ? s.layout : 'story',
+    art: s.art && DM_ART.includes(s.art) ? s.art : undefined,
   }));
-  return { ...input, slides };
+  const out: Slides = { ...input, slides };
+  if (input.theme !== 'dan' && input.theme !== 'depthme') delete out.theme;
+  if (input.aspect !== '3x4' && input.aspect !== '4x5') delete out.aspect;
+  return out;
+}
+
+/** pieces.slides.theme, else the piece's brand. */
+export const themeFor = (slides: Slides | null | undefined, brand?: Brand | null): ThemeId =>
+  slides?.theme === 'dan' || slides?.theme === 'depthme' ? slides.theme : brand === 'depthme' ? 'depthme' : 'dan';
+
+// DepthMe's own guide art (licensed with the app, copied from the depthme-daily-10 templates). DepthMe slides
+// without a Storyblocks image use it, cycling like dm-carousel-mood's default "arts" list.
+export const DM_ART = ['night_reflection', 'shadow_work', 'inner_journal', 'vision_quest', 'splash-first-page-sunset-moon', 'morning_intention'];
+const artCache = new Map<string, string>();
+let grainP: Promise<string | null> | null = null;
+/** Film-grain tile for mood slides (same file as the dm-carousel-mood template). */
+export function grainUri(): Promise<string | null> {
+  grainP ||= readFile(path.join(process.cwd(), 'assets', 'depthme', 'grain.png'))
+    .then((b) => `data:image/png;base64,${b.toString('base64')}`)
+    .catch(() => null);
+  return grainP;
+}
+async function artUri(name: string): Promise<string | null> {
+  if (artCache.has(name)) return artCache.get(name)!;
+  try {
+    const b = await readFile(path.join(process.cwd(), 'assets', 'depthme', 'art', `${name}.jpg`));
+    const uri = `data:image/jpeg;base64,${b.toString('base64')}`;
+    artCache.set(name, uri);
+    return uri;
+  } catch {
+    return null;
+  }
 }
 
 /** Background for a slide. final=true licenses the Storyblocks image (once) and embeds it. */
-async function background(pieceId: string, s: Slide, final: boolean): Promise<{ src: string | null; image_key?: string | null }> {
+async function background(pieceId: string, s: Slide, final: boolean, theme: ThemeId = 'dan'): Promise<{ src: string | null; image_key?: string | null }> {
+  const bg = await photo(pieceId, s, final);
+  if (bg.src || theme !== 'depthme' || s.layout === 'cta') return bg;
+  return { src: await artUri(s.art || DM_ART[(s.n - 1) % DM_ART.length]) };
+}
+
+async function photo(pieceId: string, s: Slide, final: boolean): Promise<{ src: string | null; image_key?: string | null }> {
   if (s.image_key) {
     try {
       const b = await getObject(s.image_key);
@@ -87,8 +127,9 @@ async function background(pieceId: string, s: Slide, final: boolean): Promise<{ 
 export async function renderOne(pieceId: string, slides: Slides, n: number, final = false, brand?: Brand): Promise<Buffer> {
   const s = slides.slides.find((x) => x.n === n);
   if (!s) throw new Error('no such slide');
-  const bg = await background(pieceId, s, final);
-  const o: RenderOpts = { total: slides.slides.length, series: slides.series, handle: HANDLE(brand), image: bg.src, pointNo: pointNumbers(slides.slides).get(n), dim: s.dim || 0 };
+  const theme = themeFor(slides, brand);
+  const bg = await background(pieceId, s, final, theme);
+  const o: RenderOpts = { total: slides.slides.length, series: slides.series, handle: HANDLE(brand), theme, aspect: slides.aspect, image: bg.src, pointNo: pointNumbers(slides.slides).get(n), dim: s.dim || 0, grain: s.layout === 'mood' ? await grainUri() : null };
   return renderSlidePng(s, o);
 }
 
@@ -98,15 +139,16 @@ export async function renderCarousel(pieceId: string): Promise<{ slides: Slides;
   if (!row?.slides?.slides?.length) throw new Error('carousel has no slides');
   const slides = normalizeSlides(row.slides);
   const pn = pointNumbers(slides.slides);
+  const theme = themeFor(slides, row.brand);
   const results: SlideQa[] = [];
   let cover: Buffer | null = null;
   for (const s of slides.slides) {
-    const bg = await background(pieceId, s, true);
+    const bg = await background(pieceId, s, true, theme);
     if (bg.image_key && bg.image_key !== s.image_key) {
       s.image_key = bg.image_key; // licensed: save right away so a later failure never re-licenses it
       await q(`UPDATE pieces SET slides=$2 WHERE id=$1`, [pieceId, JSON.stringify(slides)]);
     }
-    const base: RenderOpts = { total: slides.slides.length, series: slides.series, handle: HANDLE(row.brand), image: bg.src, pointNo: pn.get(s.n) };
+    const base: RenderOpts = { total: slides.slides.length, series: slides.series, handle: HANDLE(row.brand), theme, aspect: slides.aspect, image: bg.src, pointNo: pn.get(s.n), grain: s.layout === 'mood' ? await grainUri() : null };
     let png: Buffer | null = null;
     let qa: SlideQa | null = null;
     // Too bright behind the text? Darken the photo (0.25, then 0.45) and measure again.
@@ -115,7 +157,7 @@ export async function renderCarousel(pieceId: string): Promise<{ slides: Slides;
       const full = await renderSlidePng(s, o);
       const hidden = await renderSlidePng(s, { ...o, hideMain: true });
       png = full;
-      qa = judge(s, measure(full, hidden, s.layout), dim);
+      qa = judge(s, measure(full, hidden, s.layout, theme), dim, slides.aspect);
       if (!qa.issues.some((i) => i.startsWith('text hard to read'))) break; // darkening only fixes contrast
     }
     if (qa!.dim) s.dim = qa!.dim;
