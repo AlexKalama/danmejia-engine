@@ -147,6 +147,8 @@ def _bundle_dir(base: Path, name: str) -> Path:
     d.mkdir(parents=True, exist_ok=True)
     (d / "render.sh").write_text("#!/bin/bash\nset -e\nmkdir -p out\n"
                                  "ffmpeg -i in/original.mp4 $(python3 /assets/tools/venc.py args final) out/video.mp4\n")
+    (d / "captions.ass").write_text("[Script Info]\nTitle: mock\n")
+    (d / "clip.mp4").write_bytes(b"\x00" * 1024)   # a video inside a bundle: must not reach the Drive archive
     return d
 
 

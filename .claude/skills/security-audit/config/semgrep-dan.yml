@@ -33,7 +33,7 @@ rules:
     patterns:
       - pattern: $STORE.put($P, $O["r2_key"])
       - pattern-not-inside: |
-          if not allowed_key(...):
+          if not allowed_output(...):
             ...
           ...
 

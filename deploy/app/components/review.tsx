@@ -12,7 +12,7 @@ import { ApproveSheet, FixSheet, RejectSheet } from './Sheets';
 
 export type Kind = 'approve' | 'reject' | 'fix';
 export interface Hooks { removed: () => void; restored: (p: Piece) => void }
-type Toast = { msg: string; token?: UndoToken; piece?: Piece; hooks?: Hooks; until: number; error?: boolean } | null;
+type Toast = { msg: string; token?: UndoToken; piece?: Piece; hooks?: Hooks; until: number; error?: boolean; onUndo?: () => Promise<void> } | null;
 
 interface Ctx {
   brand: BrandFilter;
@@ -22,6 +22,8 @@ interface Ctx {
   open: (kind: Kind, piece: Piece, hooks: Hooks, preset?: Partial<ApproveBody>) => void;
   quickApprove: (piece: Piece, hooks: Hooks) => Promise<void>;
   notify: (msg: string, error?: boolean) => void;
+  /** a toast with UNDO for any change (5 s), e.g. a regenerated caption */
+  undoable: (msg: string, onUndo: () => Promise<void>) => void;
 }
 const ReviewCtx = createContext<Ctx | null>(null);
 export const useReview = () => useContext(ReviewCtx)!;
@@ -67,6 +69,7 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
     if (t) timer.current = setTimeout(() => setToast(null), Math.max(0, t.until - Date.now()));
   }, []);
   const notify = useCallback((msg: string, error = false) => show({ msg, error, until: Date.now() + 3500 }), [show]);
+  const undoable = useCallback((msg: string, onUndo: () => Promise<void>) => show({ msg, onUndo, until: Date.now() + UNDO_MS }), [show]);
 
   const commit = useCallback(
     async (piece: Piece, hooks: Hooks, msg: string, call: () => Promise<{ undo?: UndoToken }>) => {
@@ -103,6 +106,11 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
 
   const undo = async () => {
     const t = toast;
+    if (t?.onUndo) {
+      show(null);
+      try { await t.onUndo(); } catch (e) { show({ msg: `Undo failed: ${(e as Error).message}`, error: true, until: Date.now() + 4000 }); }
+      return;
+    }
     if (!t?.token || !t.piece || !t.hooks) return;
     show(null);
     try {
@@ -117,7 +125,7 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
   const open: Ctx['open'] = (kind, piece, hooks, preset) => setSheet({ kind, piece, hooks, preset });
 
   return (
-    <ReviewCtx.Provider value={{ brand, setBrand, stats, refreshStats, open, quickApprove, notify }}>
+    <ReviewCtx.Provider value={{ brand, setBrand, stats, refreshStats, open, quickApprove, notify, undoable }}>
       {children}
       <AnimatePresence>
         {sheet?.kind === 'approve' && (
@@ -148,8 +156,8 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
           >
             <span className="toast-msg">{toast.msg}</span>
-            {toast.token && <button className="undo" onClick={undo}>UNDO</button>}
-            {toast.token && <span className="toast-timer" style={{ animationDuration: `${Math.max(0, toast.until - Date.now())}ms` }} />}
+            {(toast.token || toast.onUndo) && <button className="undo" onClick={undo}>UNDO</button>}
+            {(toast.token || toast.onUndo) && <span className="toast-timer" style={{ animationDuration: `${Math.max(0, toast.until - Date.now())}ms` }} />}
           </m.div>
         )}
       </AnimatePresence>

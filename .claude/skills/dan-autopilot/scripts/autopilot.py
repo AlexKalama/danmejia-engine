@@ -17,6 +17,9 @@ DAN_PIECE_ID, DAN_WORK_DIR, DAN_MODE). Every command prints JSON.
   autopilot.py piece --id ID           one piece: fix_note, qa, last bundle key
   autopilot.py get --key R2KEY --out PATH          download one object (e.g. the last bundle)
   autopilot.py feedback [--limit 200]  the taste table, newest first
+  autopilot.py archived-bundle --piece ID --out DIR   the piece's last render bundle from its Drive backtrace
+                                       (when R2's 3-day copy is gone), unpacked into DIR to edit and resubmit
+  autopilot.py remake --piece ID [--job JOB]          re-queue the piece's archived bundle unchanged (no edit)
 """
 from __future__ import annotations
 
@@ -145,8 +148,8 @@ def cmd_slate(a, db, st):
         elif slides is not None:
             die(f"item {i}: slides are only for format 4x5")
         row = db.execute(
-            "INSERT INTO pieces (source_id, format, recipe, title, hook, caption, hashtags, duration_s, platforms, brand) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",
+            "INSERT INTO pieces (source_id, format, recipe, title, hook, caption, hashtags, duration_s, platforms, brand, "
+            "stage_times) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, jsonb_build_object('queued', now())) RETURNING id",
             (sid, p["format"], p["recipe"], p.get("title"), p.get("hook"), p.get("caption"), tags,
              p.get("duration_s") if p["format"] != "4x5" else None, plats, brand)).fetchone()
         if slot is not None or meta is not None:
@@ -289,7 +292,8 @@ def cmd_set_slides(a, db, st):
     if a.hashtags is not None:
         extra["hashtags"] = [t.strip().lstrip("#") for t in a.hashtags.split(",") if t.strip()]
     sets = "".join(f", {k}=%s" for k in extra)
-    db.execute(f"UPDATE pieces SET slides=%s{sets}, status='planned', qa=NULL, drive_file_id=NULL, updated_at=now() WHERE id=%s",
+    db.execute(f"UPDATE pieces SET slides=%s{sets}, status='planned', qa=NULL, drive_file_id=NULL, updated_at=now(), "
+               f"stage_times = stage_times || jsonb_build_object('queued', now()) WHERE id=%s",
                (Jsonb(slides), *extra.values(), pid))
     out({"ok": True, "piece_id": pid, "slides": len(slides["slides"]), "changed": sorted(extra), "status": "planned"})
 
@@ -318,6 +322,42 @@ def cmd_feedback(a, db, st):
     out({"ok": True, "feedback": rows})
 
 
+def cmd_archived_bundle(a, db, st):
+    import tarfile
+    import drive_out   # from DAN_ORCH_DIR
+    row = db.execute("SELECT id, archive_drive_id FROM jobs WHERE piece_id=%s AND kind='render' AND archive_drive_id "
+                     "IS NOT NULL ORDER BY (status='done') DESC, finished_at DESC NULLS LAST LIMIT 1", (a.piece,)).fetchone()
+    if not row:
+        die("no archived render job for this piece")
+    drive = drive_out.make()
+    fid = drive.find(row["archive_drive_id"], "bundle.tar.gz")
+    if not fid:
+        die(f"job {row['id']} has no bundle.tar.gz in its archive")
+    dest = Path(a.out)
+    dest.mkdir(parents=True, exist_ok=True)
+    tgz = work_dir() / f"archived-{row['id']}.tar.gz"
+    drive.download(fid, str(tgz))
+    root = dest.resolve()
+    with tarfile.open(tgz) as tar:
+        for m in tar.getmembers():
+            target = (dest / m.name).resolve()
+            if m.isfile() and (root in target.parents):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(tar.extractfile(m).read())
+    tgz.unlink(missing_ok=True)
+    out({"ok": True, "from_job": str(row["id"]), "dir": str(dest),
+         "note": "video files are not in archives; render.sh must rebuild them from in/ inputs"})
+
+
+def cmd_remake(a, db, st):
+    import drive_out
+    import remake as rm   # from DAN_ORCH_DIR
+    try:
+        out(rm.remake(db, st, drive_out.make(), a.piece, a.job))
+    except rm.RemakeError as e:
+        die(str(e))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -327,6 +367,8 @@ def main() -> None:
     s = sub.add_parser("submit-bundle"); s.add_argument("--piece", required=True); s.add_argument("--dir", required=True)
     s.add_argument("--after", action="append", help="job id this render waits for (tts jobs are added on their own)")
     s = sub.add_parser("slots"); s.add_argument("--source")
+    s = sub.add_parser("archived-bundle"); s.add_argument("--piece", required=True); s.add_argument("--out", required=True)
+    s = sub.add_parser("remake"); s.add_argument("--piece", required=True); s.add_argument("--job")
     s = sub.add_parser("submit-tts"); s.add_argument("--piece", required=True); s.add_argument("--text-file", required=True)
     s.add_argument("--voice-id")
     s = sub.add_parser("set-slides"); s.add_argument("--piece"); s.add_argument("--file", required=True)
@@ -338,7 +380,8 @@ def main() -> None:
     a = ap.parse_args()
     db, st = connect(), Storage()
     {"context": cmd_context, "set-kind": cmd_set_kind, "slate": cmd_slate,
-     "submit-bundle": cmd_submit_bundle, "slots": cmd_slots, "submit-tts": cmd_submit_tts, "set-slides": cmd_set_slides, "piece": cmd_piece, "get": cmd_get,
+     "submit-bundle": cmd_submit_bundle, "slots": cmd_slots, "submit-tts": cmd_submit_tts,
+     "archived-bundle": cmd_archived_bundle, "remake": cmd_remake, "set-slides": cmd_set_slides, "piece": cmd_piece, "get": cmd_get,
      "feedback": cmd_feedback}[a.cmd](a, db, st)
 
 

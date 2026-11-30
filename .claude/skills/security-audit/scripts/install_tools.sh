@@ -9,6 +9,9 @@ set -euo pipefail
 DIR="${1:-${SEC_TOOLS:-$HOME/.cache/dan-security-tools}}"
 mkdir -p "$DIR/bin" "$DIR/dl"
 cd "$DIR"
+# one installer at a time per tools folder (two audits started together would race on dl/)
+exec 9>"$DIR/.install.lock"
+if command -v flock >/dev/null; then flock 9; else while ! mkdir "$DIR/.install.d" 2>/dev/null; do sleep 2; done; trap 'rmdir "$DIR/.install.d"' EXIT; fi
 
 OS=$(uname -s); ARCH=$(uname -m)
 case "$OS/$ARCH" in
@@ -70,26 +73,47 @@ if ! have nuclei $NUCLEI; then
   unzip -o -q dl/$f nuclei -d bin; mark nuclei $NUCLEI
 fi
 
+NUCLEI_TEMPLATES=v10.5.3
+if ! have nuclei-templates $NUCLEI_TEMPLATES; then
+  fetch "https://codeload.github.com/projectdiscovery/nuclei-templates/tar.gz/refs/tags/$NUCLEI_TEMPLATES" \
+        6a4b0670b52c5186391ed41bbe26de5f14a682aa7dc37aa9bec6e896accf2be5 dl/nuclei-templates.tar.gz
+  rm -rf nuclei-templates && mkdir nuclei-templates && tar -xzf dl/nuclei-templates.tar.gz -C nuclei-templates --strip-components=1
+  mark nuclei-templates $NUCLEI_TEMPLATES
+fi
+
 # ---------------------------------------------------------------- Python scanners (own venv, exact pins)
-PYPINS="semgrep==1.186.0 bandit==1.9.4 pip-audit==2.10.1"
+PYPINS="semgrep==1.186.0 bandit==1.9.4 pip-audit==2.10.1 pyyaml==6.0.3 psycopg[binary]==3.3.9 requests==2.34.2"
 if ! have pytools "$PYPINS"; then
   if command -v uv >/dev/null; then
-    UV_CACHE_DIR="$DIR/dl/uvcache" uv venv -q --python 3.12 "$DIR/py"
+    UV_CACHE_DIR="$DIR/dl/uvcache" uv venv -q --clear --python 3.12 "$DIR/py"
     UV_CACHE_DIR="$DIR/dl/uvcache" uv pip install -q --python "$DIR/py/bin/python" $PYPINS
     rm -rf "$DIR/dl/uvcache"
   else
-    python3 -m venv "$DIR/py"; "$DIR/py/bin/pip" install -q --no-cache-dir $PYPINS
+    python3 -m venv --clear "$DIR/py"; "$DIR/py/bin/pip" install -q --no-cache-dir $PYPINS
   fi
   for t in semgrep pysemgrep bandit pip-audit; do [ -e "$DIR/py/bin/$t" ] && ln -sf "$DIR/py/bin/$t" "bin/$t"; done
   mark pytools "$PYPINS"
 fi
 
 # ---------------------------------------------------------------- promptfoo (LLM red-team), npm exact pin
+# promptfoo needs Node >= 22.22: a private Node runtime, so the system Node is never touched.
+NODEV=22.23.5
+if [ "${SKIP_PROMPTFOO:-0}" != 1 ] && ! have noderuntime $NODEV; then
+  if [ $P = mac ]; then f=node-v$NODEV-darwin-arm64.tar.xz; s=d0c68c321161bb2c6483efea9a343010dea8e5e7f60d73c6a7eba140016d662f
+  else f=node-v$NODEV-linux-x64.tar.xz; s=cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8; fi
+  fetch "https://nodejs.org/dist/v$NODEV/$f" $s dl/$f
+  rm -rf noderuntime && mkdir noderuntime && tar -xJf dl/$f -C noderuntime --strip-components=1; mark noderuntime $NODEV
+fi
 PROMPTFOO=0.126.0
 if [ "${SKIP_PROMPTFOO:-0}" != 1 ] && ! have promptfoo $PROMPTFOO; then
   mkdir -p "$DIR/node"
-  (cd "$DIR/node" && npm init -y >/dev/null && npm install --no-audit --no-fund --ignore-scripts --save-exact "promptfoo@$PROMPTFOO" >/dev/null)
-  ln -sf "$DIR/node/node_modules/.bin/promptfoo" bin/promptfoo; mark promptfoo $PROMPTFOO
+  (cd "$DIR/node" && PATH="$DIR/noderuntime/bin:$PATH" && npm init -y >/dev/null \
+     && npm install --no-audit --no-fund --ignore-scripts --save-exact "promptfoo@$PROMPTFOO" >/dev/null)
+  mark promptfoo $PROMPTFOO
+fi
+if [ -d "$DIR/node/node_modules/promptfoo" ]; then
+  printf '#!/bin/sh\nexec "%s/noderuntime/bin/node" "%s/node/node_modules/promptfoo/dist/src/entrypoint.js" "$@"\n' "$DIR" "$DIR" > bin/promptfoo
+  chmod +x bin/promptfoo
 fi
 
 # ---------------------------------------------------------------- OWASP ZAP + a Java 21 runtime (only for DAST)

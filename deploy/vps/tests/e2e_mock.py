@@ -13,6 +13,7 @@ Needs: psycopg, boto3, requests (pip install -r deploy/vps/orchestrator/requirem
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -59,7 +60,8 @@ def main() -> None:
                ENGINE_DIR=str(ENGINE), WORK_DIR=str(work), TICK_S="0.5", FIX_GRACE_S="1", DOMAIN="example.com",
                ALERT_LOG=str(tmp / "alerts.log"), HERMES_WEBHOOK_URL="", TELEGRAM_BOT_TOKEN="",
                MOCK_DRIVE_OUT_DIR=str(gdrive), DRIVE_OUTPUT_FOLDER_ID="drive-out", MOCK_RUNPOD_LOG=str(rp_log),
-               HARD_STOP_S="1", GPU_PRICE_PER_S="0.00053", RUNPOD_DAILY_BUDGET_USD="10")
+               HARD_STOP_S="1", GPU_PRICE_PER_S="0.00053", RUNPOD_DAILY_BUDGET_USD="10",
+               PIECE_ALERT_MIN="3", PIECE_ALERT_EVERY_S="0", ETA_EVERY_S="0", DISK_ALERT_PCT="1")
     for k in ("WA_NOTIFY_URL", "MAX_IN_FLIGHT"):
         env.pop(k, None)
 
@@ -127,6 +129,77 @@ def main() -> None:
     assert costs and all(c[0] > 0 for c in costs), costs
     print(f"   RunPod: {sum(x.startswith('run render') for x in lines)} renders sent, hard stop (max workers 0) + purge logged; "
           f"cost per job ~${costs[0][0]:.5f}")
+
+    print("== progress: stage times, ETAs, piece-ready alerts, the progress view")
+    sid0 = db.execute("SELECT id FROM sources").fetchone()[0]
+    st0 = db.execute("SELECT stage_times, eta_at FROM sources WHERE id=%s", (sid0,)).fetchone()
+    assert {"queued", "transcribing", "planning", "rendering", "done"} <= set(st0[0]) and st0[1] is None, st0
+    for pid, st, att, vkey, fmt in pieces:
+        if fmt != "4x5":
+            pst, peta = db.execute("SELECT stage_times, eta_at FROM pieces WHERE id=%s", (pid,)).fetchone()
+            assert {"queued", "rendering", "qa", "ready"} <= set(pst) and peta is None, pst
+    assert db.execute("SELECT count(*) FROM jobs WHERE status='done' AND (started_at IS NULL OR finished_at IS NULL)"
+                      ).fetchone()[0] == 0
+    prog = db.execute("SELECT pieces_total, pieces_ready, pieces_in_progress FROM autopilot_progress "
+                      "WHERE source_id=%s", (sid0,)).fetchone()
+    assert prog == (4, 3, 1), prog   # the carousel waits for the app
+    more = [l for l in (tmp / "alerts.log").read_text().splitlines() if " more ready for " in l]
+    told = sum(int(l.split("Dan Autopilot: ")[1].split(" more")[0]) for l in more)
+    assert more and told <= 3, more   # each piece announced once at most
+    sys.path.insert(0, str(DEPLOY / "vps/orchestrator"))
+    os.environ.update({k: v for k, v in env.items() if isinstance(v, str)})
+    import orchestrator as orch
+    o = orch.Orchestrator()
+    assert o.est("render", "9x16") < 60, o.est("render", "9x16")          # median of the mock's ~1 s renders
+    assert o.est("render", "16x9") == 1200.0                               # < 3 samples: blueprint default
+    p2 = pieces[1][0]
+    jid = db.execute("INSERT INTO jobs (kind, source_id, piece_id, payload) VALUES ('render',%s,%s,'{}') RETURNING id",
+                     (sid0, p2)).fetchone()[0]
+    db.execute("UPDATE pieces SET status='planned' WHERE id=%s", (p2,))
+    o.last_eta = 0
+    o.update_etas()
+    secs = db.execute("SELECT extract(epoch FROM eta_at - now()) FROM pieces WHERE id=%s", (p2,)).fetchone()[0]
+    assert 0 < secs < 120, secs
+    db.execute("DELETE FROM jobs WHERE id=%s", (jid,))
+    db.execute("UPDATE pieces SET status='ready', eta_at=NULL WHERE id=%s", (p2,))
+    o.pool.shutdown(wait=False)
+    o.drive_pool.shutdown(wait=False)
+    print(f"   stages {sorted(st0[0])}; view {prog}; {len(more)} 'more ready' alert(s) for {told} piece(s); "
+          f"a queued Short is due in {secs:.0f} s (median of past renders)")
+
+    print("== Drive backtrace: every finished job under _jobs/<job_id>/, planner work folders cleaned")
+    jobs_dir = batch / "_jobs"
+    done = db.execute("SELECT id, kind, archive_drive_id FROM jobs WHERE source_id=%s AND status IN ('done','failed')",
+                      (sid0,)).fetchall()
+    assert done and all(a for _, _, a in done), [d for d in done if not d[2]]
+    for jid_, kind, arch in done:
+        names = {f.name for f in (gdrive / arch.removeprefix("mockdrive:")).iterdir()}
+        need = {"result.json"} | {"transcribe": {"transcript.json"}, "plan": {"slate.json", "planner.tar.gz"},
+                                  "refix": set(), "render": {"job.json", "render.sh", "bundle.tar.gz", "qa.json"}}[kind]
+        assert need <= names, (kind, names)
+        assert not (work / str(jid_)).exists() or kind not in ("plan", "refix"), f"work dir of {jid_} not cleaned"
+    import tarfile as _tar
+    rjob = next(a for _, k, a in done if k == "render")
+    with _tar.open(gdrive / rjob.removeprefix("mockdrive:") / "bundle.tar.gz") as t:
+        members = t.getnames()
+    assert "captions.ass" in members and "render.sh" in members and not any(m.endswith(".mp4") for m in members), members
+    print(f"   {len(done)} jobs archived in {jobs_dir.relative_to(gdrive)}; bundle copy {sorted(members)} (no video)")
+
+    print("== remake: rebuild piece 2 from its archived bundle, no Claude")
+    t_remake = db.execute("SELECT now()").fetchone()[0]
+    r = subprocess.run([py, str(DEPLOY / "vps/orchestrator/remake.py"), "--piece", str(p2)], env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    rm = json.loads(r.stdout)
+    env["MOCK_QA_FAIL_FIRST"] = "0"   # the mock's "fail once" restarts per process; the remade render should pass
+    run(str(DEPLOY / "vps/orchestrator/orchestrator.py"), "--until-idle", "--max-seconds", "60")
+    env["MOCK_QA_FAIL_FIRST"] = "1"
+    st2, = db.execute("SELECT status FROM pieces WHERE id=%s", (p2,)).fetchone()
+    new = db.execute("SELECT status, payload->>'remake_of', archive_drive_id FROM jobs WHERE id=%s", (rm["job_id"],)).fetchone()
+    assert st2 == "ready" and new[0] == "done" and new[1] == rm["remake_of"] and new[2], (st2, new)
+    assert not db.execute("SELECT 1 FROM jobs WHERE kind IN ('refix','plan') AND created_at > %s",
+                          (t_remake,)).fetchone(), "remake must not involve Claude"
+    print(f"   piece 2 re-rendered from job {rm['remake_of'][:8]}'s archive as job {rm['job_id'][:8]}, ready again")
 
     print("== the app renders the carousel; Dan swipes up on it -> Claude rewrites the slides, no bundle")
     app_draws_carousel(car)
@@ -272,6 +345,9 @@ def main() -> None:
     assert rp_log.read_text().count("run ") == runs_before, "a GPU job was sent over budget"
     assert (tmp / "alerts.log").read_text().count("daily budget reached") == 1
     print(f"   spent ${float(spent):.5f} = budget: transcribe job stays queued, alert sent once")
+    disk = (tmp / "alerts.log").read_text().count("the VPS disk is")
+    assert disk == 1, f"disk alert sent {disk} times (DISK_ALERT_PCT=1: once a day)"
+    print("== disk check: alert at DISK_ALERT_PCT sent once for the day")
     print("E2E OK")
 
 

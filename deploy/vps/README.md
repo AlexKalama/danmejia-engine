@@ -361,6 +361,25 @@ Watch a plan job think: `docker compose exec orchestrator ls /work` then
 | update skills / memories | `VPS=... deploy/vps/sync_engine.sh` |
 | re-run a failed plan | `update jobs set status='queued', attempts=0 where id='<job>'` (psql as dan) |
 | backup the db | `docker compose exec postgres pg_dump -U dan dan > dan-$(date +%F).sql` |
+| progress + ETA | `docker compose exec postgres psql -U dan -c "select title, status, pieces_ready, pieces_total, eta_at from autopilot_progress order by created_at desc limit 5"` |
+| re-render a piece from its Drive backtrace (no Claude) | `docker compose exec orchestrator python3 /app/remake.py --piece <piece_id>` |
+| free disk space now | `bash /opt/dan/deploy/vps/maintenance.sh` (`DRY=1` to preview) |
+
+### Disk space
+
+The VPS keeps no media longer than a job needs it:
+
+- Every temporary file (the watcher's download, the orchestrator's Drive and R2 copies) is deleted right
+  after its upload; a planner's `/work/<job_id>` folder is deleted once its files are archived on Drive.
+- Container logs rotate at 20 MB x 5 files per service (`logging` in `docker-compose.yml`).
+- Weekly clean-up of old images, build cache and host logs (volumes are never touched). Install once:
+
+```bash
+ln -sf /opt/dan/deploy/vps/maintenance.sh /etc/cron.weekly/dan-maintenance
+```
+
+- The orchestrator checks the disk every hour and alerts once a day at 80 % (`DISK_ALERT_PCT`); the
+  daily health report shows the same number.
 
 ## How the loop behaves (orchestrator)
 
@@ -402,6 +421,18 @@ Watch a plan job think: `docker compose exec orchestrator ls /work` then
   get a `tts` GPU job first (DepthMe's ElevenLabs voice; `ELEVENLABS_API_KEY` / `DEPTHME_VOICE_ID`
   live on the RunPod worker), and their render waits for it. Not started while the day's GPU budget is
   used up; it shares the Claude limit (`MAX_CLAUDE`) with every other plan.
+- Progress: each source and piece gets `stage_times` (sources `queued, transcribing, planning,
+  rendering, done`; pieces `queued, rendering, qa, ready`) and an `eta_at`, every job `started_at`,
+  `finished_at` and `eta_at`. ETAs are the median of the last 30 finished jobs of the same kind
+  (renders per format); until there are 3, the blueprint's planning numbers. The app reads the
+  `autopilot_progress` view. Batches of `PIECE_ALERT_MIN` (10) pieces or more also send "N more ready
+  (x/total)" as pieces land, each piece once, at most every 5 minutes.
+- Backtrace: every finished job is archived on Drive at `<Dan|DepthMe>/<date> <source>/_jobs/<job_id>/`
+  (`jobs.archive_drive_id`): `result.json` (status, timings, cost) plus the transcript, the planner's
+  files (slate, claude.json), the render bundle without video files (`job.json`, `render.sh`,
+  `bundle.tar.gz`), the QA report or the voice's word timings. `remake.py --piece <id>` re-renders a
+  piece from that archive without Claude; the planner uses `autopilot.py archived-bundle` to edit an
+  old piece whose R2 bundle has expired.
 - If R2's lifecycle already deleted a source's raw file or transcript, the next job for it waits while
   the orchestrator copies them back from Drive (the inbox file or the App uploads copy).
 - State that is not in `schema.sql` (Drive page token, heartbeats) lives in table `autopilot_state`,
@@ -421,5 +452,6 @@ It makes a throw-away database, drops a fake video in a mock Drive folder and ru
 and orchestrator with `MOCK_DRIVE_DIR`, `MOCK_RUNPOD=1`, `MOCK_CLAUDE=1`, `STORAGE_DIR` until the
 source is `done` and every piece `ready` (including one QA retry each and a swipe-up fix). It also
 checks the Drive copies (`MOCK_DRIVE_OUT_DIR`), the RunPod hard stop, purge and per-job cost, the
-restore from Drive after R2's delete, the lifecycle rules (against moto's mock S3:
+restore from Drive after R2's delete, the progress stamps and ETAs, the job archive on Drive and a
+`remake`, the lifecycle rules (against moto's mock S3:
 `pip install "moto[s3]"`) and the daily budget stop.

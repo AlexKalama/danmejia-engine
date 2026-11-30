@@ -150,3 +150,26 @@ ALTER TABLE pieces ADD COLUMN IF NOT EXISTS meta jsonb;  -- {"slot","device","ho
 ALTER TABLE jobs DROP CONSTRAINT IF EXISTS jobs_kind_check;
 ALTER TABLE jobs ADD CONSTRAINT jobs_kind_check
   CHECK (kind IN ('transcribe','plan','render','qa','refix','publish','tts'));
+
+-- Progress, ETA and the Drive backtrace archive (CONTRACTS "Progress, ETA and job archive"). Re-runnable.
+-- stage_times: {"<stage>": "<timestamptz>"}; the latest time each stage was entered.
+--   sources: queued | transcribing | planning | rendering | done | failed
+--   pieces:  queued | rendering | qa | ready (| qa_failed)
+ALTER TABLE sources ADD COLUMN IF NOT EXISTS stage_times jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE sources ADD COLUMN IF NOT EXISTS eta_at timestamptz;        -- when the whole batch should be ready
+ALTER TABLE pieces  ADD COLUMN IF NOT EXISTS stage_times jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE pieces  ADD COLUMN IF NOT EXISTS eta_at timestamptz;        -- when this piece should be ready
+ALTER TABLE jobs    ADD COLUMN IF NOT EXISTS started_at timestamptz;    -- sent to the GPU / Claude started
+ALTER TABLE jobs    ADD COLUMN IF NOT EXISTS finished_at timestamptz;   -- done or failed
+ALTER TABLE jobs    ADD COLUMN IF NOT EXISTS eta_at timestamptz;
+ALTER TABLE jobs    ADD COLUMN IF NOT EXISTS archive_drive_id text;     -- Drive folder <brand>/<date> <source>/_jobs/<job_id>/
+-- One row per source for the app's progress screen.
+CREATE OR REPLACE VIEW autopilot_progress AS
+SELECT s.id AS source_id, s.title, s.brand, s.kind, s.status, s.stage_times, s.eta_at, s.created_at,
+       count(p.id)                                                    AS pieces_total,
+       count(p.id) FILTER (WHERE p.status IN ('ready','approved','scheduled','posted','rejected')) AS pieces_ready,
+       count(p.id) FILTER (WHERE p.status IN ('planned','rendering'))  AS pieces_in_progress,
+       count(p.id) FILTER (WHERE p.status = 'qa_failed')               AS pieces_failed,
+       max(p.eta_at) FILTER (WHERE p.status IN ('planned','rendering')) AS last_piece_eta
+FROM sources s LEFT JOIN pieces p ON p.source_id = s.id
+GROUP BY s.id;

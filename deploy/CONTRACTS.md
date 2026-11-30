@@ -164,3 +164,22 @@ Goal: pay only for work that produces a piece. Nothing runs or is stored "just i
   Chrome headless shell and `/assets/depthme/`.
 - Voice: a `tts` job kind renders DepthMe's chosen ElevenLabs voice (never a user's cloned voice) with word timings
   into the bundle. `ELEVENLABS_API_KEY` in `deploy/.env`.
+
+## Progress, ETA and job archive (added)
+
+- `stage_times jsonb` on `sources` and `pieces` (the orchestrator stamps each stage when it is entered:
+  sources `queued, transcribing, planning, rendering, done | failed`; pieces `queued, rendering, qa, ready | qa_failed`),
+  `eta_at` on `sources`, `pieces` and `jobs`, and `jobs.started_at / finished_at`. ETAs are the median of the last
+  finished jobs of the same kind (and format for renders); with no history the blueprint's planning numbers are used
+  (transcribe 3 min + 2 s per minute of footage, plan 8 min, daily plan 6 min, tts 30 s, render 9x16 6 min,
+  16x9 20 min, 4x5 1 min in the app). The view `autopilot_progress` gives one row per source for the app.
+- Alerts: "batch ready" per source; for a batch of `PIECE_ALERT_MIN` (10) pieces or more, also "N more ready (x/total)",
+  each piece once, at most every 5 min per source.
+- Every finished job (done or failed) is archived to Drive at `<Dan|DepthMe>/<YYYY-MM-DD> <source>/_jobs/<job_id>/`
+  (`jobs.archive_drive_id`): `result.json` (status, result, cost, times) plus, by kind: transcribe `transcript.json`;
+  plan/refix the planner's work files (slate, plans, claude.json; no media); render `job.json`, `render.sh`,
+  `bundle.tar.gz` (the bundle without video files, so no raw media is duplicated) and `qa.json`; tts `words.json`.
+  `remake`: `python3 /app/remake.py --piece <id>` (or `autopilot.py remake`) re-queues a piece's render from its
+  archived bundle; the raw file comes back from Drive if R2 deleted it.
+- VPS disk: temp files are deleted right after each upload, the planner's `/work/<job_id>` after its archive;
+  the orchestrator alerts once a day when the disk is 80 % full (`DISK_ALERT_PCT`).

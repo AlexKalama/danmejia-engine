@@ -10,6 +10,7 @@ import { renderCarousel, renderPlannedCarousels } from './carousel';
 import { maybeCollect } from './analytics';
 import { notify } from './notify';
 import { planDate } from './slots';
+import { checkReady } from './ready-notify';
 
 // Publisher: approved pieces -> Postiz. Runs inside the app container (instrumentation.ts starts it).
 //
@@ -41,7 +42,7 @@ type JobRow = {
   result: { media?: { video?: Media; thumb?: Media; slides?: Media[] }; create_calls?: string[]; error?: string } | null;
 };
 type PieceRow = {
-  id: string; brand: Brand; slot: number | null; format: '9x16' | '16x9' | '4x5'; slides: Slides | null; title: string | null; hook: string | null; caption: string | null;
+  id: string; brand: Brand; slot: number | null; meta: { description?: string } | null; format: '9x16' | '16x9' | '4x5'; slides: Slides | null; title: string | null; hook: string | null; caption: string | null;
   hashtags: string[] | null; platforms: string[]; video_key: string | null; thumb_key: string | null; status: string;
 };
 
@@ -103,6 +104,7 @@ export function buildPosts(
   const caption = (piece.caption || '').trim();
   const social = [caption, hashLine(tags)].filter(Boolean).join('\n\n');
   const link = trackedLink(piece.id, 'youtube');
+  const ytText = (piece.meta?.description || '').trim() || caption; // YouTube description (regenerated in the app) or the caption
   const posts: PostItem[] = [];
   const isCarousel = piece.format === '4x5';
   const imgs = isCarousel ? (media.slides || []).slice(0, 10) : [media.video!];
@@ -113,7 +115,7 @@ export function buildPosts(
     if (p === 'youtube') {
       posts.push({
         integration: { id: i.id },
-        value: [{ content: clip(link ? `${caption}\n\n${link}\n\n${hashLine(tags)}`.trim() : social, 4900), image: [media.video!] }],
+        value: [{ content: clip(link ? `${ytText}\n\n${link}\n\n${hashLine(tags)}`.trim() : [ytText, hashLine(tags)].filter(Boolean).join('\n\n'), 4900), image: [media.video!] }],
         settings: {
           __type: 'youtube',
           title: clip((piece.title || piece.hook || 'Untitled').trim(), 100),
@@ -222,7 +224,7 @@ async function publishOne(): Promise<boolean> {
   if (!job) return false;
   try {
     const [piece] = await q<PieceRow>(
-      `SELECT id, brand, slot, format, title, hook, caption, hashtags, platforms, video_key, thumb_key, status, slides FROM pieces WHERE id=$1`,
+      `SELECT id, brand, slot, meta, format, title, hook, caption, hashtags, platforms, video_key, thumb_key, status, slides FROM pieces WHERE id=$1`,
       [job.piece_id],
     );
     if (!piece || piece.status !== 'approved') {
@@ -407,5 +409,12 @@ export function startPublisher(): void {
   if (st.timer) return;
   const every = Math.max(5, Number(process.env.PUBLISHER_INTERVAL_S || 20)) * 1000;
   st.timer = setInterval(() => void tick(), every);
+  // ready alerts on their own clock, so a slow upload or render never delays them
+  let checking = false;
+  setInterval(() => {
+    if (checking) return;
+    checking = true;
+    checkReady().catch((e) => log('ready alerts', (e as Error).message)).finally(() => { checking = false; });
+  }, Number(process.env.NOTIFY_READY_CHECK_S || 15) * 1000);
   log(`started, every ${every / 1000}s, limit ${rateLimit()}/h`);
 }

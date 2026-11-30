@@ -163,9 +163,11 @@ the plumbing.
    and run `python3 $H set-slides --file $DAN_WORK_DIR/slides.json` (add `--caption "..."`,
    `--hashtags a,b`, `--title`, `--hook` when the note is about the post text). That sets the piece back to
    `planned` and the app redraws it. Then finish (step 4) with `"render_jobs": 0`.
-2. Video pieces: if `last_render.bundle_exists` is false (R2 keeps bundles 3 days), rebuild the
-   piece's bundle from scratch with its recipe (same piece, same plan, plus the note); the raw file and
-   transcript are back in R2 before you start (the orchestrator restores them from Drive). Otherwise get the last bundle: `python3 $H get --key <last_render.bundle_key> --out $DAN_WORK_DIR/last.tar.gz`,
+2. Video pieces: if `last_render.bundle_exists` is false (R2 keeps bundles 3 days), get the archived copy
+   from Drive: `python3 $H archived-bundle --piece <id> --out $DAN_WORK_DIR/last` (no video files inside;
+   render.sh rebuilds them from `in/`), edit it and resubmit. Only if there is no archive, rebuild the
+   bundle from scratch with its recipe. The raw file and transcript are back in R2 before you start (the
+   orchestrator restores them from Drive). Otherwise get the last bundle: `python3 $H get --key <last_render.bundle_key> --out $DAN_WORK_DIR/last.tar.gz`,
    unpack it in `$DAN_WORK_DIR/last/`, edit the plan/captions/scripts in `work/`, rebuild with
    the recipe's bundle maker (same `--piece-id`), then `submit-bundle` for the same piece.
 3. If the note asks for new text (title, caption, hashtags) only, still rebuild when the text is
