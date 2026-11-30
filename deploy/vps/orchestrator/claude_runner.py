@@ -30,6 +30,14 @@ DISALLOWED = "WebFetch,WebSearch,Bash(curl:*),Bash(wget:*),Bash(git:*),Bash(dock
 
 
 def prompt_for(job: dict) -> str:
+    skill = (job["payload"] or {}).get("skill")
+    if job["kind"] == "plan" and skill:
+        # a daily source (CONTRACTS "DepthMe 10-a-day"): no footage, one piece per active brand slot
+        return (f"Use the dan-autopilot skill. MODE=plan DAN_SKILL={skill} JOB_ID={job['id']} "
+                f"SOURCE_ID={job['source_id']} DATE={job['payload'].get('date')}. Plan today's slate with the "
+                f"{skill} skill: one piece per active slot (with slot and meta), a tts job before every render "
+                "that needs a voice, one HyperFrames render bundle per video piece, then end with the single "
+                "JSON line the skill asks for.")
     if job["kind"] == "plan":
         return (f"Use the dan-autopilot skill. MODE=plan JOB_ID={job['id']} SOURCE_ID={job['source_id']}. "
                 "Plan the full slate for this source, write every piece and submit one render bundle per "
@@ -61,6 +69,7 @@ def job_env(job: dict, work_dir: Path) -> dict:
             e.pop(k, None)
     e.update({
         "DAN_MODE": job["kind"], "DAN_JOB_ID": str(job["id"]),
+        "DAN_SKILL": str((job["payload"] or {}).get("skill") or ""),
         "DAN_SOURCE_ID": str(job["source_id"] or ""), "DAN_PIECE_ID": str(job["piece_id"] or ""),
         "DAN_WORK_DIR": str(work_dir), "DAN_ORCH_DIR": os.path.dirname(os.path.abspath(__file__)),
         "DAN_HELPER": str(Path(ENGINE, HELPER_REL)),
@@ -144,6 +153,8 @@ def _bundle_dir(base: Path, name: str) -> Path:
 def _mock(job: dict, env: dict, t0: float) -> dict:
     try:
         base = Path(env["DAN_WORK_DIR"])
+        if job["kind"] == "plan" and env.get("DAN_SKILL"):
+            return _mock_daily(env, base, t0)
         if job["kind"] == "plan":
             ctx = _helper(env, "context")
             assert ctx["transcript_path"], "transcript missing"
@@ -189,3 +200,44 @@ def _mock(job: dict, env: dict, t0: float) -> dict:
         return {"ok": True, "result": final, "cost_usd": 0, "seconds": round(time.time() - t0)}
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "error": f"mock planner: {e}", "seconds": round(time.time() - t0)}
+
+
+def _mock_daily(env: dict, base: Path, t0: float) -> dict:
+    """What the planner does for MODE=plan DAN_SKILL=depthme-daily-10, scripted: one piece per active
+    slot; videos get a tts job (if they speak) and a HyperFrames bundle that runs after it."""
+    slots = _helper(env, "slots")["slots"]
+    slate = []
+    for sl in slots:
+        p = {"format": sl["format"], "recipe": sl["recipe"], "slot": sl["slot"], "platforms": sl["platforms"],
+             "title": f"Slot {sl['slot']} {sl['recipe']}", "hook": "Your inner voice is listening",
+             "caption": "Save this for tonight.", "hashtags": ["innervoice", "selftalk", "healing"],
+             "meta": {"slot": sl["slot"], "device": sl["recipe"], "hook_pattern": "signs-list",
+                      "trigger": "self-insight", "guide": "Shadow Work"}}
+        if sl["format"] == "4x5":
+            p["slides"] = {"storyline": "prompt list", "theme": "depthme",
+                           "slides": [{"text": "Journal prompts for tonight", "layout": "cover"},
+                                      {"text": "What did you not say today?", "layout": "mood"}]}
+        else:
+            p["duration_s"] = 20
+        slate.append(p)
+    (base / "slate.json").write_text(json.dumps(slate))
+    pieces = _helper(env, "slate", "--file", str(base / "slate.json"))["pieces"]
+    tts = bundles = 0
+    for p in pieces:
+        if p["format"] == "4x5":
+            continue
+        after = []
+        if p["recipe"] != "dm-signs-list":            # signs-list is text + music only
+            (base / f"{p['piece_id']}.txt").write_text("Your inner voice is listening. Answer it kindly.")
+            after = ["--after", _helper(env, "submit-tts", "--piece", p["piece_id"],
+                                        "--text-file", str(base / f"{p['piece_id']}.txt"))["job_id"]]
+            tts += 1
+        d = base / p["piece_id"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "render.sh").write_text("#!/bin/bash\nset -e\nnpx hyperframes render --variables-file vars.json "
+                                     "--output out/raw.mp4\nffmpeg -i out/raw.mp4 $(python3 $DAN_TOOLS/venc.py args final) out/video.mp4\n")
+        (d / "vars.json").write_text(json.dumps({"hook": "Your inner voice is listening"}))
+        _helper(env, "submit-bundle", "--piece", p["piece_id"], "--dir", str(d), *after)
+        bundles += 1
+    return {"ok": True, "result": {"ok": True, "pieces": len(pieces), "render_jobs": bundles, "tts_jobs": tts},
+            "cost_usd": 0, "seconds": round(time.time() - t0)}

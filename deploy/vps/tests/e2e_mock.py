@@ -125,7 +125,7 @@ def main() -> None:
     costs = db.execute("SELECT (result->>'cost_usd')::float FROM jobs WHERE kind IN ('transcribe','render') "
                        "AND status='done'").fetchall()
     assert costs and all(c[0] > 0 for c in costs), costs
-    print(f"   RunPod: {lines.count('run render')} renders sent, hard stop (max workers 0) + purge logged; "
+    print(f"   RunPod: {sum(x.startswith('run render') for x in lines)} renders sent, hard stop (max workers 0) + purge logged; "
           f"cost per job ~${costs[0][0]:.5f}")
 
     print("== the app renders the carousel; Dan swipes up on it -> Claude rewrites the slides, no bundle")
@@ -207,8 +207,8 @@ def main() -> None:
     for f in (r2 / f"sources/{app_sid}").iterdir():
         f.unlink()
     vid = db.execute("SELECT id FROM pieces WHERE source_id=%s AND format='9x16' LIMIT 1", (app_sid,)).fetchone()[0]
-    db.execute("UPDATE pieces SET status='fix_requested', fix_note='shorter', updated_at=now() - interval '1 minute' "
-               "WHERE id=%s", (vid,))
+    # the app stamps the swipe time (now): an older updated_at would predate the piece's QA re-edit jobs
+    db.execute("UPDATE pieces SET status='fix_requested', fix_note='shorter', updated_at=now() WHERE id=%s", (vid,))
     run(str(DEPLOY / "vps/orchestrator/orchestrator.py"), "--until-idle", "--max-seconds", "120")
     assert (r2 / f"sources/{app_sid}/original.mov").read_bytes() == b"\x03" * 4096
     assert (r2 / f"sources/{app_sid}/transcript.json").exists()
@@ -228,6 +228,34 @@ def main() -> None:
         got = {(r["Filter"].get("Prefix"), r.get("Expiration", {}).get("Days")) for r in r2_lifecycle.show(s3, "dan-content")}
     assert {("bundles/", 3), ("sources/", 7), ("pieces/", 30)} <= got and not any(p == "storyblocks/" for p, _ in got), got
     print(f"   rules on the bucket: {sorted(x for x in got if x[1])} (+ abort unfinished uploads after 1 day)")
+
+    print("== DepthMe 10-a-day: active brand_slots -> one daily source + plan, tts before renders that speak")
+    db.execute("INSERT INTO brand_slots (brand, slot, local_time, format, recipe, platforms, active) VALUES "
+               "('depthme',1,'07:00','9x16','dm-affirmation-claim','{tiktok,youtube}',true),"
+               "('depthme',2,'08:30','4x5','dan-carousel','{instagram}',true),"
+               "('depthme',3,'11:00','9x16','dm-signs-list','{tiktok,youtube}',true),"
+               "('depthme',4,'12:30','9x16','dm-hook-captions','{instagram,youtube}',false)")
+    day = db.execute("SELECT (now() AT TIME ZONE 'Africa/Nairobi')::date").fetchone()[0]
+    for _ in range(2):   # the second run must not add a second daily source or plan
+        run(str(DEPLOY / "vps/orchestrator/orchestrator.py"), "--until-idle", "--max-seconds", "120")
+    daily = db.execute("SELECT id, kind, brand, status FROM sources WHERE drive_file_id=%s",
+                       (f"depthme-daily-{day:%Y-%m-%d}",)).fetchall()
+    assert len(daily) == 1 and daily[0][1:] == ("daily", "depthme", "done"), daily
+    dsid = daily[0][0]
+    assert db.execute("SELECT count(*) FROM jobs WHERE source_id=%s AND kind='plan'", (dsid,)).fetchone()[0] == 1
+    rows = db.execute("SELECT id, slot, (meta->>'slot')::int, format, status, brand FROM pieces WHERE source_id=%s "
+                      "ORDER BY slot", (dsid,)).fetchall()
+    assert [(r[1], r[2], r[3], r[5]) for r in rows] == [(1, 1, "9x16", "depthme"), (2, 2, "4x5", "depthme"),
+                                                        (3, 3, "9x16", "depthme")], rows
+    assert [r[4] for r in rows] == ["ready", "planned", "ready"], rows   # the carousel waits for the app
+    tts = db.execute("SELECT id, piece_id, status FROM jobs WHERE source_id=%s AND kind='tts'", (dsid,)).fetchall()
+    assert len(tts) == 1 and tts[0][1] == rows[0][0] and tts[0][2] == "done", tts   # signs-list has no voice
+    after = db.execute("SELECT payload->'after' FROM jobs WHERE piece_id=%s AND kind='render'", (rows[0][0],)).fetchone()[0]
+    assert after == [str(tts[0][0])], after
+    log_lines = rp_log.read_text().splitlines()
+    assert log_lines.index(f"run tts {rows[0][0]}") < log_lines.index(f"run render {rows[0][0]}"), "render before its voice"
+    print(f"   daily source depthme-daily-{day:%Y-%m-%d}: slots 1-3 planned (slot 4 inactive), tts ran before the "
+          "voiced render, carousel left to the app; second run added nothing")
 
     print("== daily budget reached -> no GPU job is sent, one alert")
     spent = db.execute("SELECT sum((result->>'cost_usd')::numeric) FROM jobs WHERE result ? 'cost_usd'").fetchone()[0]

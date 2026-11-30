@@ -12,6 +12,10 @@ The bundle is job["bundle_key"] when the orchestrator sends it (null = no bundle
 timeout, missing output); a QA failure is ok=true + qa.pass=false.
 kind "transcribe" with no entry is built in: faster-whisper (WHISPER_MODEL, default large-v3), word timestamps ->
 transcript.json as a list of segments {"s", "e", "t", "w": [[start, end, word, probability], ...]}.
+kind "tts" with no entry is built in: DepthMe's ElevenLabs voice -> voice.wav (48 kHz mono) + words.json
+([{"w","s","e"}], the DepthMe templates' word timings). job["tts"] = {"text" | "text_path", "voice_id"?, "model"?,
+"settings"?}. Key and voice: ELEVENLABS_API_KEY / DEPTHME_VOICE_ID from the job env, else the worker env (an endpoint
+secret is better: a job env travels in the RunPod request). Never logged. TTS_MOCK=1 = a local stand-in voice.
 
 Env the entry script sees: DAN_VENC, DAN_ENGINE (/opt/dan-engine in the image, the repo locally),
 DAN_TOOLS (engine tools/, has venc.py), DAN_ASSETS (/assets in the image, library/ locally), DAN_JOB_ID, DAN_PIECE_ID, DAN_SOURCE_ID, plus the job's "env".
@@ -214,6 +218,77 @@ def transcribe(src, out, language=None, log=print):
     log(f"transcript: {len(res)} segments, {info.duration:.0f} s, language {info.language}, model {_whisper_name()}")
 
 
+# ---------------------------------------------------------------- tts (built in): DepthMe's ElevenLabs voice
+ELEVEN_URL = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
+
+
+def tts_words(chars, starts, ends):
+    """ElevenLabs character alignment -> [{"w","s","e"}] words (punctuation stays on its word, like words.py)"""
+    words, cur = [], None
+    for ch, a, b in zip(chars, starts, ends):
+        if ch.isspace():
+            if cur: words.append(cur); cur = None
+            continue
+        if cur is None: cur = {"w": "", "s": round(float(a), 3), "e": round(float(b), 3)}
+        cur["w"] += ch; cur["e"] = round(float(b), 3)
+    if cur: words.append(cur)
+    return words
+
+
+def tts_mock(text, wav, log):
+    """deterministic stand-in voice (no network, any OS): one soft tone per word, 2.6 words/s, pauses after punctuation"""
+    words, t, parts = [], 0.0, []
+    for w in text.split():
+        d = max(0.16, 0.055 * len(w.strip(".,!?;:")) + 0.08)
+        words.append({"w": w, "s": round(t, 3), "e": round(t + d, 3)})
+        parts.append((t, d)); t += d + (0.32 if w[-1] in ".!?" else 0.14 if w[-1] in ",;:" else 0.05)
+    import array, math, wave
+    sr = 48000; buf = array.array("h", bytes(2 * int((t + 0.3) * sr)))
+    for i, (a, d) in enumerate(parts):          # a soft tone per word with 15 ms fades
+        f, i0, n = 196 + 20 * (i % 3), int(a * sr), int(d * sr); fd = int(0.015 * sr)
+        for k in range(n):
+            env = min(1.0, k / fd, (n - k) / fd)
+            buf[i0 + k] = int(8000 * env * math.sin(2 * math.pi * f * k / sr))
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(buf.tobytes())
+    log(f"tts mock: {len(words)} words, {t:.1f} s")
+    return words
+
+
+def tts_job(job, work, log):
+    spec = job.get("tts") or {}
+    env = {**os.environ, **{k: str(v) for k, v in (job.get("env") or {}).items()}}
+    text = spec.get("text") or (work / safe_rel(spec["text_path"])).read_text()
+    text = " ".join(text.split())
+    outs = job.get("outputs") or []
+    wav = work / safe_rel(next((o["path"] for o in outs if o["path"].endswith(".wav")), "out/voice.wav"))
+    wj = work / safe_rel(next((o["path"] for o in outs if o["path"].endswith(".json")), "out/words.json"))
+    wav.parent.mkdir(parents=True, exist_ok=True); wj.parent.mkdir(parents=True, exist_ok=True)
+    if env.get("TTS_MOCK") == "1":
+        words = tts_mock(text, wav, log)
+    else:
+        key, voice = env.get("ELEVENLABS_API_KEY"), spec.get("voice_id") or env.get("DEPTHME_VOICE_ID")
+        if not key or not voice:
+            raise ValueError("tts needs ELEVENLABS_API_KEY and DEPTHME_VOICE_ID (job env or endpoint secret)")
+        import base64, urllib.request, urllib.error
+        body = {"text": text, "model_id": spec.get("model", "eleven_multilingual_v2"),
+                "voice_settings": spec.get("settings") or {"stability": 0.5, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": True}}
+        req = urllib.request.Request(ELEVEN_URL.format(voice=voice), data=json.dumps(body).encode(), method="POST",
+                                     headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                res = json.loads(r.read())
+        except urllib.error.HTTPError as e:   # the status and ElevenLabs' message only, never the key
+            raise RuntimeError(f"ElevenLabs HTTP {e.code}: {e.read()[:300].decode(errors='replace')}") from None
+        mp3 = wav.with_suffix(".mp3"); mp3.write_bytes(base64.b64decode(res["audio_base64"]))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(wav)], check=True)
+        mp3.unlink()
+        al = res.get("alignment") or res.get("normalized_alignment") or {}
+        words = tts_words(al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", []))
+        log(f"tts: {len(words)} words, voice {voice[:4]}…, model {body['model_id']}")
+    wj.write_text(json.dumps(words, separators=(",", ":"), ensure_ascii=False))
+
+
 # ---------------------------------------------------------------- one job
 def run_job(job, store, local=False, keep_venc=False, keep_dir=False):
     t0 = time.time()
@@ -248,7 +323,10 @@ def run_job(job, store, local=False, keep_venc=False, keep_dir=False):
         entry = job.get("entry")
         for o in job.get("outputs", []):
             (work / safe_rel(o["path"])).parent.mkdir(parents=True, exist_ok=True)
-        if kind == "transcribe" and not entry:
+        if kind == "tts" and not entry:
+            tts_job(job, work, log)
+            rc = 0
+        elif kind == "transcribe" and not entry:
             src = work / safe_rel(job["inputs"][0]["path"])
             outs = job.get("outputs") or [{"path": "out/transcript.json"}]
             transcribe(src, work / safe_rel(outs[0]["path"]), (job.get("env") or {}).get("LANGUAGE"), log)
@@ -266,7 +344,7 @@ def run_job(job, store, local=False, keep_venc=False, keep_dir=False):
             env.update({k: str(v) for k, v in (job.get("env") or {}).items()})
             if local and not keep_venc:
                 env["DAN_VENC"] = "libx264"
-            for k in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "RUNPOD_AI_API_KEY", "RUNPOD_WEBHOOK_GET_JOB"):
+            for k in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "RUNPOD_AI_API_KEY", "RUNPOD_WEBHOOK_GET_JOB", "ELEVENLABS_API_KEY"):
                 env.pop(k, None)  # the bundle never sees storage or RunPod secrets
             log(f"run {entry} (DAN_VENC={env['DAN_VENC']}, timeout {job.get('timeout_s', 3600)} s)")
             rc = _run(["bash", str(safe_rel(entry))], work, env, int(job.get("timeout_s", 3600)), log, stages)

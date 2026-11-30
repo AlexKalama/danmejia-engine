@@ -2,6 +2,8 @@
 
 Every TICK_S seconds:
   0. intake       every `uploaded` source (Drive watcher or the app's upload) -> exactly one transcribe job
+  0b. daily       once a day per brand with active brand_slots: a `daily` source + a plan job
+                  (DAN_SKILL=depthme-daily-10); postponed while the day's GPU budget is used up
   1. fix requests  pieces in fix_requested (swipe up) get a `refix` job
   2. GPU dispatch  every queued transcribe/render/qa job -> RunPod /run at once (RunPod's max workers
                    caps parallelism, so workers go straight from job to job); stops at the daily budget
@@ -48,7 +50,7 @@ from runpod_client import TERMINAL, MockRunPod, RunPod
 
 log = logging.getLogger("orchestrator")
 
-GPU_KINDS = ("transcribe", "render", "qa")
+GPU_KINDS = ("transcribe", "render", "qa", "tts")
 CLAUDE_KINDS = ("plan", "refix")
 MAX_IN_FLIGHT = int(os.environ.get("MAX_IN_FLIGHT", "0"))       # 0 = no limit: RunPod max workers caps it
 RUNPOD_MAX_WORKERS = int(os.environ.get("RUNPOD_MAX_WORKERS", "10"))
@@ -63,6 +65,8 @@ TICK_S = float(os.environ.get("TICK_S", "5"))
 FIX_GRACE_S = float(os.environ.get("FIX_GRACE_S", "15"))
 APP_URL = f"https://app.{os.environ['DOMAIN']}" if os.environ.get("DOMAIN") else "the swipe app"
 DRIVE_OUT = os.environ.get("DRIVE_OUTPUT_FOLDER_ID") or ""
+DAILY_PLAN_HOUR = int(os.environ.get("DAILY_PLAN_HOUR", "0"))   # brand-local hour the daily plan may start
+DAILY_SKILL = {"depthme": "depthme-daily-10"}
 DRIVE_MAX_TRIES = int(os.environ.get("DRIVE_MAX_TRIES", "8"))
 BRAND_DIR = {"dan": "Dan", "depthme": "DepthMe"}
 _tls = threading.local()
@@ -216,6 +220,34 @@ class Orchestrator:
                                 (jid, sid, Jsonb(transcribe_job(jid, sid, r["r2_key"]))))
             log.info("source %s uploaded -> transcribe job %s", sid, jid)
 
+    # ------------------------------------------------------------ 0b. daily sources
+    def daily_sources(self) -> None:
+        """CONTRACTS "DepthMe 10-a-day": one `daily` source per brand-local day for each brand with active
+        brand_slots, and its plan job. Idempotent on drive_file_id '<brand>-daily-<YYYY-MM-DD>'."""
+        brands = self.db.execute(
+            "SELECT brand, min(tz) tz, count(*) n FROM brand_slots WHERE active GROUP BY brand").fetchall()
+        for b in brands:
+            day, hour = (lambda r: (r["d"], r["h"]))(self.db.execute(
+                "SELECT (now() AT TIME ZONE %s)::date d, extract(hour FROM now() AT TIME ZONE %s)::int h",
+                (b["tz"], b["tz"])).fetchone())
+            fid = f"{b['brand']}-daily-{day:%Y-%m-%d}"
+            if hour < DAILY_PLAN_HOUR or self.db.execute("SELECT 1 FROM sources WHERE drive_file_id=%s",
+                                                         (fid,)).fetchone():
+                continue
+            if self.spent_today() >= DAILY_BUDGET:
+                continue   # no plan (Claude) for pieces the GPU could not render today; retried next tick
+            skill = DAILY_SKILL.get(b["brand"], f"{b['brand']}-daily")
+            with self.db.transaction():
+                row = self.db.execute(
+                    "INSERT INTO sources (drive_file_id, title, kind, status, brand) VALUES (%s,%s,'daily','planning',%s) "
+                    "ON CONFLICT (drive_file_id) DO NOTHING RETURNING id",
+                    (fid, f"{'DepthMe' if b['brand'] == 'depthme' else 'Dan'} daily {day:%Y-%m-%d}", b["brand"])).fetchone()
+                if not row:
+                    continue
+                self.db.execute("INSERT INTO jobs (kind, source_id, payload) VALUES ('plan',%s,%s)",
+                                (row["id"], Jsonb({"skill": skill, "date": f"{day:%Y-%m-%d}", "slots": b["n"]})))
+            log.info("daily source %s (%d active slots) -> plan job with %s", fid, b["n"], skill)
+
     # ------------------------------------------------------------ 1. fix requests
     def sweep_fix_requests(self) -> None:
         """Swipe-up notes -> refix jobs. Waits 15 s after the swipe: the app allows a 5 s undo
@@ -246,6 +278,20 @@ class Orchestrator:
         return float(self.db.execute(
             "SELECT coalesce(sum((result->>'cost_usd')::numeric), 0) c FROM jobs WHERE kind = ANY(%s) "
             "AND result ? 'cost_usd' AND updated_at >= date_trunc('day', now())", (list(GPU_KINDS),)).fetchone()["c"])
+
+    def deps_done(self, j: dict) -> bool:
+        """A render that needs a voice waits for its `tts` job(s) (payload.after). If one failed for good,
+        the render is parked with it."""
+        after = (j["payload"] or {}).get("after") or []
+        if not after:
+            return True
+        st = [r["status"] for r in self.db.execute("SELECT status FROM jobs WHERE id = ANY(%s::uuid[])",
+                                                    (after,)).fetchall()]
+        if "failed" in st:
+            self.db.execute("UPDATE jobs SET status='failed', result=%s, updated_at=now() WHERE id=%s",
+                            (Jsonb({"error": "its tts job failed"}), j["id"]))
+            return False
+        return len(st) == len(after) and all(x == "done" for x in st)
 
     def ensure_workers(self) -> bool:
         """Before a submit: undo our hard stop (or RunPod's own 7-day scale-down) once."""
@@ -289,7 +335,7 @@ class Orchestrator:
         if not self.ensure_workers():
             return
         for j in rows:
-            if not self.source_ready(j["source_id"]):
+            if not self.deps_done(j) or not self.source_ready(j["source_id"]):
                 continue
             payload = dict(j["payload"] or {})
             payload.setdefault("job_id", str(j["id"]))
@@ -614,7 +660,7 @@ class Orchestrator:
         # transcripts (R2 deletes sources/ after 7 days; a late refix needs them)
         for s in self.db.execute(
                 "SELECT s.id, s.title, s.brand, s.created_at created FROM sources s "
-                "WHERE s.status IN ('planning','rendering','done') AND NOT EXISTS "
+                "WHERE s.status IN ('planning','rendering','done') AND s.kind IS DISTINCT FROM 'daily' AND NOT EXISTS "
                 "(SELECT 1 FROM autopilot_state a WHERE a.key='transcript_drive:' || s.id::text)").fetchall():
             if self._drive_due(f"transcript:{s['id']}"):
                 self._drive_submit(f"transcript:{s['id']}", task_transcript_to_drive, dict(s))
@@ -656,8 +702,10 @@ class Orchestrator:
         sid = str(source_id)
         if time.time() - self.inputs_ok.get(sid, 0) < 3600:
             return True
-        s = self.db.execute("SELECT id, r2_key, drive_file_id, archive_drive_id, status FROM sources WHERE id=%s",
-                            (sid,)).fetchone()
+        s = self.db.execute("SELECT id, r2_key, drive_file_id, archive_drive_id, status, kind FROM sources "
+                            "WHERE id=%s", (sid,)).fetchone()
+        if s["kind"] == "daily":
+            return True   # a daily source has no raw file or transcript
         need = [s["r2_key"]] if s["r2_key"] else []
         if s["status"] not in ("uploaded", "transcribing"):
             need.append(f"sources/{sid}/transcript.json")
@@ -689,6 +737,7 @@ class Orchestrator:
     # ------------------------------------------------------------ loop
     def tick(self) -> None:
         self.intake_uploaded()
+        self.daily_sources()
         self.sweep_fix_requests()
         self.dispatch_gpu()
         self.poll_gpu()

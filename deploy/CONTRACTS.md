@@ -144,3 +144,23 @@ Goal: pay only for work that produces a piece. Nothing runs or is stored "just i
   real QA failure or your fix note.
 - Hermes: alerts and the daily health check are plain scripts that never call a model. The model runs only when
   you ask Hermes a question, on Haiku. If Hermes uses an API key, set a monthly spend limit in the Anthropic console.
+
+## DepthMe 10-a-day (added; from research/depthme/2026-11-20/REPORT.md)
+
+- Daily source: the orchestrator inserts one `sources` row per day for each brand with active `brand_slots`
+  (`kind='daily'`, `drive_file_id='<brand>-daily-<YYYY-MM-DD>'`, no R2 original, status `planning`) and starts a
+  `plan` job with `MODE=plan DAN_SKILL=depthme-daily-10`. The planner writes one piece per active slot, with
+  `pieces.slot` and `pieces.meta` (`slot, device, hook_pattern, trigger, guide`).
+- `brand_slots` holds the 10 DepthMe slots (seeded from the `depthme-daily-10` skill). An approved piece with a
+  `slot` is scheduled at that day's slot time (the next free day if it has passed). The app shows "x/10 approved".
+- `platform_caps`: the publisher never posts more than `per_day` to one brand account (DepthMe: TikTok 4,
+  Instagram 5, YouTube 6). Extra approvals roll to the next day.
+- Carousel themes: `pieces.slides.theme = "dan" | "depthme"` (default from `brand`), new layout `mood`, optional
+  `pieces.slides.aspect = "4x5" | "3x4"` (TikTok 1080x1440). DepthMe theme: midnight #050814, gold #F2CC66,
+  violet #8B6BFF, Outfit + JetBrains Mono.
+- Video recipes `dm-hook-captions`, `dm-affirmation-claim`, `dm-signs-list`, `dm-journal-prompt` are HyperFrames
+  templates (`.claude/skills/depthme-daily-10/templates/`). Their bundles carry the template folder + `vars.json`
+  and run `npx hyperframes render --variables-file vars.json`; the GPU image has Node 22, the HyperFrames CLI,
+  Chrome headless shell and `/assets/depthme/`.
+- Voice: a `tts` job kind renders DepthMe's chosen ElevenLabs voice (never a user's cloned voice) with word timings
+  into the bundle. `ELEVENLABS_API_KEY` in `deploy/.env`.

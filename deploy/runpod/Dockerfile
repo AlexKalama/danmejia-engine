@@ -15,7 +15,8 @@ ARG FFMPEG_URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild
 ARG FFMPEG_SHA256=f35327acf7cc44f2ef606101c1321d949ae2bcc88fd02b160c09386d5ba53acf
 ARG NODE_VERSION=22.23.5
 ARG NODE_SHA256=cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8
-ARG HYPERFRAMES_VERSION=0.9.70
+# HyperFrames: the version the DepthMe templates pin (templates/*/package.json)
+ARG HYPERFRAMES_VERSION=0.9.72
 ARG TORCH_VERSION=2.11.0+cu128
 ARG WITH_TORCH=1
 # faster-whisper models the engine loads by name (repo@revision), baked into the HF cache
@@ -64,7 +65,8 @@ RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-l
  && mkdir -p /opt/node && tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 && rm /tmp/node.tar.xz \
  && npm install -g --no-fund --no-audit "hyperframes@${HYPERFRAMES_VERSION}" \
  && hyperframes browser ensure \
- && hyperframes --help >/dev/null
+ && hyperframes --help >/dev/null \
+ && cd /tmp && npx --yes "hyperframes@${HYPERFRAMES_VERSION}" --help >/dev/null   # warm npx's cache: bundles run `npx --yes hyperframes@<pin> render`
 
 # Python 3.11 (python-build-standalone via uv) + the editor's locked deps + GPU extras
 COPY --from=uv /uv /uvx /usr/local/bin/
@@ -107,9 +109,14 @@ COPY deploy/runpod/build-assets/home-models/ /root/.ai-video-editor/models/
 #  hub/{DAN SOUNDTRAX, DAN SFX, VIRAL SFX PACK, ALL BROLLS, DAN ESSENTIALS (intros, end screens, Shorts outro)}:
 #  the HUB folders lane A's relocate.py maps to /assets/hub (~1 GB; the finished Great Wall/remix renders are left out)
 COPY deploy/runpod/build-assets/hub/ /assets/hub/
+# DepthMe (CONTRACTS "DepthMe 10-a-day"): fonts (Outfit, JetBrains Mono, the serif italic stand-in until Instrument
+# Serif's file is added), the guide art, and music/ when licensed beds are added there. Template bundles carry their
+# own copy; /assets/depthme is the shared source (render.sh MUSIC=<file> picks a bed from /assets/depthme/music).
+COPY .claude/skills/depthme-daily-10/templates/_assets/ /assets/depthme/
 RUN mkdir -p /assets/edits/lumpi-river/models \
  && ln -sf /assets/models/birefnet-portrait.onnx /assets/edits/lumpi-river/models/birefnet-portrait.onnx
-RUN mkdir -p /usr/local/share/fonts/dan && cp -r /assets/fonts/. /usr/local/share/fonts/dan/ && fc-cache -f >/dev/null
+RUN mkdir -p /usr/local/share/fonts/dan /usr/local/share/fonts/depthme && cp -r /assets/fonts/. /usr/local/share/fonts/dan/ \
+ && cp /assets/depthme/fonts/*.ttf /assets/depthme/fonts/*.woff2 /usr/local/share/fonts/depthme/ 2>/dev/null; fc-cache -f >/dev/null
 
 # Engine code (tools/, the vendored editor, library docs) at /opt/dan-engine
 COPY tools  /opt/dan-engine/tools

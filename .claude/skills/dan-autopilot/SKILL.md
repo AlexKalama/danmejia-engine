@@ -1,6 +1,6 @@
 ---
 name: dan-autopilot
-description: The Dan Autopilot server brain. Runs headless on the VPS (claude -p, started by the orchestrator) for one job at a time - MODE=plan turns a transcribed Drive source into a slate of 20-30 pieces (Shorts 9x16, long-form 16x9 and a few 4x5 carousels) with a pieces row and a render bundle each; MODE=refix re-edits one piece after a QA failure or Dan's swipe-up fix note. Reads the feedback table (Dan's taste), classifies the source with drive-intake, routes to dan-masterpiece-edit, dan-cinematic-edit, dan-guided-meditation, dan-shorts-chop, dan-book-doc or dan-carousel, and hands bundles to the GPU queue through scripts/autopilot.py. Use whenever a prompt says "Use the dan-autopilot skill", names MODE=plan or MODE=refix, or asks to plan or re-edit pieces on the autopilot server. Not for Mac edits Dan drives by hand.
+description: The Dan Autopilot server brain. Runs headless on the VPS (claude -p, started by the orchestrator) for one job at a time - MODE=plan turns a transcribed Drive source into a slate of 20-30 pieces (Shorts 9x16, long-form 16x9 and a few 4x5 carousels) with a pieces row and a render bundle each; MODE=plan with DAN_SKILL=depthme-daily-10 plans DepthMe's daily slate (one piece per active brand slot, HyperFrames dm-* bundles, a tts job for voiced pieces); MODE=refix re-edits one piece after a QA failure or Dan's swipe-up fix note. Reads the feedback table (Dan's taste), classifies the source with drive-intake, routes to dan-masterpiece-edit, dan-cinematic-edit, dan-guided-meditation, dan-shorts-chop, dan-book-doc or dan-carousel, and hands bundles to the GPU queue through scripts/autopilot.py. Use whenever a prompt says "Use the dan-autopilot skill", names MODE=plan or MODE=refix, or asks to plan or re-edit pieces on the autopilot server. Not for Mac edits Dan drives by hand.
 ---
 
 # Dan Autopilot: the server brain
@@ -18,6 +18,8 @@ python3 $H set-kind --kind talk
 python3 $H slate --file $DAN_WORK_DIR/slate.json
 python3 $H submit-bundle --piece <piece_id> --dir <bundle dir>      # videos only, never 4x5
 python3 $H set-slides --file $DAN_WORK_DIR/slides.json              # refix of a 4x5 carousel
+python3 $H slots                                                    # daily plan: active brand slots, today's date
+python3 $H submit-tts --piece <piece_id> --text-file voice.txt      # DepthMe voice -> pieces/<id>/voice.wav + words.json
 python3 $H piece            # refix: the piece, its fix_note / qa failures, last bundle key
 python3 $H get --key bundles/<job>.tar.gz --out $DAN_WORK_DIR/last.tar.gz
 ```
@@ -115,6 +117,38 @@ carousel, an app/practice carousel); never the other way round without a reason 
    `{"ok": true, "kind": "talk", "pieces": 24, "render_jobs": 21, "notes": "one line for Dan"}`
    The orchestrator checks the queue itself; a plan that queued no render job and wrote no
    carousel counts as failed.
+
+## MODE=plan with DAN_SKILL=depthme-daily-10 (a daily source)
+
+The prompt says `DAN_SKILL=depthme-daily-10` and `DATE=...`; the source has `kind = 'daily'`, brand
+`depthme`, no footage and no transcript (CONTRACTS "DepthMe 10-a-day"). Follow the
+`depthme-daily-10` skill (and `depthme-reel-style`) for what each slot says; this section is only
+the plumbing.
+
+1. `python3 $H slots`: the active slots (slot, time, format, recipe, platforms), today's date and
+   weekday in the slots' time zone (it picks the 7-day rotation theme) and slots already planned
+   (a retry: plan only the missing ones). Read `python3 $H feedback --limit 60` for DepthMe rows first.
+2. **One piece per active slot**, nothing more. Slate items carry `"slot": n` and
+   `"meta": {"device", "hook_pattern", "trigger", "guide"}` (the helper adds `meta.slot`), the slot's
+   `format`, `recipe` and `platforms`; `brand` is inherited (`depthme`). Never two pieces on the
+   same thought today. No `scheduled_at`: the app schedules an approved piece at its slot time.
+3. **Carousels (4x5)**: `slides` with `"theme": "depthme"` (layout `mood` allowed, optional
+   `"aspect": "3x4"` for TikTok); no bundle, the app draws them.
+4. **Videos (dm-* recipes)**: HyperFrames bundles. Copy the template folder from
+   `.claude/skills/depthme-daily-10/templates/<recipe>/` into the bundle dir, write `vars.json` and
+   the root `data-duration`; `render.sh` runs
+   `npx hyperframes render --variables-file vars.json --quality delivery --output out/raw.mp4`, then
+   the level 4.2 / 14 Mb/s encode with `$(python3 $DAN_TOOLS/venc.py args final)` to `out/video.mp4`,
+   `out/thumb.jpg` from 0.5 s and `out/qa.json`. Fonts and art come from `/assets/depthme/`.
+5. **Voice**: a template that speaks (affirmations, hook-captions, journal prompts read aloud) needs
+   its lines rendered first: write the exact spoken text to a file and run
+   `python3 $H submit-tts --piece <id> --text-file <file>` **before** `submit-bundle`. The render
+   then waits for that job and finds `in/voice.wav` and `in/words.json` (`[{"w","s","e"}]`, the
+   templates' word timings) in its bundle folder; point `vars.json` at them. The voice is DepthMe's
+   chosen ElevenLabs voice (the worker's secret), never a user's cloned voice. Text-only templates
+   (`dm-signs-list` with music only) need no tts.
+6. Finish with one line: `{"ok": true, "pieces": 10, "render_jobs": 7, "tts_jobs": 5, "notes": "..."}`.
+   A plan that queued no render job and wrote no carousel counts as failed.
 
 ## MODE=refix
 
