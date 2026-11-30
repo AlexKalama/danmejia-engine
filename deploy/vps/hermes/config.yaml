@@ -1,0 +1,54 @@
+# Hermes config for the Dan Autopilot operator. setup.sh copies this to /opt/data/config.yaml.
+# Hermes is NOT the job loop (the orchestrator is). It only: relays alerts, runs the daily health
+# check, and answers "status" questions on Telegram from the database (read-only role).
+
+# The model runs ONLY when someone asks Hermes a question (Telegram, WhatsApp, the app's Ask screen).
+# Alerts (webhook route below, deliver_only) and the daily health cron (--no-agent script) never call it.
+# Hermes authenticates to Anthropic with ANTHROPIC_API_KEY (API billing): set a monthly spend limit
+# in the Anthropic console. Haiku keeps those answers cheap.
+model:
+  provider: "anthropic"
+  default: "claude-haiku-5-5"
+
+# Only Dan's Telegram user (TELEGRAM_ALLOWED_USERS) can talk to it; cron output goes to his DM
+# (TELEGRAM_HOME_CHANNEL). Both come from the compose environment.
+
+terminal:
+  backend: local
+  # the status skill and health script read the db through this read-only URL
+  env_passthrough:
+    - DAN_RO_DATABASE_URL
+
+approvals:
+  mode: smart          # risky shell commands ask Dan in Telegram first
+  timeout: 300
+  cron_mode: deny      # cron jobs never run risky commands unattended
+  unattended_mode: deny
+  deny:
+    - "docker *"
+    - "rm -rf *"
+    - "psql * -c *DELETE*"
+    - "psql * -c *UPDATE*"
+    - "psql * -c *INSERT*"
+    - "psql * -c *DROP*"
+
+security:
+  allow_private_urls: false
+  allow_lazy_installs: false
+
+memory:
+  write_approval: false
+
+cron:
+  failure_nudge_threshold: 3
+
+# Alerts from the orchestrator arrive as POSTs on the webhook platform and go straight to
+# Telegram without an LLM call (deliver_only). WEBHOOK_ENABLED / WEBHOOK_PORT / WEBHOOK_SECRET
+# are set in the compose environment. Signature: generic HMAC-SHA256 (X-Webhook-Signature-V2).
+platforms:
+  webhook:
+    extra:
+      routes:
+        dan-alerts:
+          deliver: "telegram"
+          deliver_only: true

@@ -1,0 +1,202 @@
+import { openAsBlob } from 'node:fs';
+import path from 'node:path';
+import { BRAND_IDS, isBrand, type Brand } from './brands';
+
+// Postiz Public API client, coded to https://docs.postiz.com/public-api/openapi.json.
+// Base URL: POSTIZ_API_URL (self-hosted: https://post.<domain>/api/public/v1).
+// Auth: header "Authorization: <POSTIZ_API_KEY>" (no Bearer).
+
+export type Platform = 'youtube' | 'instagram' | 'tiktok';
+export const PLATFORMS: Platform[] = ['youtube', 'instagram', 'tiktok'];
+
+export interface Integration {
+  id: string;
+  name: string;
+  identifier: string; // youtube | instagram | instagram-standalone | tiktok | ...
+  picture?: string;
+  disabled: boolean;
+  profile?: string;
+  customer?: { id: string; name: string } | null; // Postiz client group: "Dan" / "DepthMe"
+}
+export interface MediaFile { id: string; name?: string; path: string; status?: 'ready' | 'processing' }
+export interface Media { id: string; path: string; thumbnailTimestamp?: number }
+export interface Tag { value: string; label: string }
+
+export interface YouTubeSettings {
+  __type: 'youtube';
+  title: string; // 2-100 chars
+  type: 'public' | 'private' | 'unlisted';
+  selfDeclaredMadeForKids?: 'yes' | 'no';
+  thumbnail?: Media;
+  tags?: Tag[];
+}
+export interface InstagramSettings {
+  __type: 'instagram' | 'instagram-standalone';
+  post_type: 'post' | 'story'; // a single video with post_type "post" is published as a Reel
+  is_trial_reel?: boolean;
+  collaborators?: { label: string }[];
+}
+export type TikTokPrivacy = 'PUBLIC_TO_EVERYONE' | 'MUTUAL_FOLLOW_FRIENDS' | 'FOLLOWER_OF_CREATOR' | 'SELF_ONLY';
+export interface TikTokSettings {
+  __type: 'tiktok';
+  title?: string; // max 90
+  privacy_level: TikTokPrivacy;
+  duet: boolean;
+  stitch: boolean;
+  comment: boolean;
+  autoAddMusic: 'yes' | 'no';
+  brand_content_toggle: boolean;
+  brand_organic_toggle: boolean;
+  video_made_with_ai?: boolean;
+  content_posting_method: 'DIRECT_POST' | 'UPLOAD';
+}
+export interface PostItem {
+  integration: { id: string };
+  value: { content: string; image?: Media[] }[];
+  group?: string;
+  settings: YouTubeSettings | InstagramSettings | TikTokSettings;
+}
+export interface CreatePostRequest {
+  type: 'draft' | 'schedule' | 'now';
+  date: string; // UTC ISO
+  shortLink: boolean;
+  tags: Tag[];
+  posts: PostItem[];
+}
+export type CreatePostResponse = { postId: string; integration: string }[];
+export interface PostizPost {
+  id: string;
+  content?: string;
+  publishDate?: string;
+  releaseURL?: string;
+  state: 'QUEUE' | 'PUBLISHED' | 'ERROR' | 'DRAFT';
+  error?: string | null;
+  integration?: { id: string; providerIdentifier?: string; name?: string };
+}
+
+export interface AnalyticsSeries { label: string; data: { total: string; date: string }[]; percentageChange?: number }
+
+export class PostizError extends Error {
+  constructor(message: string, public status: number, public retryAfterS?: number) {
+    super(message);
+  }
+}
+
+export function postizConfigured(): boolean {
+  return !!(process.env.POSTIZ_API_URL && process.env.POSTIZ_API_KEY);
+}
+
+function base(): string {
+  const u = process.env.POSTIZ_API_URL;
+  if (!u) throw new PostizError('POSTIZ_API_URL is not set', 0);
+  return u.replace(/\/+$/, '');
+}
+
+async function call<T>(method: string, p: string, body?: unknown, timeoutMs = 60_000): Promise<T> {
+  const headers: Record<string, string> = { Authorization: process.env.POSTIZ_API_KEY || '' };
+  let payload: BodyInit | undefined;
+  if (body instanceof FormData) payload = body;
+  else if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    payload = JSON.stringify(body);
+  }
+  let res: Response;
+  try {
+    res = await fetch(base() + p, { method, headers, body: payload, signal: AbortSignal.timeout(timeoutMs) });
+  } catch (e) {
+    throw new PostizError(`network: ${(e as Error).message}`, 0);
+  }
+  const text = await res.text();
+  if (!res.ok) {
+    const ra = Number(res.headers.get('retry-after')) || undefined;
+    let msg = text.slice(0, 400);
+    try {
+      const j = JSON.parse(text);
+      msg = typeof j.message === 'string' ? j.message : Array.isArray(j.message) ? j.message.join('; ') : msg;
+    } catch {}
+    throw new PostizError(`Postiz ${method} ${p} -> ${res.status}: ${msg}`, res.status, ra);
+  }
+  return (text ? JSON.parse(text) : null) as T;
+}
+
+export const postiz = {
+  integrations: () => call<Integration[]>('GET', '/integrations'),
+  findSlot: (integrationId: string) => call<{ date: string }>('GET', `/find-slot/${encodeURIComponent(integrationId)}`),
+  /** POST /upload, multipart field "file". The file is streamed from disk, never held in memory. */
+  async upload(file: string, contentType: string): Promise<MediaFile> {
+    const blob = await openAsBlob(file, { type: contentType });
+    const fd = new FormData();
+    fd.append('file', blob, path.basename(file));
+    return call<MediaFile>('POST', '/upload', fd, 30 * 60_000);
+  },
+  /** POST /upload-from-url: Postiz fetches a public HTTPS URL itself (we pass a fresh presigned R2 URL). */
+  uploadFromUrl: (url: string) => call<MediaFile>('POST', '/upload-from-url', { url }, 30 * 60_000),
+  analytics: (integrationId: string, days: number) =>
+    call<AnalyticsSeries[]>('GET', `/analytics/${encodeURIComponent(integrationId)}?date=${days}`),
+  postAnalytics: (postId: string, days: number) =>
+    call<AnalyticsSeries[]>('GET', `/analytics/post/${encodeURIComponent(postId)}?date=${days}`),
+  createPost: (body: CreatePostRequest) => call<CreatePostResponse>('POST', '/posts', body, 120_000),
+  listPosts: (startDate: string, endDate: string) =>
+    call<{ posts: PostizPost[] }>('GET', `/posts?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`),
+};
+
+const PLATFORM_MATCH: Record<Platform, string[]> = {
+  youtube: ['youtube'],
+  instagram: ['instagram', 'instagram-standalone'],
+  tiktok: ['tiktok'],
+};
+
+/** Which brand a Postiz channel belongs to: its Postiz client group ("DepthMe" -> depthme), else Dan. */
+export function brandOf(i: Integration): Brand {
+  return /depth/i.test(i.customer?.name || '') ? 'depthme' : 'dan';
+}
+
+export type ChannelMap = Record<Brand, Partial<Record<Platform, Integration>>>;
+
+/** brand -> platform -> channel. Pins: POSTIZ_INTEGRATION_<BRAND>_<PLATFORM> (and the old POSTIZ_INTEGRATION_<PLATFORM> for Dan). */
+export function channelsByBrand(list: Integration[]): ChannelMap {
+  const out: ChannelMap = { dan: {}, depthme: {} };
+  for (const b of BRAND_IDS) {
+    for (const p of PLATFORMS) {
+      const pin = process.env[`POSTIZ_INTEGRATION_${b.toUpperCase()}_${p.toUpperCase()}`] || (b === 'dan' ? process.env[`POSTIZ_INTEGRATION_${p.toUpperCase()}`] : undefined);
+      const found = pin
+        ? list.find((i) => i.id === pin)
+        : list.find((i) => !i.disabled && PLATFORM_MATCH[p].includes(i.identifier) && brandOf(i) === b);
+      if (found) out[b][p] = found;
+    }
+  }
+  return out;
+}
+
+export const channelKey = (brand: Brand, platform: Platform) => `${brand}:${platform}`;
+export function parseChannelKey(k: string): { brand: Brand; platform: Platform } | null {
+  const [b, p] = k.split(':');
+  if (!isBrand(b) || !(PLATFORMS as string[]).includes(p)) return null;
+  return { brand: b, platform: p as Platform };
+}
+
+/** platform -> integration, first enabled one per platform; env POSTIZ_INTEGRATION_<PLATFORM> pins an id. */
+export function pickIntegrations(list: Integration[]): Partial<Record<Platform, Integration>> {
+  const out: Partial<Record<Platform, Integration>> = {};
+  const match: Record<Platform, string[]> = {
+    youtube: ['youtube'],
+    instagram: ['instagram', 'instagram-standalone'],
+    tiktok: ['tiktok'],
+  };
+  for (const p of PLATFORMS) {
+    const pinned = process.env[`POSTIZ_INTEGRATION_${p.toUpperCase()}`];
+    const found = pinned
+      ? list.find((i) => i.id === pinned)
+      : list.find((i) => !i.disabled && match[p].includes(i.identifier));
+    if (found) out[p] = found;
+  }
+  return out;
+}
+
+const g = globalThis as unknown as { __danInteg?: { at: number; list: Integration[] } };
+export async function cachedIntegrations(maxAgeMs = 10 * 60_000): Promise<Integration[]> {
+  if (g.__danInteg && Date.now() - g.__danInteg.at < maxAgeMs) return g.__danInteg.list;
+  const list = await postiz.integrations();
+  g.__danInteg = { at: Date.now(), list };
+  return list;
+}

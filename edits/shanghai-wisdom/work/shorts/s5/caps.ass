@@ -1,0 +1,170 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,YU-Helvetica,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,94,100,-5,0,1,0,0,8,0,0,0,1
+Style: Y,BodoniH,138,&H0000FCFC,&H0000FCFC,&H00000000,&H2E001C1E,-1,-1,0,0,100,112,-8,0,1,0,0,8,0,0,0,1
+Style: B,Bodoni 72,110,&H0000FCFC,&H0000FCFC,&H00000000,&H00000000,0,-1,0,0,100,108,-3,0,1,0,0,8,0,0,0,1
+Style: D,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:01.49,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}So
+Dialogue: 3,0:00:00.31,0:00:00.71,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}regular
+Dialogue: 4,0:00:00.31,0:00:01.49,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}regular
+Dialogue: 3,0:00:00.39,0:00:00.79,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}maps
+Dialogue: 4,0:00:00.39,0:00:01.49,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}maps
+Dialogue: 2,0:00:01.51,0:00:02.73,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}don't really
+Dialogue: 2,0:00:02.25,0:00:02.73,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}work here
+Dialogue: 2,0:00:02.75,0:00:03.97,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}like I usually use
+Dialogue: 3,0:00:03.99,0:00:04.39,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Google
+Dialogue: 4,0:00:03.99,0:00:04.59,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Google
+Dialogue: 3,0:00:04.07,0:00:04.47,Y,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Maps
+Dialogue: 4,0:00:04.07,0:00:04.59,Y,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Maps
+Dialogue: 3,0:00:04.61,0:00:05.01,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}everywhere
+Dialogue: 4,0:00:04.61,0:00:05.11,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}everywhere
+Dialogue: 2,0:00:05.13,0:00:06.09,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}I think
+Dialogue: 3,0:00:05.63,0:00:06.03,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Google
+Dialogue: 4,0:00:05.63,0:00:06.09,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Google
+Dialogue: 3,0:00:05.71,0:00:06.09,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Maps
+Dialogue: 4,0:00:05.71,0:00:06.09,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Maps
+Dialogue: 2,0:00:06.11,0:00:09.13,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}are so
+Dialogue: 1,0:00:06.77,0:00:09.13,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}incredibly useful
+Dialogue: 2,0:00:06.77,0:00:09.13,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}incredibly useful
+Dialogue: 2,0:00:09.15,0:00:11.27,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}but here
+Dialogue: 2,0:00:10.89,0:00:11.27,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}in {\c&H00FCFC&}China{\c&HFFFFFF&}
+Dialogue: 2,0:00:11.29,0:00:12.71,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}they don't
+Dialogue: 1,0:00:11.87,0:00:12.71,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}work so
+Dialogue: 2,0:00:11.87,0:00:12.71,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}work so
+Dialogue: 2,0:00:12.73,0:00:14.21,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}there's another
+Dialogue: 2,0:00:13.17,0:00:14.21,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}application called
+Dialogue: 3,0:00:14.23,0:00:14.63,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Amap
+Dialogue: 4,0:00:14.23,0:00:15.10,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Amap
+Dialogue: 5,0:00:14.35,0:00:15.10,D,,0,0,0,,{\an7\pos(311,1211)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(307,0,773,1920))\blur.6\fad(0,90)}m 0 0 l 457 0 l 457 3 l 0 3 m 0 146 l 457 146 l 457 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 454 0 l 457 0 l 457 149 l 454 149 {\p0}
+Dialogue: 3,0:00:15.12,0:00:15.52,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Amap
+Dialogue: 4,0:00:15.12,0:00:15.99,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Amap
+Dialogue: 2,0:00:16.01,0:00:17.99,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}really work
+Dialogue: 1,0:00:16.81,0:00:17.99,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}good the
+Dialogue: 2,0:00:16.81,0:00:17.99,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}good the
+Dialogue: 2,0:00:18.01,0:00:19.05,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}interface is
+Dialogue: 2,0:00:18.79,0:00:19.05,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}not as
+Dialogue: 2,0:00:19.07,0:00:20.21,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}good as
+Dialogue: 1,0:00:19.39,0:00:20.21,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}Google but
+Dialogue: 2,0:00:19.39,0:00:20.21,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}Google but
+Dialogue: 2,0:00:20.23,0:00:20.89,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}what can you do
+Dialogue: 2,0:00:20.91,0:00:21.85,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}you're a
+Dialogue: 2,0:00:21.23,0:00:21.85,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}totally different
+Dialogue: 2,0:00:21.87,0:00:22.75,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}country so
+Dialogue: 1,0:00:22.49,0:00:22.75,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}you gotta
+Dialogue: 2,0:00:22.49,0:00:22.75,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}you gotta
+Dialogue: 2,0:00:22.77,0:00:23.99,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}use
+Dialogue: 4,0:00:22.95,0:00:23.99,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(311,0,311,1920)\t(0,300,\clip(311,0,769,1920))\fad(0,60)}Amap
+Dialogue: 6,0:00:22.95,0:00:23.55,D,,0,0,0,,{\an7\pos(327,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(327,1282,753,1282,0,300)\t(380,420,\1a&HFF&)\t(500,540,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:24.01,0:00:24.79,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}the good
+Dialogue: 2,0:00:24.45,0:00:24.79,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}thing about
+Dialogue: 3,0:00:24.81,0:00:25.19,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Amap
+Dialogue: 4,0:00:24.81,0:00:25.19,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Amap
+Dialogue: 2,0:00:25.21,0:00:25.75,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}is that you can
+Dialogue: 2,0:00:25.77,0:00:26.91,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}also order
+Dialogue: 3,0:00:26.55,0:00:26.91,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Uber
+Dialogue: 4,0:00:26.55,0:00:26.91,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Uber
+Dialogue: 2,0:00:26.93,0:00:27.49,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}from
+Dialogue: 3,0:00:27.19,0:00:27.49,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Amap
+Dialogue: 4,0:00:27.19,0:00:27.49,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Amap
+Dialogue: 2,0:00:27.51,0:00:28.96,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}just that's
+Dialogue: 1,0:00:28.05,0:00:28.96,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}pretty useful
+Dialogue: 2,0:00:28.05,0:00:28.96,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}pretty useful
+Dialogue: 3,0:00:28.98,0:00:29.38,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Amap
+Dialogue: 4,0:00:28.98,0:00:29.73,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Amap
+Dialogue: 5,0:00:29.75,0:00:30.25,D,,0,0,0,,{\an7\pos(343,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(343,0,343,1920)\t(0,260,\clip(343,0,737,1920))\t(280,480,\1a&HFF&)}m 0 0 l 395 0 l 395 94 l 0 94 {\p0}
+Dialogue: 6,0:00:29.75,0:00:30.61,D,,0,0,0,,{\an7\pos(343,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(339,0,339,1920)\t(0,260,\clip(339,0,741,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 375 0 l 395 0 l 395 3 l 375 3 m 392 0 l 395 0 l 395 20 l 392 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 375 91 l 395 91 l 395 94 l 375 94 m 392 74 l 395 74 l 395 94 l 392 94 {\p0}
+Dialogue: 2,0:00:29.75,0:00:30.61,W,,0,0,0,,{\an8\pos(540,1215)\clip(343,0,343,1920)\t(0,260,\clip(343,0,737,1920))\fad(90,0)}have been
+Dialogue: 2,0:00:30.63,0:00:31.07,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}my
+Dialogue: 3,0:00:30.79,0:00:31.07,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}savior
+Dialogue: 4,0:00:30.79,0:00:31.07,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}savior
+Dialogue: 2,0:00:31.09,0:00:32.53,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}here to go
+Dialogue: 3,0:00:32.55,0:00:32.95,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}everywhere
+Dialogue: 4,0:00:32.55,0:00:32.95,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}everywhere
+Dialogue: 2,0:00:32.97,0:00:34.31,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and the deal with
+Dialogue: 2,0:00:34.33,0:00:35.33,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}this transportation
+Dialogue: 2,0:00:34.73,0:00:35.33,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}is just
+Dialogue: 2,0:00:35.35,0:00:36.69,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}being
+Dialogue: 4,0:00:35.51,0:00:36.69,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(152,0,152,1920)\t(0,495,\clip(152,0,928,1920))\fad(0,60)\t(1060,1180,\alpha&HFF&)}pretty easy
+Dialogue: 6,0:00:35.51,0:00:36.30,D,,0,0,0,,{\an7\pos(168,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(168,1282,912,1282,0,495)\t(575,615,\1a&HFF&)\t(695,735,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 7,0:00:36.37,0:00:36.69,D,,0,0,0,,{\an7\pos(152,1274)\bord0\shad0\p1\1c&H00E3FF&\clip(152,0,152,1920)\t(0,180,\clip(152,0,928,1920))\t(200,320,\1a&HFF&)}m 0 0 l 775 0 l 775 141 l 0 141 {\p0}
+Dialogue: 8,0:00:36.37,0:00:36.69,Y,,0,0,0,,{\an8\pos(540,1264)\1c&H101010&\bord0\shad0\clip(152,0,152,1920)\t(0,180,\clip(152,0,928,1920))\t(200,320,\alpha&HFF&)}pretty easy
+Dialogue: 2,0:00:36.71,0:00:37.29,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}they don't have
+Dialogue: 3,0:00:37.31,0:00:37.53,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Uber
+Dialogue: 4,0:00:37.31,0:00:37.53,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Uber
+Dialogue: 2,0:00:37.55,0:00:38.63,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}or Grab but they
+Dialogue: 2,0:00:38.65,0:00:39.17,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}do have
+Dialogue: 2,0:00:39.19,0:00:40.57,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}a
+Dialogue: 3,0:00:39.65,0:00:40.05,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}DiDi
+Dialogue: 4,0:00:39.65,0:00:40.57,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}DiDi
+Dialogue: 5,0:00:39.77,0:00:40.57,D,,0,0,0,,{\an7\pos(358,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(354,0,726,1920))\blur.6\fad(0,90)}m 0 0 l 364 0 l 364 3 l 0 3 m 0 146 l 364 146 l 364 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 361 0 l 364 0 l 364 149 l 361 149 {\p0}
+Dialogue: 2,0:00:40.59,0:00:41.67,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}and you
+Dialogue: 1,0:00:41.49,0:00:41.67,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}know they
+Dialogue: 2,0:00:41.49,0:00:41.67,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}know they
+Dialogue: 2,0:00:41.69,0:00:42.13,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}have everything
+Dialogue: 2,0:00:42.15,0:00:42.69,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}in
+Dialogue: 3,0:00:42.35,0:00:42.69,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Alipay
+Dialogue: 4,0:00:42.35,0:00:42.69,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Alipay
+Dialogue: 5,0:00:42.71,0:00:43.21,D,,0,0,0,,{\an7\pos(339,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(339,0,339,1920)\t(0,260,\clip(339,0,741,1920))\t(280,480,\1a&HFF&)}m 0 0 l 402 0 l 402 94 l 0 94 {\p0}
+Dialogue: 6,0:00:42.71,0:00:43.66,D,,0,0,0,,{\an7\pos(339,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(335,0,335,1920)\t(0,260,\clip(335,0,745,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 382 0 l 402 0 l 402 3 l 382 3 m 399 0 l 402 0 l 402 20 l 399 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 382 91 l 402 91 l 402 94 l 382 94 m 399 74 l 402 74 l 402 94 l 399 94 {\p0}
+Dialogue: 2,0:00:42.71,0:00:43.93,W,,0,0,0,,{\an8\pos(540,1215)\clip(339,0,339,1920)\t(0,260,\clip(339,0,741,1920))\fad(90,0)}that's from
+Dialogue: 3,0:00:43.45,0:00:43.85,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Alipay
+Dialogue: 4,0:00:43.45,0:00:43.93,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Alipay
+Dialogue: 2,0:00:43.95,0:00:44.95,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you can get
+Dialogue: 3,0:00:44.97,0:00:45.37,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Uber
+Dialogue: 4,0:00:44.97,0:00:45.43,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Uber
+Dialogue: 2,0:00:45.45,0:00:46.21,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you can get
+Dialogue: 3,0:00:46.23,0:00:46.43,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}DiDi
+Dialogue: 4,0:00:46.23,0:00:46.43,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}DiDi
+Dialogue: 0,0:00:46.45,0:00:48.11,D,,0,0,0,,{\an7\pos(185,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 709 0 l 709 80 l 0 80 {\p0}
+Dialogue: 2,0:00:46.45,0:00:48.11,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}you can
+Dialogue: 2,0:00:47.33,0:00:48.11,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}get Meituan
+Dialogue: 0,0:00:48.13,0:00:48.91,D,,0,0,0,,{\an7\pos(318,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 444 0 l 444 80 l 0 80 {\p0}
+Dialogue: 2,0:00:48.13,0:00:48.91,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}which is like
+Dialogue: 0,0:00:48.93,0:00:49.95,D,,0,0,0,,{\an7\pos(200,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 680 0 l 680 150 l 0 150 {\p0}
+Dialogue: 4,0:00:48.93,0:00:49.95,Y,,0,0,0,,{\an8\pos(540,1205)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(198,0,198,1920)\t(0,405,\clip(198,0,882,1920))\fad(0,60)}Uber Eats
+Dialogue: 6,0:00:48.93,0:00:49.63,D,,0,0,0,,{\an7\pos(214,1223)\bord0\shad0\p1\1c&HFFFFFF&\move(214,1223,866,1223,0,405)\t(485,525,\1a&HFF&)\t(605,645,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:49.97,0:00:50.53,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}if you get
+Dialogue: 2,0:00:50.55,0:00:51.07,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}the
+Dialogue: 3,0:00:50.73,0:00:51.07,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}premium
+Dialogue: 4,0:00:50.73,0:00:51.07,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}premium
+Dialogue: 2,0:00:51.09,0:00:52.49,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}ones usually
+Dialogue: 1,0:00:52.07,0:00:52.49,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}get like
+Dialogue: 2,0:00:52.07,0:00:52.49,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}get like
+Dialogue: 2,0:00:52.51,0:00:53.67,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}some kick-ass
+Dialogue: 2,0:00:53.69,0:00:55.21,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}Ubers like really
+Dialogue: 3,0:00:55.23,0:00:55.63,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}brand new cars
+Dialogue: 4,0:00:55.23,0:00:56.57,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}brand new cars
+Dialogue: 5,0:00:55.35,0:00:56.57,D,,0,0,0,,{\an7\pos(231,1211)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(227,0,853,1920))\blur.6\fad(0,90)}m 0 0 l 617 0 l 617 3 l 0 3 m 0 111 l 617 111 l 617 114 l 0 114 m 0 0 l 3 0 l 3 114 l 0 114 m 614 0 l 617 0 l 617 114 l 614 114 {\p0}
+Dialogue: 2,0:00:56.59,0:00:57.43,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and like really
+Dialogue: 3,0:00:57.45,0:00:57.81,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}luxury
+Dialogue: 4,0:00:57.45,0:00:57.81,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}luxury
+Dialogue: 2,0:00:57.83,0:00:59.53,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Chinese cars yeah
+Dialogue: 2,0:00:59.55,0:01:01.01,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}you just need
+Dialogue: 3,0:00:59.95,0:01:00.35,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Alipay
+Dialogue: 4,0:00:59.95,0:01:01.01,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Alipay
+Dialogue: 2,0:01:01.03,0:01:01.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to pay for stuff
+Dialogue: 2,0:01:01.87,0:01:03.21,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}in {\c&H00FCFC&}China{\c&HFFFFFF&}
+Dialogue: 3,0:01:02.35,0:01:02.75,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}DiDi
+Dialogue: 4,0:01:02.35,0:01:03.21,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}DiDi
+Dialogue: 5,0:01:02.47,0:01:03.21,D,,0,0,0,,{\an7\pos(358,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(354,0,726,1920))\blur.6\fad(0,90)}m 0 0 l 364 0 l 364 3 l 0 3 m 0 146 l 364 146 l 364 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 361 0 l 364 0 l 364 149 l 361 149 {\p0}
+Dialogue: 5,0:01:03.23,0:01:03.73,D,,0,0,0,,{\an7\pos(479,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(479,0,479,1920)\t(0,260,\clip(479,0,601,1920))\t(280,480,\1a&HFF&)}m 0 0 l 122 0 l 122 94 l 0 94 {\p0}
+Dialogue: 6,0:01:03.23,0:01:03.95,D,,0,0,0,,{\an7\pos(479,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(475,0,475,1920)\t(0,260,\clip(475,0,605,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 102 0 l 122 0 l 122 3 l 102 3 m 119 0 l 122 0 l 122 20 l 119 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 102 91 l 122 91 l 122 94 l 102 94 m 119 74 l 122 74 l 122 94 l 119 94 {\p0}
+Dialogue: 2,0:01:03.23,0:01:03.95,W,,0,0,0,,{\an8\pos(540,1215)\clip(479,0,479,1920)\t(0,260,\clip(479,0,601,1920))\fad(90,0)}or
+Dialogue: 3,0:01:03.53,0:01:03.93,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Uber
+Dialogue: 4,0:01:03.53,0:01:03.95,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Uber
+Dialogue: 2,0:01:03.97,0:01:05.17,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}is being
+Dialogue: 4,0:01:04.41,0:01:05.17,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(285,0,285,1920)\t(0,315,\clip(285,0,795,1920))\fad(0,60)}so easy
+Dialogue: 6,0:01:04.41,0:01:05.02,D,,0,0,0,,{\an7\pos(301,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(301,1282,779,1282,0,315)\t(395,435,\1a&HFF&)\t(515,555,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:01:05.19,0:01:06.66,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}and it's
+Dialogue: 3,0:01:05.93,0:01:06.33,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}cheap
+Dialogue: 4,0:01:05.93,0:01:06.66,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}cheap

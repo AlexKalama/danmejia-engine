@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "storyblocks": {
+      "type": "http",
+      "url": "https://mcp.storyblocks.com/mcp"
+    }
+  }
+}

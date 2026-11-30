@@ -1,0 +1,142 @@
+import { randomUUID } from 'node:crypto';
+import { createWriteStream } from 'node:fs';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { createReadStream } from 'node:fs';
+import { q } from './db';
+import { localPath, storageMode } from './storage';
+import type { Brand } from './brands';
+
+// Record / upload from the phone straight into the autopilot.
+// CONTRACTS "Brands and intake": one intake path. The app gets the file into R2 at
+// sources/<id>/original.<ext>, then inserts the sources row with status 'uploaded', r2_key and brand,
+// and nothing else: lane C's orchestrator turns every 'uploaded' source into its transcribe job.
+// 1. start    -> a new source id (no row yet) + R2 multipart upload
+// 2. part n   -> 8 MB chunks, each retried by the client; R2 UploadPart (local: part files)
+// 3. complete -> object in R2, then INSERT sources (..., status 'uploaded', drive_file_id 'app-upload-<uuid>')
+
+export const CHUNK = 8 * 1024 * 1024;
+const EXT = new Set(['.mp4', '.mov', '.m4v', '.webm', '.mkv', '.insv']);
+
+type Up = { key: string; ext: string; uploadId?: string; etags: Map<number, string>; created: number; title: string; brand: Brand; duration_s: number | null };
+const g = globalThis as unknown as { __danUploads?: Map<string, Up> };
+const ups = () => (g.__danUploads ||= new Map());
+
+async function s3() {
+  const mod = await import('@aws-sdk/client-s3');
+  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = process.env;
+  const client = new mod.S3Client({
+    region: 'auto',
+    endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId: R2_ACCESS_KEY_ID!, secretAccessKey: R2_SECRET_ACCESS_KEY! },
+  });
+  return { client, mod, bucket: process.env.R2_BUCKET || 'dan-content' };
+}
+
+export function extOf(filename: string, type: string): string {
+  const e = path.extname(filename || '').toLowerCase();
+  if (EXT.has(e)) return e;
+  if (/quicktime/.test(type)) return '.mov';
+  if (/webm/.test(type)) return '.webm';
+  return '.mp4';
+}
+
+export async function startUpload(b: { filename: string; type: string; title: string; brand: Brand; duration_s?: number | null }): Promise<{ id: string; chunk: number; direct: boolean }> {
+  const ext = extOf(b.filename, b.type);
+  const title = (b.title || b.filename || 'Recorded on the phone').slice(0, 200);
+  const row = { id: randomUUID() };
+  const key = `sources/${row.id}/original${ext}`;
+  const duration = b.duration_s && Number.isFinite(b.duration_s) ? b.duration_s : null;
+  const up: Up = { key, ext, etags: new Map(), created: Date.now(), title, brand: b.brand, duration_s: duration };
+  if (storageMode() === 'r2') {
+    const { client, mod, bucket } = await s3();
+    const r = await client.send(new mod.CreateMultipartUploadCommand({ Bucket: bucket, Key: key, ContentType: b.type || 'video/mp4' }));
+    up.uploadId = r.UploadId;
+  } else {
+    await mkdir(localPath(`uploads/${row.id}/x`).replace(/\/x$/, ''), { recursive: true });
+  }
+  ups().set(row.id, up);
+  return { id: row.id, chunk: CHUNK, direct: storageMode() === 'r2' };
+}
+
+export class UploadGone extends Error {}
+
+export async function putPart(id: string, n: number, body: Buffer): Promise<void> {
+  const up = ups().get(id);
+  if (!up) throw new UploadGone('upload not found (server restarted?): start again');
+  if (n < 1 || n > 10_000) throw new Error('bad part number');
+  if (storageMode() === 'r2') {
+    const { client, mod, bucket } = await s3();
+    const r = await client.send(new mod.UploadPartCommand({ Bucket: bucket, Key: up.key, UploadId: up.uploadId, PartNumber: n, Body: body }));
+    up.etags.set(n, r.ETag!);
+  } else {
+    await writeFile(localPath(`uploads/${id}/${String(n).padStart(5, '0')}`), body);
+    up.etags.set(n, 'local');
+  }
+}
+
+/** Presigned UploadPart URLs (1 h) so the phone PUTs each 8 MB part straight to R2 (CONTRACTS: presigned multipart). */
+export async function signParts(id: string, from: number, to: number): Promise<{ n: number; url: string }[]> {
+  const up = ups().get(id);
+  if (!up) throw new UploadGone('upload not found (server restarted?): start again');
+  if (storageMode() !== 'r2' || !up.uploadId) return [];
+  const { client, mod, bucket } = await s3();
+  const { getSignedUrl } = await import('@aws-sdk/s3-request-presigner');
+  const out: { n: number; url: string }[] = [];
+  for (let n = Math.max(1, from); n <= Math.min(to, from + 49, 10_000); n++) {
+    out.push({ n, url: await getSignedUrl(client, new mod.UploadPartCommand({ Bucket: bucket, Key: up.key, UploadId: up.uploadId, PartNumber: n }), { expiresIn: 3600 }) });
+  }
+  return out;
+}
+
+export async function completeUpload(id: string, parts: number, etags: Record<string, string> = {}): Promise<{ key: string }> {
+  const up = ups().get(id);
+  if (!up) throw new UploadGone('upload not found (server restarted?): start again');
+  for (const [n, tag] of Object.entries(etags)) if (/^\d+$/.test(n) && typeof tag === 'string' && tag) up.etags.set(Number(n), tag);
+  for (let n = 1; n <= parts; n++) if (!up.etags.has(n)) throw new Error(`part ${n} missing`);
+  if (storageMode() === 'r2') {
+    const { client, mod, bucket } = await s3();
+    await client.send(new mod.CompleteMultipartUploadCommand({
+      Bucket: bucket, Key: up.key, UploadId: up.uploadId,
+      MultipartUpload: { Parts: Array.from({ length: parts }, (_, i) => ({ PartNumber: i + 1, ETag: up.etags.get(i + 1)! })) },
+    }));
+  } else {
+    const dir = localPath(`uploads/${id}/x`).replace(/\/x$/, '');
+    const out = localPath(up.key);
+    await mkdir(path.dirname(out), { recursive: true });
+    const ws = createWriteStream(out);
+    for (const f of (await readdir(dir)).sort()) await pipeline(createReadStream(path.join(dir, f)), ws, { end: false });
+    ws.end();
+    await new Promise<void>((ok) => ws.on('finish', () => ok()));
+    await rm(dir, { recursive: true, force: true });
+  }
+  ups().delete(id);
+  await q(
+    `INSERT INTO sources (id, drive_file_id, title, duration_s, status, r2_key, brand) VALUES ($1,$2,$3,$4,'uploaded',$5,$6)`,
+    [id, `app-upload-${randomUUID()}`, up.title, up.duration_s, up.key, up.brand],
+  );
+  return { key: up.key };
+}
+
+export async function abortUpload(id: string): Promise<void> {
+  const up = ups().get(id);
+  ups().delete(id);
+  if (up?.uploadId && storageMode() === 'r2') {
+    const { client, mod, bucket } = await s3();
+    await client.send(new mod.AbortMultipartUploadCommand({ Bucket: bucket, Key: up.key, UploadId: up.uploadId })).catch(() => {});
+  }
+  if (storageMode() === 'local') await rm(localPath(`uploads/${id}/x`).replace(/\/x$/, ''), { recursive: true, force: true }).catch(() => {});
+}
+
+/** Recent phone uploads with where they are in the pipeline. */
+export async function recentUploads(brand: Brand | null) {
+  return q<{ id: string; title: string; brand: string; status: string; error: string | null; created_at: string; pieces: number; ready: number; duration_s: number | null }>(
+    `SELECT s.id, s.title, s.brand, s.status, s.error, s.created_at, s.duration_s::float8 AS duration_s,
+            count(p.id)::int AS pieces, count(p.id) FILTER (WHERE p.status = 'ready')::int AS ready
+     FROM sources s LEFT JOIN pieces p ON p.source_id = s.id
+     WHERE s.drive_file_id LIKE 'app-upload-%' AND ($1::text IS NULL OR s.brand = $1)
+     GROUP BY s.id ORDER BY s.created_at DESC LIMIT 30`,
+    [brand],
+  );
+}

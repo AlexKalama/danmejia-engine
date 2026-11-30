@@ -1,0 +1,2 @@
+# PostHog public project key shipped inside the third-party media-use skill (write-only by design, not ours)
+.agents/skills/media-use/scripts/lib/telemetry.mjs:generic-api-key:12

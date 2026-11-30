@@ -1,0 +1,4 @@
+# GPU-only extras on top of vendor/ai-video-editor/.../requirements.lock (installed with --require-hashes first).
+onnxruntime-gpu==1.30.0
+runpod==2.3.0
+boto3==1.44.7

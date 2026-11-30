@@ -1,0 +1,1308 @@
+{
+ "run": "depthme/2026-11-20",
+ "ranked": [
+  {
+   "channel_id": "UCA-mWX9CvCTVFWRMb9bKc9w",
+   "channel": "Dan Martell",
+   "handle": "danmartell",
+   "hits": 1,
+   "hit_views": 12796498,
+   "queries": [
+    "shadow work shorts"
+   ],
+   "subscribers": 3170000,
+   "title": "Dan Martell",
+   "shorts": {
+    "listed": 60,
+    "median_views": 17000,
+    "p90_views": 41000,
+    "max_views": 139000,
+    "outlier_rate": 0.067,
+    "score": 19278
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 254000,
+    "p90_views": 1100000,
+    "max_views": 3400000,
+    "outlier_rate": 0.183,
+    "score": 346964
+   },
+   "format": "long",
+   "median_views": 254000,
+   "p90_views": 1100000,
+   "max_views": 3400000,
+   "outlier_rate": 0.183,
+   "score": 346964,
+   "platform": "youtube",
+   "views_per_sub": 0.08
+  },
+  {
+   "channel_id": "UCXXuuXFaUxP2BmsFA8f8XkQ",
+   "channel": "Michael J. Murphy",
+   "handle": "MichaelJMurphy",
+   "hits": 1,
+   "hit_views": 1110224,
+   "queries": [
+    "anxiety relief shorts"
+   ],
+   "subscribers": 1510000,
+   "title": "Michael J. Murphy",
+   "shorts": null,
+   "long": {
+    "listed": 60,
+    "median_views": 234000,
+    "p90_views": 1400000,
+    "max_views": 14000000,
+    "outlier_rate": 0.2,
+    "score": 327600
+   },
+   "format": "long",
+   "median_views": 234000,
+   "p90_views": 1400000,
+   "max_views": 14000000,
+   "outlier_rate": 0.2,
+   "score": 327600,
+   "platform": "youtube",
+   "views_per_sub": 0.155
+  },
+  {
+   "channel_id": "UC9zs_bkRRTJa2kRsakFaFmw",
+   "channel": "Doggyland - Kids Songs & Nursery Rhymes",
+   "handle": "DoggylandKids",
+   "hits": 1,
+   "hit_views": 20461036,
+   "queries": [
+    "affirmations shorts"
+   ],
+   "subscribers": 1420000,
+   "title": "Doggyland - Kids Songs & Nursery Rhymes",
+   "shorts": {
+    "listed": 60,
+    "median_views": 102500,
+    "p90_views": 177000,
+    "max_views": 3100000,
+    "outlier_rate": 0.05,
+    "score": 112750
+   },
+   "long": {
+    "listed": 58,
+    "median_views": 199000,
+    "p90_views": 609000,
+    "max_views": 3600000,
+    "outlier_rate": 0.121,
+    "score": 247158
+   },
+   "format": "long",
+   "median_views": 199000,
+   "p90_views": 609000,
+   "max_views": 3600000,
+   "outlier_rate": 0.121,
+   "score": 247158,
+   "platform": "youtube",
+   "views_per_sub": 0.14
+  },
+  {
+   "channel_id": "UCQs_5G60L7Ootu7XlEyd_GA",
+   "channel": "Anna Engelschall",
+   "handle": "annaengelschall",
+   "hits": 1,
+   "hit_views": 4063899,
+   "queries": [
+    "glow up mindset shorts",
+    "morning routine mindset shorts"
+   ],
+   "subscribers": 324000,
+   "title": "Anna Engelschall",
+   "shorts": {
+    "listed": 60,
+    "median_views": 129000,
+    "p90_views": 1100000,
+    "max_views": 16000000,
+    "outlier_rate": 0.233,
+    "score": 189114
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 87500,
+    "p90_views": 373000,
+    "max_views": 4000000,
+    "outlier_rate": 0.183,
+    "score": 119525
+   },
+   "format": "shorts",
+   "median_views": 129000,
+   "p90_views": 1100000,
+   "max_views": 16000000,
+   "outlier_rate": 0.233,
+   "score": 189114,
+   "platform": "youtube",
+   "views_per_sub": 0.398
+  },
+  {
+   "channel_id": "UCM-rbHJdqAZimcsong2KPNg",
+   "channel": "NOCTURNUM.",
+   "handle": "nocturnumsubliminals",
+   "hits": 1,
+   "hit_views": 1348134,
+   "queries": [
+    "manifestation shorts"
+   ],
+   "subscribers": 154000,
+   "title": "NOCTURNUM.",
+   "shorts": null,
+   "long": {
+    "listed": 41,
+    "median_views": 149000,
+    "p90_views": 362000,
+    "max_views": 1700000,
+    "outlier_rate": 0.073,
+    "score": 170754
+   },
+   "format": "long",
+   "median_views": 149000,
+   "p90_views": 362000,
+   "max_views": 1700000,
+   "outlier_rate": 0.073,
+   "score": 170754,
+   "platform": "youtube",
+   "views_per_sub": 0.968
+  },
+  {
+   "channel_id": "UCAPByrKU5-R1emswVlyH_-g",
+   "channel": "Motiversity",
+   "handle": "motiversity",
+   "hits": 1,
+   "hit_views": 5575734,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 4240000,
+   "title": "Motiversity",
+   "shorts": {
+    "listed": 60,
+    "median_views": 20000,
+    "p90_views": 29000,
+    "max_views": 79000,
+    "outlier_rate": 0.017,
+    "score": 20680
+   },
+   "long": {
+    "listed": 58,
+    "median_views": 112000,
+    "p90_views": 466000,
+    "max_views": 765000,
+    "outlier_rate": 0.155,
+    "score": 146720
+   },
+   "format": "long",
+   "median_views": 112000,
+   "p90_views": 466000,
+   "max_views": 765000,
+   "outlier_rate": 0.155,
+   "score": 146720,
+   "platform": "youtube",
+   "views_per_sub": 0.026
+  },
+  {
+   "channel_id": "UCUWG17RpxXBZ4avKIqPX6CQ",
+   "channel": "Day One Films",
+   "handle": "dayonefilmsofficial",
+   "hits": 1,
+   "hit_views": 622631,
+   "queries": [
+    "dopamine detox shorts"
+   ],
+   "subscribers": 104000,
+   "title": "Day One Films",
+   "shorts": null,
+   "long": {
+    "listed": 24,
+    "median_views": 67000,
+    "p90_views": 308000,
+    "max_views": 6300000,
+    "outlier_rate": 0.167,
+    "score": 89378
+   },
+   "format": "long",
+   "median_views": 67000,
+   "p90_views": 308000,
+   "max_views": 6300000,
+   "outlier_rate": 0.167,
+   "score": 89378,
+   "platform": "youtube",
+   "views_per_sub": 0.644
+  },
+  {
+   "channel_id": "UCQsPZtbK2pfmtnZ94g5P2aQ",
+   "channel": "NEVILLE & THE LAW",
+   "handle": "NEVILLETHELAW",
+   "hits": 1,
+   "hit_views": 474827,
+   "queries": [
+    "neville goddard shorts"
+   ],
+   "subscribers": 90700,
+   "title": "NEVILLE & THE LAW",
+   "shorts": null,
+   "long": {
+    "listed": 60,
+    "median_views": 44500,
+    "p90_views": 345000,
+    "max_views": 988000,
+    "outlier_rate": 0.267,
+    "score": 68263
+   },
+   "format": "long",
+   "median_views": 44500,
+   "p90_views": 345000,
+   "max_views": 988000,
+   "outlier_rate": 0.267,
+   "score": 68263,
+   "platform": "youtube",
+   "views_per_sub": 0.491
+  },
+  {
+   "channel_id": "UCsT0YIqwnpJCM-mx7-gSA4Q",
+   "channel": "TEDx Talks",
+   "handle": "TEDx",
+   "hits": 1,
+   "hit_views": 6159,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 44800000,
+   "title": "TEDx Talks",
+   "shorts": {
+    "listed": 60,
+    "median_views": 40000,
+    "p90_views": 88000,
+    "max_views": 472000,
+    "outlier_rate": 0.067,
+    "score": 45359
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 76,
+    "p90_views": 690,
+    "max_views": 27000,
+    "outlier_rate": 0.25,
+    "score": 114
+   },
+   "format": "shorts",
+   "median_views": 40000,
+   "p90_views": 88000,
+   "max_views": 472000,
+   "outlier_rate": 0.067,
+   "score": 45359,
+   "platform": "youtube",
+   "views_per_sub": 0.001
+  },
+  {
+   "channel_id": "UC-xRq-D2HiXAYgBtibZnVFg",
+   "channel": "RelentX",
+   "handle": "officialRelentx",
+   "hits": 1,
+   "hit_views": 343043,
+   "queries": [
+    "self improvement shorts"
+   ],
+   "subscribers": 205000,
+   "title": "RelentX",
+   "shorts": null,
+   "long": {
+    "listed": 59,
+    "median_views": 21000,
+    "p90_views": 452000,
+    "max_views": 3400000,
+    "outlier_rate": 0.373,
+    "score": 36666
+   },
+   "format": "long",
+   "median_views": 21000,
+   "p90_views": 452000,
+   "max_views": 3400000,
+   "outlier_rate": 0.373,
+   "score": 36666,
+   "platform": "youtube",
+   "views_per_sub": 0.102
+  },
+  {
+   "channel_id": "UC7I2tPHtve2GtBKJwvhF1Wg",
+   "channel": "QuickTalks",
+   "handle": "QuickTalks",
+   "hits": 1,
+   "hit_views": 55640,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 48900,
+   "title": "QuickTalks",
+   "shorts": null,
+   "long": {
+    "listed": 60,
+    "median_views": 25000,
+    "p90_views": 191000,
+    "max_views": 2000000,
+    "outlier_rate": 0.2,
+    "score": 35000
+   },
+   "format": "long",
+   "median_views": 25000,
+   "p90_views": 191000,
+   "max_views": 2000000,
+   "outlier_rate": 0.2,
+   "score": 35000,
+   "platform": "youtube",
+   "views_per_sub": 0.511
+  },
+  {
+   "channel_id": "UCcE0I9hPJ06kiSaq_Fyu6xQ",
+   "channel": "Ascendure",
+   "handle": "Ascendure",
+   "hits": 1,
+   "hit_views": 348975,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 208000,
+   "title": "Ascendure",
+   "shorts": {
+    "listed": 60,
+    "median_views": 26500,
+    "p90_views": 77000,
+    "max_views": 3900000,
+    "outlier_rate": 0.1,
+    "score": 31800
+   },
+   "long": {
+    "listed": 37,
+    "median_views": 10000,
+    "p90_views": 244000,
+    "max_views": 922000,
+    "outlier_rate": 0.297,
+    "score": 15939
+   },
+   "format": "shorts",
+   "median_views": 26500,
+   "p90_views": 77000,
+   "max_views": 3900000,
+   "outlier_rate": 0.1,
+   "score": 31800,
+   "platform": "youtube",
+   "views_per_sub": 0.127
+  },
+  {
+   "channel_id": "UC2taVJGeKvOyS3OkSciMnYQ",
+   "channel": "V1PER",
+   "handle": "V1PER.",
+   "hits": 1,
+   "hit_views": 350306,
+   "queries": [
+    "law of assumption shorts"
+   ],
+   "subscribers": 234000,
+   "title": "V1PER",
+   "shorts": null,
+   "long": {
+    "listed": 60,
+    "median_views": 21000,
+    "p90_views": 83000,
+    "max_views": 207000,
+    "outlier_rate": 0.15,
+    "score": 27300
+   },
+   "format": "long",
+   "median_views": 21000,
+   "p90_views": 83000,
+   "max_views": 207000,
+   "outlier_rate": 0.15,
+   "score": 27300,
+   "platform": "youtube",
+   "views_per_sub": 0.09
+  },
+  {
+   "channel_id": "UCvgiNhHEVB_pqPjX02ulPgA",
+   "channel": "Inspired All Day",
+   "handle": "InspiredAllDay",
+   "hits": 1,
+   "hit_views": 14901206,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 194000,
+   "title": "Inspired All Day",
+   "shorts": null,
+   "long": {
+    "listed": 28,
+    "median_views": 15000,
+    "p90_views": 87000,
+    "max_views": 14000000,
+    "outlier_rate": 0.321,
+    "score": 24630
+   },
+   "format": "long",
+   "median_views": 15000,
+   "p90_views": 87000,
+   "max_views": 14000000,
+   "outlier_rate": 0.321,
+   "score": 24630,
+   "platform": "youtube",
+   "views_per_sub": 0.077
+  },
+  {
+   "channel_id": "UCug8M41UcwXC5Q4Cmv-x-Gw",
+   "channel": "yours_deepu__",
+   "handle": "yours_deepu__1",
+   "hits": 1,
+   "hit_views": 8844,
+   "queries": [
+    "dark psychology shorts"
+   ],
+   "subscribers": 32400,
+   "title": "yours_deepu__",
+   "shorts": {
+    "listed": 60,
+    "median_views": 19500,
+    "p90_views": 48000,
+    "max_views": 511000,
+    "outlier_rate": 0.1,
+    "score": 23400
+   },
+   "long": null,
+   "format": "shorts",
+   "median_views": 19500,
+   "p90_views": 48000,
+   "max_views": 511000,
+   "outlier_rate": 0.1,
+   "score": 23400,
+   "platform": "youtube",
+   "views_per_sub": 0.602
+  },
+  {
+   "channel_id": "UCMV9uC1MAYGKBYFZldfSc3g",
+   "channel": "Inspire Within",
+   "handle": "inspirewithinn",
+   "hits": 3,
+   "hit_views": 1906848,
+   "queries": [
+    "morning routine mindset shorts",
+    "self improvement shorts"
+   ],
+   "subscribers": 145000,
+   "title": "Inspire Within",
+   "shorts": {
+    "listed": 6,
+    "median_views": 15500,
+    "p90_views": 18000,
+    "max_views": 72000,
+    "outlier_rate": 0.167,
+    "score": 20677
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 8300,
+    "p90_views": 81000,
+    "max_views": 254000,
+    "outlier_rate": 0.25,
+    "score": 12450
+   },
+   "format": "shorts",
+   "median_views": 15500,
+   "p90_views": 18000,
+   "max_views": 72000,
+   "outlier_rate": 0.167,
+   "score": 20677,
+   "platform": "youtube",
+   "views_per_sub": 0.107
+  },
+  {
+   "channel_id": "UCpGfCMaJH4aVW0nO1cOGQew",
+   "channel": "Psychology Matters",
+   "handle": "psychologymatters6179",
+   "hits": 1,
+   "hit_views": 6294,
+   "queries": [
+    "psychology facts shorts"
+   ],
+   "subscribers": 98700,
+   "title": "Psychology Matters",
+   "shorts": {
+    "listed": 18,
+    "median_views": 2500,
+    "p90_views": 7300,
+    "max_views": 13000,
+    "outlier_rate": 0.056,
+    "score": 2780
+   },
+   "long": {
+    "listed": 22,
+    "median_views": 4950,
+    "p90_views": 348000,
+    "max_views": 5900000,
+    "outlier_rate": 0.364,
+    "score": 8553
+   },
+   "format": "long",
+   "median_views": 4950,
+   "p90_views": 348000,
+   "max_views": 5900000,
+   "outlier_rate": 0.364,
+   "score": 8553,
+   "platform": "youtube",
+   "views_per_sub": 0.05
+  },
+  {
+   "channel_id": "UCdxivm5Fkg_pKEJ31BDPOlw",
+   "channel": "Oasis Mental Health Applications-Thrive Compass",
+   "handle": "OasisMentalHealthApplications",
+   "hits": 1,
+   "hit_views": 72591,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 8810,
+   "title": "Oasis Mental Health Applications-Thrive Compass",
+   "shorts": null,
+   "long": {
+    "listed": 50,
+    "median_views": 4100,
+    "p90_views": 144000,
+    "max_views": 1100000,
+    "outlier_rate": 0.3,
+    "score": 6560
+   },
+   "format": "long",
+   "median_views": 4100,
+   "p90_views": 144000,
+   "max_views": 1100000,
+   "outlier_rate": 0.3,
+   "score": 6560,
+   "platform": "youtube",
+   "views_per_sub": 0.465
+  },
+  {
+   "channel_id": "UCNdn5DADy1m0PCAKpwjGnNA",
+   "channel": "New Lion Films",
+   "handle": "newlionfilms",
+   "hits": 1,
+   "hit_views": 8018,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 1120,
+   "title": "New Lion Films",
+   "shorts": null,
+   "long": {
+    "listed": 17,
+    "median_views": 4400,
+    "p90_views": 32000,
+    "max_views": 80000,
+    "outlier_rate": 0.176,
+    "score": 5948
+   },
+   "format": "long",
+   "median_views": 4400,
+   "p90_views": 32000,
+   "max_views": 80000,
+   "outlier_rate": 0.176,
+   "score": 5948,
+   "platform": "youtube",
+   "views_per_sub": 3.929
+  },
+  {
+   "channel_id": "UCeHaL5Ja6GTVAsv5UVO-6aA",
+   "channel": "stikpline",
+   "handle": "stikpline",
+   "hits": 1,
+   "hit_views": 33,
+   "queries": [
+    "dopamine detox shorts"
+   ],
+   "subscribers": 122,
+   "title": "stikpline",
+   "shorts": {
+    "listed": 25,
+    "median_views": 3400,
+    "p90_views": 22000,
+    "max_views": 33000,
+    "outlier_rate": 0.36,
+    "score": 5848
+   },
+   "long": null,
+   "format": "shorts",
+   "median_views": 3400,
+   "p90_views": 22000,
+   "max_views": 33000,
+   "outlier_rate": 0.36,
+   "score": 5848,
+   "platform": "youtube",
+   "views_per_sub": 27.869
+  },
+  {
+   "channel_id": "UC2a6HBSxlWXKXjPVoKLxc2g",
+   "channel": "Mastering Mind Control",
+   "handle": "MasteringMindControl",
+   "hits": 1,
+   "hit_views": 59485,
+   "queries": [
+    "dark psychology shorts"
+   ],
+   "subscribers": 353000,
+   "title": "Mastering Mind Control",
+   "shorts": {
+    "listed": 60,
+    "median_views": 2800,
+    "p90_views": 4000,
+    "max_views": 6600,
+    "outlier_rate": 0.0,
+    "score": 2800
+   },
+   "long": {
+    "listed": 46,
+    "median_views": 4400,
+    "p90_views": 13000,
+    "max_views": 59000,
+    "outlier_rate": 0.109,
+    "score": 5359
+   },
+   "format": "long",
+   "median_views": 4400,
+   "p90_views": 13000,
+   "max_views": 59000,
+   "outlier_rate": 0.109,
+   "score": 5359,
+   "platform": "youtube",
+   "views_per_sub": 0.012
+  },
+  {
+   "channel_id": "UC5M1rLVbukp6dppTkX-0S8A",
+   "channel": "Subconscious Loz ",
+   "handle": "subconsciousloz",
+   "hits": 1,
+   "hit_views": 1656,
+   "queries": [
+    "morning routine mindset shorts"
+   ],
+   "subscribers": 38300,
+   "title": "Subconscious Loz ",
+   "shorts": {
+    "listed": 60,
+    "median_views": 1000,
+    "p90_views": 1500,
+    "max_views": 2000,
+    "outlier_rate": 0.0,
+    "score": 1000
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 4900,
+    "p90_views": 6900,
+    "max_views": 8300,
+    "outlier_rate": 0.0,
+    "score": 4900
+   },
+   "format": "long",
+   "median_views": 4900,
+   "p90_views": 6900,
+   "max_views": 8300,
+   "outlier_rate": 0.0,
+   "score": 4900,
+   "platform": "youtube",
+   "views_per_sub": 0.128
+  },
+  {
+   "channel_id": "UCkEfuaP1jl_8M0eOcia9WmA",
+   "channel": "Alex and Books",
+   "handle": "AlexandBooks",
+   "hits": 1,
+   "hit_views": 187,
+   "queries": [
+    "self talk shorts"
+   ],
+   "subscribers": 23200,
+   "title": "Alex and Books",
+   "shorts": {
+    "listed": 60,
+    "median_views": 3700,
+    "p90_views": 30000,
+    "max_views": 404000,
+    "outlier_rate": 0.15,
+    "score": 4810
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 559,
+    "p90_views": 4400,
+    "max_views": 27000,
+    "outlier_rate": 0.3,
+    "score": 894
+   },
+   "format": "shorts",
+   "median_views": 3700,
+   "p90_views": 30000,
+   "max_views": 404000,
+   "outlier_rate": 0.15,
+   "score": 4810,
+   "platform": "youtube",
+   "views_per_sub": 0.159
+  },
+  {
+   "channel_id": "UChfo46ZNOV-vtehDc25A1Ug",
+   "channel": "Ali Abdaal \u2013 Lifestyle Business Academy",
+   "handle": "LifestyleBusinessAcademy",
+   "hits": 1,
+   "hit_views": 54063,
+   "queries": [
+    "manifestation shorts"
+   ],
+   "subscribers": 562000,
+   "title": "Ali Abdaal \u2013 Lifestyle Business Academy",
+   "shorts": {
+    "listed": 60,
+    "median_views": 2850,
+    "p90_views": 4800,
+    "max_views": 8400,
+    "outlier_rate": 0.0,
+    "score": 2850
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 4150,
+    "p90_views": 10000,
+    "max_views": 20000,
+    "outlier_rate": 0.05,
+    "score": 4565
+   },
+   "format": "long",
+   "median_views": 4150,
+   "p90_views": 10000,
+   "max_views": 20000,
+   "outlier_rate": 0.05,
+   "score": 4565,
+   "platform": "youtube",
+   "views_per_sub": 0.007
+  },
+  {
+   "channel_id": "UC1BGXKcGynrZzESfVT21R1w",
+   "channel": "Graysonpeterjay",
+   "handle": "graysonpeterjay",
+   "hits": 1,
+   "hit_views": 1234,
+   "queries": [
+    "dark psychology shorts"
+   ],
+   "subscribers": 48200,
+   "title": "Graysonpeterjay",
+   "shorts": {
+    "listed": 60,
+    "median_views": 3950,
+    "p90_views": 8800,
+    "max_views": 15000,
+    "outlier_rate": 0.05,
+    "score": 4345
+   },
+   "long": {
+    "listed": 36,
+    "median_views": 489,
+    "p90_views": 1200,
+    "max_views": 3600,
+    "outlier_rate": 0.083,
+    "score": 570
+   },
+   "format": "shorts",
+   "median_views": 3950,
+   "p90_views": 8800,
+   "max_views": 15000,
+   "outlier_rate": 0.05,
+   "score": 4345,
+   "platform": "youtube",
+   "views_per_sub": 0.082
+  },
+  {
+   "channel_id": "UCNV9A4OkpZSw7r3WZNS9hgw",
+   "channel": "This is life",
+   "handle": "CozThisIsLife",
+   "hits": 1,
+   "hit_views": 1577860,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 8470,
+   "title": "This is life",
+   "shorts": null,
+   "long": {
+    "listed": 22,
+    "median_views": 2850,
+    "p90_views": 7300,
+    "max_views": 1500000,
+    "outlier_rate": 0.136,
+    "score": 3625
+   },
+   "format": "long",
+   "median_views": 2850,
+   "p90_views": 7300,
+   "max_views": 1500000,
+   "outlier_rate": 0.136,
+   "score": 3625,
+   "platform": "youtube",
+   "views_per_sub": 0.336
+  },
+  {
+   "channel_id": "UCAlg9Pg9SArw1bYR4dJDA7A",
+   "channel": "Inner Voice",
+   "handle": "innervoice4550",
+   "hits": 1,
+   "hit_views": 289396,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 1950,
+   "title": "Inner Voice",
+   "shorts": null,
+   "long": {
+    "listed": 10,
+    "median_views": 2750,
+    "p90_views": 6500,
+    "max_views": 289000,
+    "outlier_rate": 0.1,
+    "score": 3300
+   },
+   "format": "long",
+   "median_views": 2750,
+   "p90_views": 6500,
+   "max_views": 289000,
+   "outlier_rate": 0.1,
+   "score": 3300,
+   "platform": "youtube",
+   "views_per_sub": 1.41
+  },
+  {
+   "channel_id": "UCAKR9Z9sMLq2J0d4GNJ_iEg",
+   "channel": "Shout UK",
+   "handle": "Shout85258",
+   "hits": 1,
+   "hit_views": 489503,
+   "queries": [
+    "anxiety relief shorts"
+   ],
+   "subscribers": 2770,
+   "title": "Shout UK",
+   "shorts": {
+    "listed": 7,
+    "median_views": 1700,
+    "p90_views": 31000,
+    "max_views": 343000,
+    "outlier_rate": 0.429,
+    "score": 3158
+   },
+   "long": {
+    "listed": 55,
+    "median_views": 547,
+    "p90_views": 6700,
+    "max_views": 489000,
+    "outlier_rate": 0.327,
+    "score": 904
+   },
+   "format": "shorts",
+   "median_views": 1700,
+   "p90_views": 31000,
+   "max_views": 343000,
+   "outlier_rate": 0.429,
+   "score": 3158,
+   "platform": "youtube",
+   "views_per_sub": 0.614
+  },
+  {
+   "channel_id": "UCn4xsdnwE4FEK3YPw9nUKCA",
+   "channel": "Sunnybrook Hospital",
+   "handle": "SunnybrookHospital",
+   "hits": 1,
+   "hit_views": 4021999,
+   "queries": [
+    "anxiety relief shorts"
+   ],
+   "subscribers": 129000,
+   "title": "Sunnybrook Hospital",
+   "shorts": {
+    "listed": 7,
+    "median_views": 3100,
+    "p90_views": 5000,
+    "max_views": 6200,
+    "outlier_rate": 0.0,
+    "score": 3100
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 316,
+    "p90_views": 1900,
+    "max_views": 68000,
+    "outlier_rate": 0.2,
+    "score": 442
+   },
+   "format": "shorts",
+   "median_views": 3100,
+   "p90_views": 5000,
+   "max_views": 6200,
+   "outlier_rate": 0.0,
+   "score": 3100,
+   "platform": "youtube",
+   "views_per_sub": 0.024
+  },
+  {
+   "channel_id": "UCK2a1El7YInt70A_0g4GP5Q",
+   "channel": "12th Fail Animator - Life of Ravinder",
+   "handle": "12thFailAnimator",
+   "hits": 1,
+   "hit_views": 104170,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 850,
+   "title": "12th Fail Animator - Life of Ravinder",
+   "shorts": null,
+   "long": {
+    "listed": 27,
+    "median_views": 1900,
+    "p90_views": 11000,
+    "max_views": 104000,
+    "outlier_rate": 0.222,
+    "score": 2743
+   },
+   "format": "long",
+   "median_views": 1900,
+   "p90_views": 11000,
+   "max_views": 104000,
+   "outlier_rate": 0.222,
+   "score": 2743,
+   "platform": "youtube",
+   "views_per_sub": 2.235
+  },
+  {
+   "channel_id": "UCnC9EtbyuWFVYbRTG1fzu7A",
+   "channel": "MikeAnti",
+   "handle": "mikeanti777",
+   "hits": 1,
+   "hit_views": 598474,
+   "queries": [
+    "self improvement shorts"
+   ],
+   "subscribers": 27800,
+   "title": "MikeAnti",
+   "shorts": {
+    "listed": 5,
+    "median_views": 1200,
+    "p90_views": 1600,
+    "max_views": 2400,
+    "outlier_rate": 0.0,
+    "score": 1200
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 1650,
+    "p90_views": 53000,
+    "max_views": 1300000,
+    "outlier_rate": 0.283,
+    "score": 2583
+   },
+   "format": "long",
+   "median_views": 1650,
+   "p90_views": 53000,
+   "max_views": 1300000,
+   "outlier_rate": 0.283,
+   "score": 2583,
+   "platform": "youtube",
+   "views_per_sub": 0.059
+  },
+  {
+   "channel_id": "UCmMNjjYDxGaF4-82mGFWalQ",
+   "channel": "BetterUp",
+   "handle": "BetterUp",
+   "hits": 2,
+   "hit_views": 8000,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 3170,
+   "title": "BetterUp",
+   "shorts": null,
+   "long": {
+    "listed": 44,
+    "median_views": 1450,
+    "p90_views": 12000,
+    "max_views": 185000,
+    "outlier_rate": 0.273,
+    "score": 2241
+   },
+   "format": "long",
+   "median_views": 1450,
+   "p90_views": 12000,
+   "max_views": 185000,
+   "outlier_rate": 0.273,
+   "score": 2241,
+   "platform": "youtube",
+   "views_per_sub": 0.457
+  },
+  {
+   "channel_id": "UC5M4LiJrdoLXeIGIgJ0jydg",
+   "channel": "Dana Foundation",
+   "handle": "DanaFoundation",
+   "hits": 1,
+   "hit_views": 119946,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 23000,
+   "title": "Dana Foundation",
+   "shorts": {
+    "listed": 47,
+    "median_views": 184,
+    "p90_views": 692,
+    "max_views": 1100,
+    "outlier_rate": 0.149,
+    "score": 238
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 1250,
+    "p90_views": 25000,
+    "max_views": 318000,
+    "outlier_rate": 0.333,
+    "score": 2082
+   },
+   "format": "long",
+   "median_views": 1250,
+   "p90_views": 25000,
+   "max_views": 318000,
+   "outlier_rate": 0.333,
+   "score": 2082,
+   "platform": "youtube",
+   "views_per_sub": 0.054
+  },
+  {
+   "channel_id": "UC1H4I9XV1_WXnVyXHy9W6yg",
+   "channel": "Josalin Universe",
+   "handle": "JosalinUniverse",
+   "hits": 1,
+   "hit_views": 195,
+   "queries": [
+    "self improvement shorts"
+   ],
+   "subscribers": 146,
+   "title": "Josalin Universe",
+   "shorts": {
+    "listed": 52,
+    "median_views": 1600,
+    "p90_views": 2800,
+    "max_views": 29000,
+    "outlier_rate": 0.096,
+    "score": 1907
+   },
+   "long": null,
+   "format": "shorts",
+   "median_views": 1600,
+   "p90_views": 2800,
+   "max_views": 29000,
+   "outlier_rate": 0.096,
+   "score": 1907,
+   "platform": "youtube",
+   "views_per_sub": 10.959
+  },
+  {
+   "channel_id": "UCF4jdnof7ZnydEgUfmoxvSg",
+   "channel": "National Institute on Aging",
+   "handle": "NIHAging",
+   "hits": 1,
+   "hit_views": 77721,
+   "queries": [
+    "mental fitness shorts"
+   ],
+   "subscribers": 156000,
+   "title": "National Institute on Aging",
+   "shorts": {
+    "listed": 46,
+    "median_views": 493,
+    "p90_views": 3800,
+    "max_views": 14000,
+    "outlier_rate": 0.261,
+    "score": 751
+   },
+   "long": {
+    "listed": 60,
+    "median_views": 1000,
+    "p90_views": 17000,
+    "max_views": 102000,
+    "outlier_rate": 0.333,
+    "score": 1666
+   },
+   "format": "long",
+   "median_views": 1000,
+   "p90_views": 17000,
+   "max_views": 102000,
+   "outlier_rate": 0.333,
+   "score": 1666,
+   "platform": "youtube",
+   "views_per_sub": 0.006
+  },
+  {
+   "channel_id": "UCMEPsWYjzKUtAsUswgLlJhQ",
+   "channel": "MindsetVaultUS",
+   "handle": "MindsetVaultUS-j4o",
+   "hits": 1,
+   "hit_views": 21,
+   "queries": [
+    "dark psychology shorts"
+   ],
+   "subscribers": 145,
+   "title": "MindsetVaultUS",
+   "shorts": {
+    "listed": 13,
+    "median_views": 1100,
+    "p90_views": 34000,
+    "max_views": 179000,
+    "outlier_rate": 0.231,
+    "score": 1608
+   },
+   "long": null,
+   "format": "shorts",
+   "median_views": 1100,
+   "p90_views": 34000,
+   "max_views": 179000,
+   "outlier_rate": 0.231,
+   "score": 1608,
+   "platform": "youtube",
+   "views_per_sub": 7.586
+  },
+  {
+   "channel_id": "UC2tu48-NInoXoGtDY93ncGw",
+   "channel": "Delana Wilkinson",
+   "handle": "dellzasaur",
+   "hits": 1,
+   "hit_views": 461030,
+   "queries": [
+    "anxiety relief shorts"
+   ],
+   "subscribers": 6200,
+   "title": "Delana Wilkinson",
+   "shorts": null,
+   "long": {
+    "listed": 60,
+    "median_views": 1050,
+    "p90_views": 16000,
+    "max_views": 461000,
+    "outlier_rate": 0.217,
+    "score": 1505
+   },
+   "format": "long",
+   "median_views": 1050,
+   "p90_views": 16000,
+   "max_views": 461000,
+   "outlier_rate": 0.217,
+   "score": 1505,
+   "platform": "youtube",
+   "views_per_sub": 0.169
+  },
+  {
+   "channel_id": "UCvO9e12eUIGbzU12jwCVdJA",
+   "channel": "AnimationCode",
+   "handle": "Animaton-0101",
+   "hits": 1,
+   "hit_views": 44,
+   "queries": [
+    "self improvement shorts"
+   ],
+   "subscribers": 149,
+   "title": "AnimationCode",
+   "shorts": {
+    "listed": 40,
+    "median_views": 1061,
+    "p90_views": 4500,
+    "max_views": 26000,
+    "outlier_rate": 0.175,
+    "score": 1432
+   },
+   "long": {
+    "listed": 13,
+    "median_views": 44,
+    "p90_views": 72,
+    "max_views": 137,
+    "outlier_rate": 0.077,
+    "score": 50
+   },
+   "format": "shorts",
+   "median_views": 1061,
+   "p90_views": 4500,
+   "max_views": 26000,
+   "outlier_rate": 0.175,
+   "score": 1432,
+   "platform": "youtube",
+   "views_per_sub": 7.121
+  },
+  {
+   "channel_id": "UC-0liQJyyNvDZzo01cuhVdw",
+   "channel": "Interesting Recap",
+   "handle": "interestingrecap7856",
+   "hits": 1,
+   "hit_views": 140854,
+   "queries": [
+    "motivational quotes shorts"
+   ],
+   "subscribers": 3470,
+   "title": "Interesting Recap",
+   "shorts": null,
+   "long": {
+    "listed": 55,
+    "median_views": 981,
+    "p90_views": 7700,
+    "max_views": 264000,
+    "outlier_rate": 0.218,
+    "score": 1408
+   },
+   "format": "long",
+   "median_views": 981,
+   "p90_views": 7700,
+   "max_views": 264000,
+   "outlier_rate": 0.218,
+   "score": 1408,
+   "platform": "youtube",
+   "views_per_sub": 0.283
+  },
+  {
+   "channel_id": "UCurZoVDB8fHneZ3PrM-y67g",
+   "channel": "Psychologytalks",
+   "handle": "Psych3559",
+   "hits": 1,
+   "hit_views": 36,
+   "queries": [
+    "self talk shorts"
+   ],
+   "subscribers": 1820,
+   "title": "Psychologytalks",
+   "shorts": {
+    "listed": 60,
+    "median_views": 1350,
+    "p90_views": 3200,
+    "max_views": 4000,
+    "outlier_rate": 0.0,
+    "score": 1350
+   },
+   "long": {
+    "listed": 23,
+    "median_views": 54,
+    "p90_views": 208,
+    "max_views": 1600,
+    "outlier_rate": 0.174,
+    "score": 72
+   },
+   "format": "shorts",
+   "median_views": 1350,
+   "p90_views": 3200,
+   "max_views": 4000,
+   "outlier_rate": 0.0,
+   "score": 1350,
+   "platform": "youtube",
+   "views_per_sub": 0.742
+  }
+ ],
+ "manual": []
+}

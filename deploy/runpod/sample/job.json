@@ -1,0 +1,13 @@
+{
+  "job_id": "00000000-0000-4000-8000-0000000000b1",
+  "kind": "render",
+  "piece_id": "00000000-0000-4000-8000-0000000000p1",
+  "source_id": "00000000-0000-4000-8000-0000000000s1",
+  "inputs":  [{"r2_key": "sources/00000000-0000-4000-8000-0000000000s1/original.mp4", "path": "in/original.mp4"}],
+  "entry": "render.sh",
+  "outputs": [{"path": "out/video.mp4", "r2_key": "pieces/00000000-0000-4000-8000-0000000000p1/video.mp4"},
+              {"path": "out/thumb.jpg", "r2_key": "pieces/00000000-0000-4000-8000-0000000000p1/thumb.jpg"},
+              {"path": "out/qa.json",   "r2_key": "pieces/00000000-0000-4000-8000-0000000000p1/qa.json"}],
+  "env": {"DAN_VENC": "h264_nvenc"},
+  "timeout_s": 600
+}

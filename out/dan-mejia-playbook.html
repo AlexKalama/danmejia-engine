@@ -1,0 +1,128 @@
+<title>Dan Mejia Playbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, data rows as ruled tables, one saffron accent drawn from the robe; yellow only where Dan uses it (emphasis words). */
+:root{
+  --bg:#FBF8F3; --surface:#F3EDE3; --fg:#22201C; --muted:#6B6458; --rule:#E2D9CA;
+  --saffron:#C9620F; --yellow:#E8B100; --bar:#D9A066;
+  --display:"Fraunces",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150F;--surface:#221F18;--fg:#EEE8DC;--muted:#A79E8E;--rule:#363126;--saffron:#F08A2E;--yellow:#F5C842;--bar:#B8732F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150F;--surface:#221F18;--fg:#EEE8DC;--muted:#A79E8E;--rule:#363126;--saffron:#F08A2E;--yellow:#F5C842;--bar:#B8732F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);padding-inline:20px;padding-block:40px 64px}
+main{max-width:760px;margin:0 auto;display:grid;gap:44px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3rem)} h1 em{font-style:italic;font-weight:700;color:var(--saffron)}
+h2{font-size:1.5rem;margin-bottom:12px}
+.eyebrow{font:500 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+p{margin:0;max-width:65ch} section{display:grid;gap:12px;min-width:0}
+.lede{color:var(--muted);font-size:1.05rem}
+.hl{color:var(--saffron);font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);white-space:nowrap;text-align:right}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:9.5rem 1fr 5.5rem;align-items:center;gap:10px}
+.track{height:14px;background:var(--surface);border-radius:2px;overflow:hidden}
+.fill{height:100%;background:var(--bar)} .fill.top{background:var(--saffron)}
+.bar span:last-child{font:500 .9rem var(--mono);text-align:right}
+blockquote{margin:0;padding:12px 0 12px 16px;border-left:3px solid var(--saffron);font-family:var(--display);font-style:italic;font-size:1.15rem}
+blockquote small{display:block;font:400 .8rem var(--mono);font-style:normal;color:var(--muted);margin-top:4px}
+ol{margin:0;padding-left:1.3em;display:grid;gap:8px} ol li::marker{font-family:var(--mono);color:var(--saffron)}
+.cap{display:inline-block;background:#111;color:#fff;font:500 .95rem var(--body);padding:4px 10px;border-radius:3px} .cap b{color:var(--yellow);font-weight:500}
+.note{font-size:.85rem;color:var(--muted)}
+@media (max-width:520px){.bar{grid-template-columns:1fr 4.5rem}.bar .track{grid-column:1/-1;order:3}}
+</style>
+
+<main>
+<header style="display:grid;gap:10px">
+  <div class="eyebrow">263 posts measured · Oct 2026</div>
+  <h1>What makes a <em>Dan Mejia</em> video work</h1>
+  <p class="lede">These findings come from measuring every post on @danmejia3d (Instagram) and @danfreemind (YouTube). Each video was transcribed and cut by cut, with 12 beat-by-beat breakdowns. Each finding gives the number of posts (n) behind it. Where winners and the rest overlap, treat the finding as a lean, not proof.</p>
+</header>
+
+<section>
+  <h2>Instagram is where he scales</h2>
+  <p>This chart shows median views for the top 20% of posts in each format.</p>
+  <div class="bars" role="img" aria-label="Median views of top posts: Instagram reels 56,550; YouTube long 2,677; YouTube Shorts 1,050">
+    <div class="bar"><span>Instagram reels</span><div class="track"><div class="fill top" style="width:100%"></div></div><span>56,550</span></div>
+    <div class="bar"><span>YouTube long</span><div class="track"><div class="fill" style="width:4.7%"></div></div><span>2,677</span></div>
+    <div class="bar"><span>YouTube Shorts</span><div class="track"><div class="fill" style="width:1.9%"></div></div><span>1,050</span></div>
+  </div>
+  <p class="note">The top reels: 5.5M, 867K, 490K, 222K, 137K, 135K. Instagram's monthly median peaked in June (23.4K) and has fallen to 2.6K in October. YouTube long videos are rising: from a few hundred in April–July to 1.8K–5K in August–October.</p>
+</section>
+
+<section>
+  <h2>The hook is one standalone sentence</h2>
+  <p>Winning reels open with 10–29 words that make sense on their own. The hook is the fastest-spoken part of the video and ends within 2.5–9 seconds.</p>
+  <blockquote>When somebody criticizes me, I'm like much love for you.<small>867,000 views · stance on a trigger</small></blockquote>
+  <blockquote>If you don't train your mind, your mind is gonna train you.<small>86,500 views · inverted aphorism</small></blockquote>
+  <blockquote>My goal in life… what's my goal in life?<small>5,500,000 views · big personal question</small></blockquote>
+  <p>Reels that open on a greeting or a place have a median of <span class="hl">4,189</span> views (n = 6). The weakest reels open with "Today is another beautiful day…" or "The second way you can…".</p>
+</section>
+
+<section>
+  <h2>Structure</h2>
+  <p>This is the shape in 7 of the 8 winners broken down beat by beat:</p>
+  <ol>
+    <li><b>Hook</b>, 0–8 s.</li>
+    <li><b>One concrete analogy or story</b>, the longest beat (25–40% of the runtime): a glass of water, a bird's nest, the house his friends said not to buy.</li>
+    <li><b>The mechanism</b>, turned on the mind: "exactly the same happens with the mind."</li>
+    <li><b>A slow reframe close</b> at 85–94% of the runtime, the slowest beat at 85–144 words a minute.</li>
+  </ol>
+  <p class="note">Watch out: 2 of the 4 weak reels drift into a boat or hotel-room tour partway through. None of the 8 winners do.</p>
+</section>
+
+<section>
+  <h2>Topics that pull</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Topic (reels)</th><th style="text-align:right">Median views</th><th style="text-align:right">n</th></tr></thead>
+    <tbody>
+      <tr><td>Criticism &amp; relationships</td><td class="n">63,800</td><td class="n">4</td></tr>
+      <tr><td>Discipline &amp; hard things</td><td class="n">41,100</td><td class="n">2</td></tr>
+      <tr><td>Travel</td><td class="n">16,700</td><td class="n">11</td></tr>
+      <tr><td>Meditation</td><td class="n">14,600</td><td class="n">42</td></tr>
+      <tr><td>Overthinking</td><td class="n">10,700</td><td class="n">29</td></tr>
+      <tr><td>Breathing</td><td class="n">9,013</td><td class="n">14</td></tr>
+      <tr><td>Monk life</td><td class="n">6,113</td><td class="n">27</td></tr>
+      <tr><td>Gratitude</td><td class="n">4,415</td><td class="n">8</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The top two rows rest on 4 and 2 reels, so they are good bets to test, not settled.</p>
+</section>
+
+<section>
+  <h2>The look, measured</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Element</th><th>Reels</th></tr></thead>
+    <tbody>
+      <tr><td>Pace</td><td>172 words a minute, a cut every 4.5 s, pauses kept up to 0.6 s</td></tr>
+      <tr><td>Zoom</td><td>A 2× punch on cuts, 4.2 a minute. Winners average 3.7 a minute vs 2.2 for the rest (n = 40 vs 48, overlapping)</td></tr>
+      <tr><td>Cut types</td><td>Hard 41%, zoom-punch 23%, whip 19%, jump 8%</td></tr>
+      <tr><td>Captions</td><td>6 words, lower case, white Montserrat 500, about 75% down the frame, key words in yellow</td></tr>
+      <tr><td>Title cards</td><td>Two lines: white bold sans over a large yellow italic serif</td></tr>
+      <tr><td>Graphics</td><td>1.8 a minute, held 3.1 s, on screen for 13% of winners' runtime vs 2.5% for the rest</td></tr>
+      <tr><td>Sound</td><td>4.2 effects a minute (75% impacts, set under stressed words); music in 65% of reels, about −13 dB under the voice</td></tr>
+    </tbody>
+  </table></div>
+  <p>Example caption: <span class="cap">if you don't <b>train</b> your mind</span></p>
+</section>
+
+<section>
+  <h2>Recipe for one reel</h2>
+  <ol>
+    <li>Open with a standalone sentence of 10–25 words, spoken in the first 2–8 seconds.</li>
+    <li>Add a two-line title card, then cards on any stat or definition.</li>
+    <li>Cut every 3–5 seconds, alternating a 2× punch and a whip, about 4 zooms a minute.</li>
+    <li>Use 6-word lower-case captions with key words in yellow, placed at 75% down the frame.</li>
+    <li>Put an impact hit on stressed words (about 4 a minute) and music at about −13 dB.</li>
+    <li>Slow down for a reframe close. A subscribe card is optional, at about 85% of the runtime.</li>
+  </ol>
+</section>
+
+<footer class="note">
+  <p>Sources: data/report.md and library/STYLE_BIBLE.md in the DanMejia engine. Instagram view counts are the play counts shown on the profile grid. YouTube counts are public view counts.</p>
+</footer>
+</main>

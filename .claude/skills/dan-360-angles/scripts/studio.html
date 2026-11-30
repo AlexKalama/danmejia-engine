@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angle Studio</title>
+<style>
+  :root { --bg:#0b0b0d; --panel:#141418; --panel2:#1b1b21; --line:#26262d; --text:#ececf1; --mute:#8f8f9b; --yellow:#ffd21f; --red:#ff5a4f; --green:#3ddc97;
+          --full:#ffd21f; --wide:#59c1ff; --medium:#b98cff; --view:#3ddc97; --planet:#ff7ac8; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; overflow:hidden; background:var(--bg); color:var(--text); font:13.5px/1.4 -apple-system, "Inter", system-ui, sans-serif; }
+  button { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 11px; font:inherit; cursor:pointer; white-space:nowrap; }
+  button:hover { border-color:var(--yellow); } button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--yellow); color:#000; border-color:var(--yellow); font-weight:700; }
+  button.ghost { background:transparent; }
+  .app { display:grid; grid-template-columns: 250px minmax(0,1fr) 290px; height:100vh; }
+  /* ---------- sidebar */
+  aside.left { border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:var(--panel); }
+  .brand { padding:14px 14px 10px; font-weight:800; letter-spacing:.06em; } .brand b { color:var(--yellow); }
+  .brand small { display:block; color:var(--mute); font-weight:400; letter-spacing:0; margin-top:2px; }
+  .projects { overflow:auto; flex:1; padding:0 8px 12px; }
+  .proj { margin:6px 0 10px; }
+  .proj > .ph { display:flex; align-items:center; gap:6px; padding:7px 8px; border-radius:8px; cursor:pointer; font-weight:700; }
+  .proj > .ph:hover { background:var(--panel2); } .proj > .ph .n { margin-left:auto; color:var(--mute); font-weight:400; font-size:12px; }
+  .ver { display:block; padding:7px 8px 7px 14px; border-radius:7px; cursor:pointer; border-left:3px solid transparent; margin:1px 0; }
+  .ver:hover { background:var(--panel2); } .ver.on { background:#22221a; border-left-color:var(--yellow); }
+  .ver .vl { font-size:12.5px; } .ver .vs { color:var(--mute); font-size:11.5px; }
+  .bar { height:3px; background:#2a2a30; border-radius:2px; margin-top:4px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--green); }
+  .newv { margin:4px 0 0 14px; font-size:12px; padding:4px 9px; }
+  /* ---------- centre */
+  .centre { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  .top { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); }
+  .top h2 { margin:0; font-size:15px; } .top .rid { color:var(--mute); font-size:12px; }
+  .top .sp { flex:1; }
+  .playerWrap { flex:1; min-height:200px; display:flex; align-items:center; justify-content:center; padding:10px 14px 6px; background:#050506; position:relative; }
+  .player { position:relative; height:100%; max-width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; }
+  .player.v916 { aspect-ratio:9/16; }
+  .player video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; }
+  .player video.on { opacity:1; }
+  .ov { position:absolute; left:12px; right:12px; bottom:12px; display:flex; gap:8px; align-items:flex-end; pointer-events:none; }
+  .ov .tag { background:var(--yellow); color:#000; font-weight:800; padding:3px 8px; border-radius:5px; white-space:nowrap; }
+  .ov .txt { background:rgba(0,0,0,.62); padding:4px 9px; border-radius:5px; }
+  .idle { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--mute); text-align:center; padding:20px; }
+  .live { position:absolute; top:10px; left:10px; right:10px; display:none; gap:6px; justify-content:center; }
+  .player:fullscreen .live, .player.showlive .live { display:flex; }
+  .live div { background:rgba(0,0,0,.65); border:1px solid #444; border-radius:6px; padding:3px 8px; font-size:12px; color:#ddd; }
+  .live div.on { border-color:var(--yellow); color:var(--yellow); font-weight:700; }
+  .player:fullscreen { border-radius:0; }
+  .player.theater { position:fixed; inset:0; z-index:50; width:100vw; height:100vh; max-width:none; aspect-ratio:auto; border-radius:0; }
+  .player.theater .live { display:flex; }
+  .controls { display:flex; align-items:center; gap:8px; padding:8px 14px; }
+  .controls .time { color:var(--mute); font-variant-numeric:tabular-nums; min-width:92px; }
+  .timeline { display:flex; height:34px; margin:0 14px; border-radius:7px; overflow:hidden; border:1px solid var(--line); cursor:pointer; position:relative; flex:none; }
+  .timeline .blk { border-right:1px solid #000; font-size:10.5px; font-weight:800; color:#000; display:flex; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap; position:relative; }
+  .timeline .blk.sel { box-shadow: inset 0 0 0 3px #fff; }
+  .timeline .blk.cut { background:repeating-linear-gradient(45deg,#333,#333 4px,#222 4px,#222 8px)!important; color:var(--mute); }
+  .timeline .blk.pend::after { content:''; position:absolute; right:3px; top:3px; width:6px; height:6px; border-radius:50%; background:#000; opacity:.45; }
+  .playhead { position:absolute; top:0; bottom:0; width:2px; background:#fff; pointer-events:none; box-shadow:0 0 6px #000; }
+  /* ---------- inspector */
+  .inspector { flex:none; height:232px; display:grid; grid-template-columns: 240px minmax(0,1fr); gap:12px; padding:10px 14px 12px; border-top:1px solid var(--line); margin-top:10px; background:var(--panel); }
+  .bi .id { font-weight:800; } .bi .t { color:var(--mute); font-size:12px; } .bi .say { margin:6px 0; max-height:92px; overflow:auto; }
+  .badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid var(--line); color:var(--mute); margin:2px 3px 0 0; }
+  .badge.look { color:var(--view); border-color:var(--view); } .badge.insight { color:var(--medium); border-color:var(--medium); } .badge.opener { color:var(--planet); border-color:var(--planet); }
+  .tiles { display:flex; gap:10px; overflow-x:auto; overflow-y:hidden; padding-bottom:4px; }
+  .tile { flex:0 0 210px; background:var(--panel2); border:2px solid var(--line); border-radius:9px; overflow:hidden; cursor:pointer; position:relative; }
+  .tile:hover { border-color:#555; } .tile.pick { border-color:var(--yellow); box-shadow:0 0 0 2px rgba(255,210,31,.22); }
+  .tile .media { position:relative; aspect-ratio:16/9; background:#000; }
+  .v916 .tile { flex-basis:110px; } .v916 .tile .media { aspect-ratio:9/16; }
+  .tile img, .tile video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .tile video { opacity:0; } .tile:hover video { opacity:1; }
+  .tile .k { position:absolute; top:5px; left:5px; background:rgba(0,0,0,.72); border-radius:4px; padding:0 6px; font-weight:800; font-size:12px; }
+  .tile .star { position:absolute; top:5px; right:5px; color:var(--yellow); font-size:11.5px; text-shadow:0 0 4px #000; font-weight:700; }
+  .tile .wait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--mute); font-size:12px; }
+  .tile .cap { padding:6px 8px; } .tile .cap b { display:block; font-size:12.5px; } .tile .cap span { color:var(--mute); font-size:11px; display:block; height:30px; overflow:hidden; }
+  /* ---------- right */
+  aside.right { border-left:1px solid var(--line); overflow:auto; padding:12px 14px; background:var(--panel); }
+  aside h3 { margin:14px 0 6px; font-size:12px; color:var(--yellow); letter-spacing:.07em; }
+  aside h3:first-child { margin-top:0; }
+  .kv { display:grid; grid-template-columns: 1fr auto; gap:3px 10px; font-size:12.5px; } .kv span { color:var(--mute); } .kv b.bad { color:var(--red); }
+  .acts { display:flex; flex-wrap:wrap; gap:6px; }
+  .acts button { flex:1 1 calc(50% - 6px); }
+  .keys { color:var(--mute); font-size:12px; line-height:1.7; } .keys kbd { background:#26262c; border:1px solid #3a3a42; border-radius:4px; padding:0 5px; color:var(--text); }
+  .log { font:11px/1.4 ui-monospace, Menlo, monospace; color:var(--mute); max-height:120px; overflow:auto; white-space:pre-wrap; }
+  .story { color:var(--mute); font-size:12px; }
+  .outs a { color:var(--yellow); display:block; margin:3px 0; }
+  /* ---------- generate dialog */
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:12px; width:min(860px, 94vw); max-height:88vh; padding:0; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  .dh { padding:14px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; } .dh h3 { margin:0; }
+  .db { padding:12px 16px; overflow:auto; max-height:62vh; }
+  .grp { margin-bottom:12px; } .grp > b { display:block; margin-bottom:6px; color:var(--yellow); font-size:12px; letter-spacing:.06em; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--line); border-radius:16px; padding:5px 11px; cursor:pointer; user-select:none; background:var(--panel2); }
+  .chip.on { border-color:var(--yellow); color:var(--yellow); } .chip small { color:var(--mute); margin-left:4px; }
+  .presets .chip { border-radius:8px; }
+  .df { padding:12px 16px; border-top:1px solid var(--line); display:flex; align-items:center; gap:10px; }
+  .df .sp { flex:1; color:var(--mute); }
+  .toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#222; border:1px solid var(--yellow); padding:8px 14px; border-radius:8px; display:none; z-index:9; }
+  .empty { color:var(--mute); padding:30px; text-align:center; }
+  .top { flex-wrap:wrap; } .top .tt { min-width:0; } .top h2 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .iconbtn { display:none; }
+  /* narrower screens: the details panel becomes a drawer (ⓘ), then the sidebar too (☰) */
+  @media (max-width: 1180px) {
+    .app { grid-template-columns: 230px minmax(0,1fr); }
+    aside.right { position:fixed; top:0; right:0; bottom:0; width:300px; z-index:20; transform:translateX(100%); transition:transform .2s; box-shadow:-10px 0 30px rgba(0,0,0,.5); }
+    body.det aside.right { transform:none; }
+    #bDet { display:inline-block; }
+  }
+  @media (max-width: 820px) {
+    .app { grid-template-columns: minmax(0,1fr); }
+    aside.left { position:fixed; top:0; left:0; bottom:0; width:260px; z-index:20; transform:translateX(-100%); transition:transform .2s; box-shadow:10px 0 30px rgba(0,0,0,.5); }
+    body.nav aside.left { transform:none; }
+    #bNav { display:inline-block; }
+    .top button .lbl { display:none; }
+    .inspector { grid-template-columns: minmax(0,1fr); height:auto; max-height:46vh; overflow:auto; }
+    .bi .say { max-height:48px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="left">
+    <div class="brand">ANGLE <b>STUDIO</b><small>one 360 video, many edits</small></div>
+    <div class="projects" id="projects"></div>
+  </aside>
+
+  <section class="centre">
+    <div class="top">
+      <button id="bNav" class="iconbtn" title="projects and versions">☰</button>
+      <div class="tt"><h2 id="vTitle">Pick a version</h2><div class="rid" id="vRid"></div></div>
+      <div class="sp"></div>
+      <button id="bRender" title="render previews for every alternative angle of this version">◐<span class="lbl"> All options</span></button>
+      <button id="bReset" title="back to this recipe's suggested angles (R)">✦<span class="lbl"> Suggested</span></button>
+      <button id="bDraft" title="join the picked previews with continuous sound">⧉<span class="lbl"> Draft</span></button>
+      <button id="bHQ" class="primary" title="re-render the picks from the 5.7K sphere at 1080p">★<span class="lbl"> HQ</span></button>
+      <button id="bDet" class="iconbtn" title="rhythm, outputs, keys, worker">ⓘ</button>
+    </div>
+    <div class="playerWrap">
+      <div class="player" id="player">
+        <video id="va" muted playsinline preload="auto"></video>
+        <video id="vb" muted playsinline preload="auto"></video>
+        <div class="idle" id="idle">Choose a project and a version on the left.<br>Space plays the cut · 1-5 switch the angle live · F fullscreen</div>
+        <div class="live" id="live"></div>
+        <div class="ov"><span class="tag" id="nowTag" style="display:none"></span><span class="txt" id="nowTxt" style="display:none"></span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="bPrev" title="previous beat (←)">⏮</button>
+      <button id="bPlay" class="primary" title="play / pause (Space)">▶ Play</button>
+      <button id="bNext" title="next beat (→)">⏭</button>
+      <span class="time" id="time">0.0 / 0.0 s</span>
+      <label style="color:var(--mute);font-size:12px"><input type="checkbox" id="follow" checked> follow playhead</label>
+      <div style="flex:1"></div>
+      <button id="bLive" title="show the live angle switcher on the video">⌨ Live switcher</button>
+      <button id="bFull" title="fullscreen (F); keys still work">⛶ Fullscreen</button>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="inspector" id="inspector"><div class="empty">The selected beat's angles appear here.</div></div>
+  </section>
+
+  <aside class="right" id="right">
+    <h3>VERSION</h3><div class="story" id="vDesc">-</div>
+    <h3>RHYTHM</h3><div class="kv" id="kv"></div>
+    <h3>OUTPUTS</h3><div class="outs" id="outs"><span class="story">nothing stitched yet</span></div>
+    <h3>KEYS</h3>
+    <div class="keys"><kbd>Space</kbd> play/pause · <kbd>1</kbd>-<kbd>6</kbd> angle of the beat on screen (live) · <kbd>←</kbd><kbd>→</kbd> beats · <kbd>X</kbd> cut/keep beat · <kbd>R</kbd> suggested · <kbd>F</kbd> fullscreen · <kbd>[</kbd><kbd>]</kbd> previous/next version</div>
+    <h3>PROJECT</h3><div class="story" id="pStory">-</div>
+    <h3>WORKER</h3><div class="log" id="log">idle</div>
+  </aside>
+</div>
+
+<dialog id="gen">
+  <div class="dh"><h3>Generate versions</h3><span class="story" id="genProj"></span><div style="flex:1"></div><button class="ghost" onclick="gen.close()">✕</button></div>
+  <div class="db">
+    <div class="grp presets"><b>QUICK PRESETS</b><div class="chips" id="gPresets"></div></div>
+    <div class="grp"><b>PACE · how long shots hold</b><div class="chips" id="gPace"></div></div>
+    <div class="grp"><b>CAMERA · which moves it may use</b><div class="chips" id="gCam"></div></div>
+    <div class="grp"><b>CUT · which beats make the edit</b><div class="chips" id="gCut"></div></div>
+    <div class="grp"><b>FORMAT</b><div class="chips" id="gAsp"></div></div>
+  </div>
+  <div class="df"><span class="sp" id="gCount"></span><button onclick="pickAll()">Select all 100</button><button class="primary" id="gGo">Generate</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = {FULL:'var(--full)', FULL2:'var(--full)', WIDE:'var(--wide)', MEDIUM:'var(--medium)', VIEW:'var(--view)', PLANET:'var(--planet)'};
+const SIZE = a => ({FULL:'FULL',FULL2:'FULL2',PUSH:'FULL',WIDE:'WIDE',PULL:'WIDE',HERO:'WIDE',THIRDS:'WIDE',SWING:'WIDE',MEDIUM:'MEDIUM',PLANET:'PLANET'})[a] || 'VIEW';
+const TARGET = {still:[2,6], calm:[4,9], steady:[7,12], lively:[10,16], hyper:[14,24]};
+let DATA = null, CAT = null, cur = {p:null, v:null}, plan = null, choice = {}, sel = 0, playing = -1, front, back, saveT, pollT, open = {};
+const toast = m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2200); };
+const api = async (path, body) => (await fetch(path, body ? {method:'POST', body:JSON.stringify(body)} : {})).json();
+const pfile = f => `/${cur.p}/${f}`;
+
+// ---------------- projects + versions sidebar
+async function loadProjects(keep) {
+  const d = await api('/api/projects'); DATA = d.projects; CAT = d.catalog;
+  $('projects').innerHTML = DATA.map(p => {
+    if (open[p.id] === undefined) open[p.id] = true;
+    return `<div class="proj"><div class="ph" onclick="open['${p.id}']=!open['${p.id}'];loadProjects(1)">${open[p.id] ? '▾' : '▸'} ${p.id}<span class="n">${p.versions.length}</span></div>
+      ${open[p.id] ? p.versions.map(v => {
+        const s = v.stats || {}, pct = v.picks ? Math.round(100 * v.ready_picks / v.picks) : 0;
+        return `<a class="ver ${cur.p === p.id && cur.v === v.vid ? 'on' : ''}" onclick="openVersion('${p.id}','${v.vid}')">
+          <div class="vl">${v.label || v.vid}${v.aspect === '9:16' ? ' · 9:16' : ''}</div>
+          <div class="vs">${s.seconds}s · ${s.shots} shots · ${s.angle_changes_per_min}/min · ${s.moves} moves${v.hq ? ' · HQ ✔' : v.draft ? ' · draft ✔' : ''}</div>
+          <div class="bar"><i style="width:${pct}%"></i></div></a>`; }).join('') : ''}
+      ${open[p.id] ? `<button class="newv" onclick="openGen('${p.id}')">＋ Generate versions</button>` : ''}</div>`;
+  }).join('') || '<div class="empty">No projects yet. Run angle_lab.py init.</div>';
+  if (!keep && !cur.v) { const p = DATA.find(p => p.versions.length); if (p) openVersion(p.id, p.versions[0].vid); else if (DATA[0]) openGen(DATA[0].id); }
+}
+
+async function openVersion(p, v) {
+  stop(); cur = {p, v};
+  const d = await api(`/api/version?p=${encodeURIComponent(p)}&v=${encodeURIComponent(v)}`);
+  plan = d.plan; choice = d.choices; sel = 0;
+  const proj = DATA.find(x => x.id === p);
+  $('vTitle').textContent = plan.label; $('vRid').textContent = `${p} · ${plan.recipe} · ${plan.aspect}`;
+  $('vDesc').textContent = plan.describe; $('pStory').textContent = proj ? proj.story : '';
+  $('player').classList.toggle('v916', plan.aspect === '9:16'); document.body.classList.toggle('v916', plan.aspect === '9:16');
+  $('idle').style.display = 'flex'; $('idle').innerHTML = `<div><b>${plan.label}</b><br>${plan.order.length} beats · press Space or ▶ Play</div>`;
+  track = {url:null, kept:[], starts:[], total:0}; curK = -1; setTrack(d);
+  showSummary(d.summary); timeline(); inspect(0); loadProjects(1); outs(d.summary);
+  if (d.summary.ready_picks < d.summary.picks) api('/api/render', {p, v, urgent:true});
+  poll();
+}
+
+// ---------------- timeline + inspector (no page scrolling: everything lives in fixed panels)
+const beats = () => plan ? plan.order.map(id => plan.beats[id]) : [];
+const variantOf = b => b.variants.find(v => v.angle === choice[b.id]) || b.variants[0];
+function timeline() {
+  const bs = beats(), tot = bs.reduce((s, b) => s + b.dur, 0);
+  $('timeline').innerHTML = bs.map((b, i) => { const a = choice[b.id], cut = a === 'CUT', v = variantOf(b);
+    return `<div class="blk ${cut ? 'cut' : ''} ${i === sel ? 'sel' : ''} ${!cut && !v.ready ? 'pend' : ''}" style="width:${100 * b.dur / tot}%;background:${cut ? '' : COLORS[SIZE(a)]}" onclick="clickBeat(${i})" title="${b.id} ${a}: ${b.text.replace(/"/g, '')}">${a}</div>`; }).join('') + '<div class="playhead" id="ph" style="left:0"></div>';
+}
+function clickBeat(i) { inspect(i); if (playing >= 0) startAt(i); }
+function inspect(i) {
+  const bs = beats(); if (!bs.length) return; sel = Math.max(0, Math.min(i, bs.length - 1)); const b = bs[sel];
+  $('inspector').innerHTML = `<div class="bi"><div class="id">${b.id} <span class="t">· beat ${sel + 1}/${bs.length} · clip ${b.clip} @ ${b.a.toFixed(1)}s · ${b.dur}s</span></div>
+      <div class="say">“${b.text}”</div>${b.cues.map(c => `<span class="badge ${c}">${c}</span>`).join('')}
+      ${b.poi ? `<div class="t" style="margin-top:4px">subject: ${b.poi.name}</div>` : ''}
+      <div style="margin-top:8px"><button onclick="toggleCut(${sel})">${choice[b.id] === 'CUT' ? '↺ keep beat' : '✂ cut beat'}</button></div></div>
+    <div class="tiles">${b.variants.map((v, k) => `
+      <div class="tile ${choice[b.id] === v.angle ? 'pick' : ''}" onclick="pick(${sel}, '${v.angle}')" ondblclick="startAt(${sel})"
+           onmouseenter="hov(this, 1)" onmouseleave="hov(this, 0)">
+        <div class="media">${v.ready ? `<img src="${pfile(v.poster)}"><video data-src="${pfile(v.file)}" muted loop playsinline preload="none"></video>` : `<div class="wait">rendering…</div>`}
+          <span class="k">${k + 1}</span>${b.recommended === v.angle ? '<span class="star">★ suggested</span>' : ''}</div>
+        <div class="cap"><b style="color:${COLORS[SIZE(v.angle)]}">${v.angle} · ${v.label}</b><span>${v.why}</span></div></div>`).join('')}</div>`;
+  document.querySelectorAll('#timeline .blk').forEach((el, k) => el.classList.toggle('sel', k === sel));
+  liveStrip();
+  const missing = b.variants.filter(v => !v.ready).map(v => v.file);   // looking at a beat renders its options
+  if (missing.length && !b._asked) { b._asked = 1; api('/api/render', {p:cur.p, v:cur.v, only:missing}); }
+}
+function hov(t, on) { const v = t.querySelector('video'); if (!v) return; if (on) { if (!v.src) v.src = v.dataset.src; v.play(); } else { v.pause(); v.currentTime = 0; } }
+function liveStrip() {
+  const bs = beats(), i = playing >= 0 ? playing : sel, b = bs[i]; if (!b) return;
+  $('live').innerHTML = b.variants.map((v, k) => `<div class="${choice[b.id] === v.angle ? 'on' : ''}">${k + 1} ${v.angle}</div>`).join('') + `<div>${b.id}</div>`;
+}
+
+function pick(i, angle) {
+  const b = beats()[i]; choice[b.id] = angle;
+  if (angle !== 'CUT') { const v = variantOf(b); if (!v.ready) api('/api/render', {p:cur.p, v:cur.v, only:[v.file], urgent:true}); }
+  timeline(); if (i === sel) inspect(sel); else liveStrip(); persist();
+  if (i === playing && angle !== 'CUT') swapLive(i);      // a cut beat drops out when the new soundtrack arrives
+}
+function toggleCut(i) { const b = beats()[i]; pick(i, choice[b.id] === 'CUT' ? b.recommended : 'CUT'); }
+
+// ---------------- playback: ONE continuous soundtrack is the clock; the angle clips are silent pictures synced to it.
+// Changing an angle never touches the sound; real splices (cut / reordered beats) have 12 ms fades in the track.
+const aud = new Audio(); aud.preload = 'auto';
+let track = {url:null, kept:[], starts:[], total:0}, curK = -1, raf = 0, pendingSwap = -1;
+function playable(b) { const v = variantOf(b); return v.ready ? v : (b.variants.find(x => x.angle === b.recommended && x.ready) || b.variants.find(x => x.ready)); }
+const srcOf = i => { const v = playable(beats()[i]); return v ? pfile(v.file) : null; };
+const idxOf = id => plan.order.indexOf(id);
+const isPlaying = () => !aud.paused;
+function setTrack(d) {
+  if (!d || !('kept' in d)) return;
+  const starts = []; let t = 0; d.kept.forEach(id => { starts.push(t); t += plan.beats[id].n / 30; });
+  const url = d.audio ? pfile(d.audio) : null; if (url === track.url) { track.kept = d.kept; track.starts = starts; track.total = t; return; }
+  const was = isPlaying(), id = curK >= 0 ? track.kept[curK] : null, off = curK >= 0 ? aud.currentTime - track.starts[curK] : 0;
+  track = {url, kept:d.kept, starts, total:t}; curK = -1; aud.pause(); aud.src = url || ''; if (url) aud.load();
+  if (was && url) {                                    // keep playing from the same place (or the next kept beat)
+    let k = track.kept.indexOf(id); const keep = k >= 0;
+    if (!keep) { const i = idxOf(id); k = track.kept.findIndex(x => idxOf(x) > i); }
+    if (k >= 0) seekTo(k, keep ? off : 0, true); else stop();
+  }
+}
+function kAt(t) { let k = 0; while (k + 1 < track.starts.length && track.starts[k + 1] <= t + 1e-3) k++; return k; }
+function seekTo(k, off = 0, play) {
+  if (!track.url || k < 0 || k >= track.kept.length) return stop();
+  $('idle').style.display = 'none';
+  const go = () => { aud.currentTime = track.starts[k] + off; showBeat(k, off); if (play) { aud.play().catch(() => {}); loop(); $('bPlay').textContent = '❚❚ Pause'; } };
+  if (aud.readyState >= 1) go(); else aud.addEventListener('loadedmetadata', go, {once:true});
+}
+function setVid(v, src, off) {
+  if (!v.src.endsWith(src)) { v.src = src; v.dataset.src = src; }
+  const at = () => { try { v.currentTime = off; } catch (e) {} };
+  if (v.readyState >= 1) at(); else v.addEventListener('loadedmetadata', at, {once:true});
+}
+function showBeat(k, off) {
+  const i = idxOf(track.kept[k]), src = srcOf(i); curK = k;
+  if (src) {
+    if (back.dataset.src === src && back.readyState >= 1) { [front, back] = [back, front]; setVid(front, src, off); }
+    else setVid(front, src, off);
+    front.classList.add('on'); back.classList.remove('on'); back.pause();
+    if (isPlaying()) front.play().catch(() => {});
+  }
+  shown(i);
+  const nk = track.kept[k + 1], ni = nk ? idxOf(nk) : -1, ns = ni >= 0 ? srcOf(ni) : null;   // preload the next beat
+  if (ns && back.dataset.src !== ns) { back.src = ns; back.dataset.src = ns; back.load(); }
+}
+function loop() {
+  cancelAnimationFrame(raf);
+  const step = () => {
+    if (!isPlaying()) return;
+    const t = aud.currentTime, k = kAt(t), off = t - track.starts[k];
+    if (k !== curK) showBeat(k, off);
+    else if (front.readyState >= 2) {
+      if (Math.abs(front.currentTime - off) > 0.12) front.currentTime = off;   // keep the picture on the sound
+      if (front.paused) front.play().catch(() => {});
+    }
+    head(t); raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+function head(t) {   // playhead over the full story timeline (cut beats keep their width)
+  const bs = beats(), tot = bs.reduce((s, b) => s + b.dur, 0); if (curK < 0) return;
+  const i = idxOf(track.kept[curK]), before = bs.slice(0, i).reduce((s, b) => s + b.dur, 0), off = t - track.starts[curK];
+  $('ph').style.left = (100 * (before + Math.min(off, bs[i].dur)) / tot) + '%';
+  $('time').textContent = `${t.toFixed(1)} / ${track.total.toFixed(1)} s`;
+}
+function swapLive(i) {
+  const b = beats()[i]; if (!variantOf(b).ready) { pendingSwap = i; toast(`${choice[b.id]} is rendering: it swaps in when ready`); shown(i); return; }
+  pendingSwap = -1; const src = srcOf(i); if (front.src.endsWith(src)) { shown(i); return; }
+  const k = track.kept.indexOf(b.id); setVid(front, src, k >= 0 ? aud.currentTime - track.starts[k] : 0);
+  if (isPlaying()) front.play().catch(() => {}); shown(i);
+}
+function shown(i) {
+  playing = i; const b = beats()[i];
+  $('nowTag').style.display = $('nowTxt').style.display = ''; $('nowTag').textContent = `${b.id} · ${choice[b.id]}`; $('nowTxt').textContent = b.text;
+  if ($('follow').checked) inspect(i); else liveStrip();
+}
+function startAt(i) {   // from story beat i (or the next kept one)
+  const bs = beats(); let k = -1;
+  for (let j = Math.max(0, i); j < bs.length && k < 0; j++) k = track.kept.indexOf(bs[j].id);
+  if (k < 0) return stop(); seekTo(k, 0, true);
+}
+function clickBeat(i) { inspect(i); if (isPlaying()) startAt(i); }
+function stop() { aud.pause(); if (front) { front.pause(); back.pause(); } cancelAnimationFrame(raf); playing = -1; $('bPlay').textContent = '▶ Play'; }
+function playPause() {
+  if (!plan || !track.url) return;
+  if (isPlaying()) { aud.pause(); front.pause(); $('bPlay').textContent = '▶ Play'; return; }
+  if (curK < 0) return startAt(sel);
+  aud.play().catch(() => {}); loop(); $('bPlay').textContent = '❚❚ Pause';
+}
+aud.addEventListener('ended', () => { stop(); curK = -1; });
+
+// ---------------- save, stats, outputs, worker
+function persist() { clearTimeout(saveT); saveT = setTimeout(async () => { const d = await api('/api/choices', {p:cur.p, v:cur.v, choices:choice}); showSummary(d.summary); setTrack(d); loadProjects(1); }, 250); }
+function showSummary(s) {
+  const st = s.stats, [lo, hi] = TARGET[plan.pace] || [4, 9], busy = st.angle_changes_per_min > hi;
+  $('kv').innerHTML = `<span>pace target</span><b>${lo}-${hi} changes/min</b>
+    <span>angle changes</span><b class="${busy ? 'bad' : ''}">${st.angle_changes_per_min}/min${busy ? ' busy' : ''}</b>
+    <span>length</span><b>${st.seconds} s</b><span>shots</span><b>${st.shots}</b><span>avg / longest hold</span><b>${st.avg_shot_s} / ${st.longest_shot_s} s</b>
+    <span>moves</span><b>${st.moves}</b><span>Dan full body</span><b>${Math.round(100 * st.full_share)}%</b>
+    <span>same-size splices</span><b class="${st.same_size_splices ? 'bad' : ''}">${st.same_size_splices}</b>
+    <span>previews ready</span><b>${s.ready_picks}/${s.picks} picks · ${s.ready_all}/${s.all} all</b>`;
+}
+function outs(s) {
+  const base = `/${cur.p}/versions/${cur.v}/`, t = Date.now();
+  $('outs').innerHTML = (s.draft ? `<a href="${base}cut_draft.mp4?${t}" target="_blank">▶ cut_draft.mp4</a>` : '') + (s.hq ? `<a href="${base}cut_hq.mp4?${t}" target="_blank">▶ cut_hq.mp4 (1080p)</a>` : '') +
+    (s.draft || s.hq ? `<span class="story">shots_chosen.json merges into the masterpiece build</span>` : '<span class="story">nothing stitched yet</span>');
+}
+async function poll() {
+  clearTimeout(pollT); const s = await api('/api/status');
+  const busy = s.current || s.queue.length;
+  $('log').textContent = (s.current ? `▶ ${s.current.kind} ${s.current.vid}${s.current.scope === 'all' ? ' (all)' : ''}\n` : '') + (s.queue.length ? `${s.queue.length} queued\n` : '') + s.log.slice(-8).reverse().join('\n') || 'idle';
+  if (plan) { const d = await api(`/api/version?p=${encodeURIComponent(cur.p)}&v=${encodeURIComponent(cur.v)}`);
+    if (d.plan) { const changed = JSON.stringify(Object.values(d.plan.beats).map(b => b.variants.map(v => v.ready))) !== JSON.stringify(Object.values(plan.beats).map(b => b.variants.map(v => v.ready)));
+      if (changed) { Object.keys(plan.beats).forEach(id => plan.beats[id].variants.forEach((v, k) => v.ready = d.plan.beats[id].variants[k].ready)); timeline(); inspect(playing >= 0 && $('follow').checked ? playing : sel);
+        if (pendingSwap >= 0 && pendingSwap === playing && variantOf(beats()[playing]).ready) swapLive(playing); }
+      showSummary(d.summary); outs(d.summary); setTrack(d); } }
+  if (busy) { loadProjects(1); }
+  pollT = setTimeout(poll, busy ? 1500 : 5000);
+}
+
+// ---------------- generate dialog (pace x camera x cut x format)
+const gen = $('gen'); let gsel = {pace:new Set(), camera:new Set(), cut:new Set(), asp:new Set(['16:9'])}, genP = null;
+function openGen(p) {
+  genP = p; $('genProj').textContent = p;
+  const chips = (key, obj) => Object.entries(obj).map(([k, v]) => `<span class="chip ${gsel[key].has(k) ? 'on' : ''}" onclick="tog('${key}','${k}')" title="${v.note}">${v.label}<small>${v.note}</small></span>`).join('');
+  $('gPace').innerHTML = chips('pace', CAT.pace); $('gCam').innerHTML = chips('camera', CAT.camera); $('gCut').innerHTML = chips('cut', CAT.cut);
+  $('gAsp').innerHTML = ['16:9', '9:16'].map(a => `<span class="chip ${gsel.asp.has(a) ? 'on' : ''}" onclick="tog('asp','${a}')">${a === '16:9' ? '16:9 long-form' : '9:16 Shorts'}</span>`).join('');
+  $('gPresets').innerHTML = CAT.presets.map(([id, note]) => `<span class="chip" onclick="makeNow(['${id}'])"><b>${id}</b><small>${note}</small></span>`).join('') + `<span class="chip" onclick="makeNow(CAT.presets.map(x => x[0]))"><b>all presets</b></span>`;
+  count(); if (!gen.open) gen.showModal();
+}
+function tog(key, k) { gsel[key].has(k) ? gsel[key].delete(k) : gsel[key].add(k); openGen(genP); }
+function pickAll() { gsel.pace = new Set(Object.keys(CAT.pace)); gsel.camera = new Set(Object.keys(CAT.camera)); gsel.cut = new Set(Object.keys(CAT.cut)); openGen(genP); }
+function ids() { const r = []; gsel.pace.forEach(p => gsel.camera.forEach(c => gsel.cut.forEach(k => r.push(`${p}-${c}-${k}`)))); return r; }
+function count() { const n = ids().length * gsel.asp.size; $('gCount').textContent = n ? `${n} version${n > 1 ? 's' : ''} (plans are instant; previews render when you open one)` : 'pick at least one of each'; $('gGo').disabled = !n; }
+$('gGo').onclick = () => makeNow(ids());
+async function makeNow(list) {
+  let first = null;
+  for (const a of gsel.asp) { const d = await api('/api/versions/create', {p:genP, recipes:list, aspect:a}); if (!d.ok) return toast(d.error); first = first || d.made[0]; }
+  gen.close(); await loadProjects(1); toast(`${list.length * gsel.asp.size} version(s) ready to compare`); if (first) openVersion(genP, first);
+}
+
+// ---------------- buttons + keys
+$('bNav').onclick = () => document.body.classList.toggle('nav');
+$('bDet').onclick = () => document.body.classList.toggle('det');
+document.addEventListener('click', e => { if (!e.target.closest('aside, #bNav, #bDet')) document.body.classList.remove('nav', 'det'); });
+$('bPlay').onclick = playPause; $('bPrev').onclick = () => isPlaying() ? seekTo(Math.max(0, curK - 1), 0, true) : inspect(sel - 1);
+$('bNext').onclick = () => isPlaying() ? seekTo(curK + 1, 0, true) : inspect(sel + 1);
+$('bFull').onclick = () => {   // real fullscreen; where the browser blocks it (embedded panes), a theater mode that fills the window
+  const p = $('player');
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (p.classList.contains('theater')) return p.classList.remove('theater');
+  try { p.requestFullscreen().catch(() => {}); } catch (e) {}
+  setTimeout(() => { if (!document.fullscreenElement) p.classList.add('theater'); }, 350);   // request ignored or refused
+};
+$('bLive').onclick = () => $('player').classList.toggle('showlive');
+$('bReset').onclick = async () => { await api('/api/reset', {p:cur.p, v:cur.v}); openVersion(cur.p, cur.v); toast('Suggested angles restored'); };
+$('bRender').onclick = () => { api('/api/render', {p:cur.p, v:cur.v, scope:'all'}); toast('Rendering every option in the background'); poll(); };
+$('bDraft').onclick = () => { api('/api/stitch', {p:cur.p, v:cur.v}); toast('Stitching the draft…'); poll(); };
+$('bHQ').onclick = () => { api('/api/stitch', {p:cur.p, v:cur.v, hq:true}); toast('HQ render queued (1080p from the 5.7K sphere)'); poll(); };
+function stepVersion(d) { const p = DATA.find(x => x.id === cur.p); if (!p) return; const i = p.versions.findIndex(v => v.vid === cur.v); const n = p.versions[i + d]; if (n) openVersion(p.id, n.vid); }
+document.addEventListener('keydown', e => {
+  if (gen.open || e.metaKey || e.ctrlKey) return;
+  if (e.code === 'Space') { e.preventDefault(); playPause(); }
+  else if (/^[1-9]$/.test(e.key)) { const i = playing >= 0 ? playing : sel, b = beats()[i], v = b && b.variants[+e.key - 1]; if (v) { pick(i, v.angle); toast(`${b.id} → ${v.angle}`); } }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); $('bNext').onclick(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); $('bPrev').onclick(); }
+  else if (e.key === 'x' || e.key === 'X') toggleCut(playing >= 0 ? playing : sel);
+  else if (e.key === 'r' || e.key === 'R') $('bReset').onclick();
+  else if (e.key === 'f' || e.key === 'F') $('bFull').onclick();
+  else if (e.key === 'Escape') $('player').classList.remove('theater');
+  else if (e.key === '[') stepVersion(-1); else if (e.key === ']') stepVersion(1);
+});
+front = $('va'); back = $('vb'); front.muted = back.muted = true;   // pictures only: the sound is the version's one track
+loadProjects();
+</script>
+</body>
+</html>

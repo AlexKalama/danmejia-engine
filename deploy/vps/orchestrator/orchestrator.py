@@ -1,0 +1,769 @@
+"""Dan Autopilot - orchestrator (lane C). A deterministic job loop; no LLM decides control flow.
+
+Every TICK_S seconds:
+  0. intake       every `uploaded` source (Drive watcher or the app's upload) -> exactly one transcribe job
+  1. fix requests  pieces in fix_requested (swipe up) get a `refix` job
+  2. GPU dispatch  every queued transcribe/render/qa job -> RunPod /run at once (RunPod's max workers
+                   caps parallelism, so workers go straight from job to job); stops at the daily budget
+  3. GPU poll      running jobs -> RunPod /status; results land in sources/pieces; cost per job saved
+  3b. hard stop    queue empty but workers still up for HARD_STOP_S -> endpoint max workers 0
+                   (restored to RUNPOD_MAX_WORKERS before the next submit)
+  4. Claude        queued plan/refix jobs -> `claude -p` with the dan-autopilot skill (MAX_CLAUDE at once)
+  5. batches       a source whose pieces are all settled -> done + "batch ready" alert
+  6. Drive         finals (+ thumb + .txt; carousel slides), app-upload originals and transcripts are
+                   copied to DRIVE_OUTPUT_FOLDER_ID (the permanent home; R2 deletes them after 3-30 days).
+                   A job whose raw file or transcript R2 already deleted gets them back from Drive first.
+
+Status flows follow deploy/CONTRACTS.md. Failed QA goes back to Claude (refix) at most
+QA_RETRIES (2) times; infrastructure failures (worker crash, timeout) are re-sent up to
+GPU_RETRIES (2) times. Nothing here ever posts: posting is the app + Postiz after a swipe.
+
+Cost rules: deploy/CONTRACTS.md "Storage and cost rules". On shutdown RunPod's queue is purged.
+
+Local test mode: MOCK_RUNPOD=1, MOCK_CLAUDE=1, STORAGE_DIR=/tmp/r2. `--until-idle` exits when
+there is nothing left to do (used by the test script).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import signal
+import sys
+import time
+import uuid
+from pathlib import Path, PurePosixPath
+from concurrent.futures import Future, ThreadPoolExecutor
+
+from psycopg.types.json import Jsonb
+
+import tempfile
+import threading
+
+import claude_runner
+import drive_out
+from common import STATE_SQL, Storage, alert, connect
+from runpod_client import TERMINAL, MockRunPod, RunPod
+
+log = logging.getLogger("orchestrator")
+
+GPU_KINDS = ("transcribe", "render", "qa")
+CLAUDE_KINDS = ("plan", "refix")
+MAX_IN_FLIGHT = int(os.environ.get("MAX_IN_FLIGHT", "0"))       # 0 = no limit: RunPod max workers caps it
+RUNPOD_MAX_WORKERS = int(os.environ.get("RUNPOD_MAX_WORKERS", "10"))
+HARD_STOP_S = float(os.environ.get("HARD_STOP_S", "30"))
+DAILY_BUDGET = float(os.environ.get("RUNPOD_DAILY_BUDGET_USD", "10"))
+GPU_PRICE_PER_S = float(os.environ.get("GPU_PRICE_PER_S", "0.00053"))
+MAX_CLAUDE = int(os.environ.get("MAX_CLAUDE", "1"))
+QA_RETRIES = int(os.environ.get("QA_RETRIES", "2"))
+GPU_RETRIES = int(os.environ.get("GPU_RETRIES", "2"))
+PLAN_RETRIES = int(os.environ.get("PLAN_RETRIES", "1"))
+TICK_S = float(os.environ.get("TICK_S", "5"))
+FIX_GRACE_S = float(os.environ.get("FIX_GRACE_S", "15"))
+APP_URL = f"https://app.{os.environ['DOMAIN']}" if os.environ.get("DOMAIN") else "the swipe app"
+DRIVE_OUT = os.environ.get("DRIVE_OUTPUT_FOLDER_ID") or ""
+DRIVE_MAX_TRIES = int(os.environ.get("DRIVE_MAX_TRIES", "8"))
+BRAND_DIR = {"dan": "Dan", "depthme": "DepthMe"}
+_tls = threading.local()
+
+
+def _clients():
+    """Per-thread R2 + Drive clients for the Drive worker thread."""
+    if not hasattr(_tls, "store"):
+        _tls.store, _tls.drive = Storage(), drive_out.make()
+    return _tls.store, _tls.drive
+
+
+def _batch_folder(drive, brand: str, created, title: str) -> str:
+    root = drive.folder(DRIVE_OUT, BRAND_DIR.get(brand, "Dan"))
+    return drive.folder(root, f"{created:%Y-%m-%d} {PurePosixPath(title).stem}")
+
+
+def task_piece_to_drive(p: dict) -> dict:
+    """Upload one ready piece: `<n> - <title>.mp4`, the thumb and a .txt (carousels: a subfolder with the
+    slide PNGs). Returns {"drive_file_id"}."""
+    store, drive = _clients()
+    folder = _batch_folder(drive, p["brand"], p["src_created"], p["src_title"])
+    base = drive_out.clean(f"{p['n']} - {p['title'] or p['recipe']}")
+    tags = " ".join("#" + t for t in (p["hashtags"] or []))
+    txt = (f"Title: {p['title'] or ''}\nHook: {p['hook'] or ''}\n\nCaption:\n{p['caption'] or ''}\n\n"
+           f"Hashtags: {tags}\nPlatforms: {', '.join(p['platforms'] or [])}\nFormat: {p['format']}\n"
+           f"Brand: {p['brand']}\nPiece id: {p['id']}\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        def put(key: str, parent: str, name: str) -> str:
+            local = os.path.join(tmp, drive_out.clean(name))
+            store.get_file(key, local)
+            return drive.upload(parent, name, local)
+        if p["format"] == "4x5":
+            target = drive.folder(folder, base)
+            for k in range(1, len((p["slides"] or {}).get("slides") or []) + 1):
+                put(f"pieces/{p['id']}/slide-{k}.png", target, f"slide-{k}.png")
+            result_id = target
+        else:
+            target = folder
+            result_id = put(p["video_key"], folder, f"{base}.mp4")
+        if p["thumb_key"]:
+            put(p["thumb_key"], target, f"{base}.jpg")
+        Path(tmp, "post.txt").write_text(txt)
+        drive.upload(target, f"{base}.txt", str(Path(tmp, "post.txt")))
+    return {"drive_file_id": result_id}
+
+
+def task_archive_upload(s: dict) -> dict:
+    """App recording/upload -> DRIVE_OUTPUT_FOLDER_ID/<Brand>/App uploads/."""
+    store, drive = _clients()
+    folder = drive.folder(drive.folder(DRIVE_OUT, BRAND_DIR.get(s["brand"], "Dan")), "App uploads")
+    ext = PurePosixPath(s["r2_key"]).suffix
+    name = f"{s['created']:%Y-%m-%d} {PurePosixPath(s['title']).stem}{ext}"
+    with tempfile.TemporaryDirectory() as tmp:
+        local = os.path.join(tmp, "raw" + ext)
+        store.get_file(s["r2_key"], local)
+        return {"archive_drive_id": drive.upload(folder, name, local)}
+
+
+def task_transcript_to_drive(s: dict) -> dict:
+    store, drive = _clients()
+    folder = _batch_folder(drive, s["brand"], s["created"], s["title"])
+    with tempfile.TemporaryDirectory() as tmp:
+        local = os.path.join(tmp, "transcript.json")
+        store.get_file(f"sources/{s['id']}/transcript.json", local)
+        return {"transcript_drive_id": drive.upload(folder, "_transcript.json", local)}
+
+
+def task_restore(s: dict) -> dict:
+    """Bring a source's raw file and transcript back into R2 from Drive (after R2's 7-day delete)."""
+    store, drive = _clients()
+    restored = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for key, fid in ((s["r2_key"], s["raw_drive_id"]),
+                         (f"sources/{s['id']}/transcript.json", s["transcript_drive_id"])):
+            if not key or store.exists(key):
+                continue
+            if not fid:
+                raise RuntimeError(f"{key} is gone from R2 and has no copy on Drive")
+            local = os.path.join(tmp, PurePosixPath(key).name)
+            drive.download(fid, local)
+            store.put_file(local, key)
+            restored.append(key)
+    return {"restored": restored}
+
+
+def transcribe_job(job_id: str, source_id: str, src_key: str) -> dict:
+    """job.json for a transcribe job (CONTRACTS "Render bundle"); the GPU worker runs faster-whisper
+    large-v3 itself, so there is no bundle and no entry script."""
+    ext = PurePosixPath(src_key).suffix or ".mp4"
+    return {
+        "job_id": job_id, "kind": "transcribe", "piece_id": None, "source_id": source_id,
+        "inputs": [{"r2_key": src_key, "path": f"in/original{ext}"}],
+        "entry": None,
+        "outputs": [{"path": "out/transcript.json", "r2_key": f"sources/{source_id}/transcript.json"}],
+        "env": {"WHISPER_MODEL": "large-v3", "WORD_TIMESTAMPS": "1"},
+        "timeout_s": 3600,
+    }
+
+
+class Orchestrator:
+    def __init__(self) -> None:
+        self.db = connect()
+        self.db.execute(STATE_SQL)
+        self.store = Storage()
+        self.gpu = MockRunPod(self.store) if os.environ.get("MOCK_RUNPOD") == "1" else RunPod()
+        self.pool = ThreadPoolExecutor(max_workers=MAX_CLAUDE, thread_name_prefix="claude")
+        self.claude: dict[str, Future] = {}
+        self.auth_alerted = 0.0
+        self.idle_since: float | None = None      # hard stop: when RunPod first looked idle-but-up
+        self.workers_checked = False              # restore max workers once after every start
+        self.budget_blocked = False
+        self.drive_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="drive")
+        self.drive_tasks: dict[str, tuple[dict, Future]] = {}
+        self.inputs_ok: dict[str, float] = {}   # source id -> when its R2 files were last seen
+        self.recover()
+
+    def state(self, key: str) -> str | None:
+        r = self.db.execute("SELECT value FROM autopilot_state WHERE key=%s", (key,)).fetchone()
+        return r["value"] if r else None
+
+    def set_state(self, key: str, value: str) -> None:
+        self.db.execute("INSERT INTO autopilot_state(key,value) VALUES (%s,%s) "
+                        "ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now()", (key, value))
+
+    # ------------------------------------------------------------ startup
+    def recover(self) -> None:
+        """Claude jobs that were running when we died have no process any more: queue them again.
+        GPU jobs keep running on RunPod and are simply polled again."""
+        n = self.db.execute("UPDATE jobs SET status='queued', updated_at=now() "
+                            "WHERE status='running' AND kind IN ('plan','refix')").rowcount
+        if n:
+            log.info("re-queued %d interrupted Claude job(s)", n)
+
+    # ------------------------------------------------------------ 0. intake
+    def intake_uploaded(self) -> None:
+        """The only writer of transcribe jobs (CONTRACTS "Brands and intake"). Idempotent: the source
+        moves uploaded -> transcribing in the same transaction, and never gets a second job."""
+        rows = self.db.execute("SELECT id, r2_key FROM sources WHERE status='uploaded' AND r2_key IS NOT NULL "
+                               "ORDER BY created_at").fetchall()
+        for r in rows:
+            sid = str(r["id"])
+            with self.db.transaction():
+                moved = self.db.execute("UPDATE sources SET status='transcribing', error=NULL, updated_at=now() "
+                                        "WHERE id=%s AND status='uploaded'", (sid,)).rowcount
+                if not moved or self.db.execute("SELECT 1 FROM jobs WHERE source_id=%s AND kind='transcribe'",
+                                                (sid,)).fetchone():
+                    continue
+                jid = str(uuid.uuid4())
+                self.db.execute("INSERT INTO jobs (id, kind, source_id, payload) VALUES (%s,'transcribe',%s,%s)",
+                                (jid, sid, Jsonb(transcribe_job(jid, sid, r["r2_key"]))))
+            log.info("source %s uploaded -> transcribe job %s", sid, jid)
+
+    # ------------------------------------------------------------ 1. fix requests
+    def sweep_fix_requests(self) -> None:
+        """Swipe-up notes -> refix jobs. Waits 15 s after the swipe: the app allows a 5 s undo
+        (content-db skill). Videos move to `planned` (fresh QA retries) as the job is made.
+        Carousels (4x5) stay `fix_requested` until Claude rewrites the slides (`set-slides` moves them
+        to `planned`), so the app never re-renders the old slides in between."""
+        rows = self.db.execute(
+            "SELECT p.id, p.source_id, p.fix_note, p.format FROM pieces p WHERE p.status='fix_requested' "
+            "AND p.updated_at < now() - make_interval(secs => %s) "
+            "AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.piece_id=p.id AND j.kind='refix' "
+            "                AND (j.status IN ('queued','running') OR j.created_at >= p.updated_at)) "
+            "ORDER BY p.updated_at", (FIX_GRACE_S,)).fetchall()
+        for r in rows:
+            with self.db.transaction():
+                if r["format"] != "4x5":
+                    moved = self.db.execute(
+                        "UPDATE pieces SET status='planned', attempts=0, updated_at=now() "
+                        "WHERE id=%s AND status='fix_requested'", (r["id"],)).rowcount
+                    if not moved:
+                        continue
+                self.db.execute("INSERT INTO jobs (kind, source_id, piece_id, payload) VALUES ('refix',%s,%s,%s)",
+                                (r["source_id"], r["id"], Jsonb({"reason": "fix", "fix_note": r["fix_note"],
+                                                                 "format": r["format"]})))
+            log.info("fix request on piece %s -> refix job", r["id"])
+
+    # ------------------------------------------------------------ 2. GPU dispatch
+    def spent_today(self) -> float:
+        return float(self.db.execute(
+            "SELECT coalesce(sum((result->>'cost_usd')::numeric), 0) c FROM jobs WHERE kind = ANY(%s) "
+            "AND result ? 'cost_usd' AND updated_at >= date_trunc('day', now())", (list(GPU_KINDS),)).fetchone()["c"])
+
+    def ensure_workers(self) -> bool:
+        """Before a submit: undo our hard stop (or RunPod's own 7-day scale-down) once."""
+        if self.workers_checked and self.state("runpod_max_workers") != "0":
+            return True
+        try:
+            self.gpu.set_max_workers(RUNPOD_MAX_WORKERS)
+        except Exception as e:  # noqa: BLE001
+            log.warning("could not restore RunPod max workers: %s", e)
+            return False
+        self.set_state("runpod_max_workers", str(RUNPOD_MAX_WORKERS))
+        self.workers_checked = True
+        log.info("RunPod max workers -> %d", RUNPOD_MAX_WORKERS)
+        return True
+
+    def dispatch_gpu(self) -> None:
+        limit = None
+        if MAX_IN_FLIGHT > 0:
+            running = self.db.execute("SELECT count(*) n FROM jobs WHERE status='running' AND kind = ANY(%s)",
+                                      (list(GPU_KINDS),)).fetchone()["n"]
+            limit = MAX_IN_FLIGHT - running
+            if limit <= 0:
+                return
+        rows = self.db.execute(
+            "SELECT j.*, s.title FROM jobs j LEFT JOIN sources s ON s.id=j.source_id "
+            "WHERE j.status='queued' AND j.kind = ANY(%s) "
+            "ORDER BY (j.kind='transcribe') DESC, j.created_at LIMIT %s", (list(GPU_KINDS), limit)).fetchall()
+        if not rows:
+            self.budget_blocked = False
+            return
+        spent = self.spent_today()
+        if spent >= DAILY_BUDGET:
+            self.budget_blocked = True
+            day = time.strftime("%Y-%m-%d", time.gmtime())
+            if self.state("budget_alerted") != day:
+                self.set_state("budget_alerted", day)
+                alert(f"Dan Autopilot: RunPod daily budget reached (${spent:.2f} of ${DAILY_BUDGET:.2f}). "
+                      f"{len(rows)} GPU job(s) wait until tomorrow (UTC), or raise RUNPOD_DAILY_BUDGET_USD.")
+            return
+        self.budget_blocked = False
+        if not self.ensure_workers():
+            return
+        for j in rows:
+            if not self.source_ready(j["source_id"]):
+                continue
+            payload = dict(j["payload"] or {})
+            payload.setdefault("job_id", str(j["id"]))
+            payload.setdefault("bundle_key", None)
+            try:
+                rid = self.gpu.run(payload)
+            except Exception as e:  # noqa: BLE001 - RunPod down: leave queued, try next tick
+                log.warning("RunPod /run failed for job %s: %s", j["id"], e)
+                return
+            self.db.execute("UPDATE jobs SET status='running', runpod_id=%s, attempts=attempts+1, "
+                            "updated_at=now() WHERE id=%s", (rid, j["id"]))
+            if j["piece_id"]:
+                self.db.execute("UPDATE pieces SET status='rendering', updated_at=now() WHERE id=%s",
+                                (j["piece_id"],))
+            if j["kind"] == "transcribe" and j["attempts"] == 0:
+                alert(f"Dan Autopilot: got \"{j['title']}\". Transcribing on the GPU now.")
+            log.info("sent %s job %s -> RunPod %s", j["kind"], j["id"], rid)
+
+    # ------------------------------------------------------------ 3. GPU poll
+    def poll_gpu(self) -> None:
+        rows = self.db.execute("SELECT * FROM jobs WHERE status='running' AND kind = ANY(%s)",
+                               (list(GPU_KINDS),)).fetchall()
+        for j in rows:
+            try:
+                st = self.gpu.status(j["runpod_id"])
+            except Exception as e:  # noqa: BLE001
+                log.warning("RunPod /status failed for %s: %s", j["runpod_id"], e)
+                continue
+            status = st.get("status")
+            if status not in TERMINAL:
+                limit = int((j["payload"] or {}).get("timeout_s") or 3600) + 1800
+                age = self.db.execute("SELECT extract(epoch FROM now()-updated_at) a FROM jobs WHERE id=%s",
+                                      (j["id"],)).fetchone()["a"]
+                if age > limit:
+                    self.gpu.cancel(j["runpod_id"])
+                    # charge the whole wait: the worker may have been billed for all of it
+                    cost = round(float((j["result"] or {}).get("cost_usd") or 0) + age * GPU_PRICE_PER_S, 6)
+                    self.gpu_error(j, f"no result after {int(age)} s (status {status}), cancelled", None, cost)
+                continue
+            out = st.get("output") or {}
+            # billed time estimate: (executionTime + delayTime) ms x GPU_PRICE_PER_S, summed over attempts
+            secs = ((st.get("executionTime") or 0) + (st.get("delayTime") or 0)) / 1000
+            cost = round(float((j["result"] or {}).get("cost_usd") or 0) + secs * GPU_PRICE_PER_S, 6)
+            if status == "COMPLETED" and out.get("ok"):
+                self.gpu_done(j, out, cost)
+            else:
+                err = st.get("error") or out.get("error") or out.get("log_tail") or status
+                self.gpu_error(j, f"{status}: {str(err)[-1500:]}", out, cost)
+
+    def gpu_done(self, j: dict, out: dict, cost: float = 0.0) -> None:
+        res = {k: out.get(k) for k in ("outputs", "seconds", "log_tail", "qa")}
+        res["cost_usd"] = cost
+        if j["kind"] == "transcribe":
+            with self.db.transaction():
+                self.db.execute("UPDATE jobs SET status='done', result=%s, updated_at=now() WHERE id=%s",
+                                (Jsonb(res), j["id"]))
+                self.db.execute("UPDATE sources SET status='planning', updated_at=now() WHERE id=%s",
+                                (j["source_id"],))
+                self.db.execute("INSERT INTO jobs (kind, source_id, payload) VALUES ('plan',%s,%s)",
+                                (j["source_id"], Jsonb({"transcribe_job_id": str(j["id"])})))
+            log.info("transcript ready for source %s -> plan job", j["source_id"])
+            return
+        if j["kind"] != "render" or not j["piece_id"]:
+            self.db.execute("UPDATE jobs SET status='done', result=%s, updated_at=now() WHERE id=%s",
+                            (Jsonb(res), j["id"]))
+            return
+        keys = {o["path"].rsplit("/", 1)[-1]: o["r2_key"] for o in (j["payload"].get("outputs") or [])}
+        qa = out.get("qa")
+        if qa is None and keys.get("qa.json"):
+            raw = self.store.get_bytes(keys["qa.json"])
+            qa = json.loads(raw) if raw else None
+        qa = qa or {"pass": False, "failures": ["worker returned no qa.json"]}
+        passed = bool(qa.get("pass", qa.get("ok", False)))
+        with self.db.transaction():
+            self.db.execute("UPDATE jobs SET status='done', result=%s, updated_at=now() WHERE id=%s",
+                            (Jsonb(res), j["id"]))
+            if passed:
+                self.db.execute(
+                    "UPDATE pieces SET status='ready', video_key=%s, thumb_key=%s, qa=%s, drive_file_id=NULL, "
+                    "duration_s=COALESCE(%s, duration_s), updated_at=now() WHERE id=%s",
+                    (keys.get("video.mp4"), keys.get("thumb.jpg"), Jsonb(qa), qa.get("duration_s"), j["piece_id"]))
+            else:
+                self.qa_failed(j, qa)
+        log.info("piece %s %s", j["piece_id"], "READY" if passed else "failed QA")
+        if passed:
+            # a re-edit after a swipe-up lands after its batch was announced: tell Dan on its own
+            r = self.db.execute("SELECT p.title FROM pieces p JOIN sources s ON s.id=p.source_id "
+                                "WHERE p.id=%s AND s.status='done'", (j["piece_id"],)).fetchone()
+            if r:
+                alert(f"Dan Autopilot: your fix is done. \"{r['title']}\" is back in the feed at {APP_URL}.")
+
+    def qa_failed(self, j: dict, qa: dict) -> None:
+        p = self.db.execute("UPDATE pieces SET status='qa_failed', qa=%s, attempts=attempts+1, updated_at=now() "
+                            "WHERE id=%s RETURNING attempts, title", (Jsonb(qa), j["piece_id"])).fetchone()
+        if p["attempts"] <= QA_RETRIES:
+            self.db.execute("INSERT INTO jobs (kind, source_id, piece_id, payload) VALUES ('refix',%s,%s,%s)",
+                            (j["source_id"], j["piece_id"], Jsonb({"reason": "qa", "qa": qa})))
+            log.info("piece %s QA retry %d/%d -> refix job", j["piece_id"], p["attempts"], QA_RETRIES)
+        else:
+            alert(f"Dan Autopilot: \"{p['title']}\" failed QA {p['attempts']} times and is parked. "
+                  f"Last failures: {', '.join(map(str, qa.get('failures') or qa.get('fail') or []))[:300]}")
+
+    def gpu_error(self, j: dict, err: str, out: dict | None = None, cost: float = 0.0) -> None:
+        """Infrastructure failure: re-sent to the GPU as is. Claude is never involved here; it only
+        re-edits after a real QA failure or Dan's fix note."""
+        res = {"error": err, "log_tail": (out or {}).get("log_tail"), "cost_usd": cost}
+        if j["attempts"] <= GPU_RETRIES:
+            self.db.execute("UPDATE jobs SET status='queued', runpod_id=NULL, result=%s, updated_at=now() "
+                            "WHERE id=%s", (Jsonb(res), j["id"]))
+            log.warning("%s job %s failed (%s), re-sending (attempt %d)", j["kind"], j["id"], err[:200],
+                        j["attempts"] + 1)
+            return
+        self.db.execute("UPDATE jobs SET status='failed', result=%s, updated_at=now() WHERE id=%s",
+                        (Jsonb(res), j["id"]))
+        if j["kind"] == "transcribe":
+            s = self.db.execute("UPDATE sources SET status='failed', error=%s, updated_at=now() WHERE id=%s "
+                                "RETURNING title", (f"transcribe: {err}"[:2000], j["source_id"])).fetchone()
+            alert(f"Dan Autopilot: transcribing \"{s['title']}\" failed 3 times. {err[:300]}")
+        elif j["piece_id"]:
+            p = self.db.execute(
+                "UPDATE pieces SET status='qa_failed', attempts=GREATEST(attempts, %s), qa=%s, updated_at=now() "
+                "WHERE id=%s RETURNING title", (QA_RETRIES + 1, Jsonb({"pass": False, "failures": [f"render: {err[:500]}"]}),
+                                                j["piece_id"])).fetchone()
+            alert(f"Dan Autopilot: rendering \"{p['title']}\" crashed 3 times on the GPU. {err[:300]}")
+
+    # ------------------------------------------------------------ 3b. hard stop
+    def hard_stop(self) -> None:
+        """RunPod bills idle workers until their idle timeout. When its queue is empty and nothing runs
+        but workers are still up for HARD_STOP_S, set the endpoint's max workers to 0."""
+        if self.state("runpod_max_workers") == "0":
+            self.idle_since = None
+            return
+        ours = self.db.execute("SELECT count(*) n FROM jobs WHERE status='running' AND kind = ANY(%s)",
+                               (list(GPU_KINDS),)).fetchone()["n"]
+        if ours:
+            self.idle_since = None
+            return
+        try:
+            h = self.gpu.health()
+        except Exception as e:  # noqa: BLE001
+            log.warning("RunPod /health failed: %s", e)
+            return
+        jobs, workers = h.get("jobs") or {}, h.get("workers") or {}
+        up = sum(v for v in workers.values() if isinstance(v, (int, float)))
+        if (jobs.get("inQueue") or 0) or (jobs.get("inProgress") or 0) or not up:
+            self.idle_since = None
+            return
+        self.idle_since = self.idle_since or time.time()
+        if time.time() - self.idle_since < HARD_STOP_S:
+            return
+        try:
+            self.gpu.set_max_workers(0)
+        except Exception as e:  # noqa: BLE001
+            log.warning("hard stop failed: %s", e)
+            return
+        self.set_state("runpod_max_workers", "0")
+        self.idle_since = None
+        log.info("hard stop: queue empty, %d worker(s) still up -> RunPod max workers 0", up)
+
+    def shutdown(self) -> None:
+        """Purge RunPod's queue; jobs that had not started go back to `queued` here (no attempt used)."""
+        try:
+            removed = self.gpu.purge_queue()
+            log.info("RunPod queue purged (%s job(s))", removed)
+        except Exception as e:  # noqa: BLE001
+            log.warning("purge-queue failed: %s", e)
+            return
+        for j in self.db.execute("SELECT id, runpod_id FROM jobs WHERE status='running' AND kind = ANY(%s)",
+                                 (list(GPU_KINDS),)).fetchall():
+            try:
+                if self.gpu.status(j["runpod_id"]).get("status") in ("IN_QUEUE", "CANCELLED", "FAILED"):
+                    self.db.execute("UPDATE jobs SET status='queued', runpod_id=NULL, "
+                                    "attempts=greatest(attempts-1, 0), updated_at=now() WHERE id=%s", (j["id"],))
+            except Exception:  # noqa: BLE001
+                pass
+
+    # ------------------------------------------------------------ 4. Claude jobs
+    def start_claude(self) -> None:
+        free = MAX_CLAUDE - len(self.claude)
+        if free <= 0:
+            return
+        rows = self.db.execute("SELECT * FROM jobs WHERE status='queued' AND kind = ANY(%s) "
+                               "ORDER BY (kind='refix') DESC, created_at LIMIT %s",
+                               (list(CLAUDE_KINDS), free)).fetchall()
+        if rows and os.environ.get("MOCK_CLAUDE") != "1":
+            problem = claude_runner.auth_problem()
+            if problem:
+                # keep the jobs queued (no retries burnt) and tell Dan once per hour
+                if time.time() - self.auth_alerted > 3600:
+                    alert(f"Dan Autopilot: {len(rows)} edit job(s) waiting. {problem}")
+                    self.auth_alerted = time.time()
+                return
+        for j in rows:
+            if not self.source_ready(j["source_id"]):
+                continue
+            self.db.execute("UPDATE jobs SET status='running', attempts=attempts+1, updated_at=now() WHERE id=%s",
+                            (j["id"],))
+            j = dict(j, attempts=j["attempts"] + 1)
+            self.claude[str(j["id"])] = (j, self.pool.submit(claude_runner.run, j))
+            log.info("claude %s job %s started", j["kind"], j["id"])
+
+    def collect_claude(self) -> None:
+        for jid, (j, fut) in list(self.claude.items()):
+            if not fut.done():
+                continue
+            del self.claude[jid]
+            res = fut.result()
+            made = self.db.execute("SELECT count(*) n FROM jobs WHERE kind='render' AND payload->>'plan_job_id'=%s",
+                                   (jid,)).fetchone()["n"]
+            res["render_jobs_found"] = made
+            carousel = j["kind"] == "refix" and (j["payload"] or {}).get("format") == "4x5"
+            if j["kind"] == "plan":
+                # carousels (4x5) get no render job: the app renders them from pieces.slides
+                cars = self.db.execute(
+                    "SELECT count(*) n FROM pieces WHERE source_id=%s AND format='4x5' AND slides IS NOT NULL "
+                    "AND created_at >= (SELECT updated_at FROM jobs WHERE id=%s)", (j["source_id"], jid)).fetchone()["n"]
+                res["carousels_found"] = cars
+                made += cars
+            elif carousel:
+                # done = Claude's set-slides moved the piece to planned during this job
+                made = self.db.execute(
+                    "SELECT count(*) n FROM pieces WHERE id=%s AND status='planned' "
+                    "AND updated_at >= (SELECT updated_at FROM jobs WHERE id=%s)", (j["piece_id"], jid)).fetchone()["n"]
+            ok = res.get("ok") and made > 0
+            if ok:
+                with self.db.transaction():
+                    self.db.execute("UPDATE jobs SET status='done', result=%s, updated_at=now() WHERE id=%s",
+                                    (Jsonb(res), jid))
+                    if j["kind"] == "plan":
+                        self.db.execute("UPDATE sources SET status='rendering', updated_at=now() WHERE id=%s",
+                                        (j["source_id"],))
+                    elif not carousel:
+                        self.db.execute("UPDATE pieces SET status='planned', updated_at=now() WHERE id=%s",
+                                        (j["piece_id"],))
+                if carousel:
+                    t = self.db.execute("SELECT title FROM pieces WHERE id=%s", (j["piece_id"],)).fetchone()
+                    alert(f"Dan Autopilot: your fix is done. New slides for \"{t['title']}\"; the app redraws "
+                          f"them and they come back in the feed at {APP_URL}.")
+                log.info("claude %s job %s done: %d render job(s), $%s", j["kind"], jid, made, res.get("cost_usd"))
+                continue
+            err = res.get("error") or f"finished but made {made} render job(s)"
+            retries = PLAN_RETRIES if j["kind"] == "plan" else 1
+            if j["attempts"] <= retries:
+                self.db.execute("UPDATE jobs SET status='queued', result=%s, updated_at=now() WHERE id=%s",
+                                (Jsonb(res), jid))
+                log.warning("claude %s job %s failed (%s), retrying", j["kind"], jid, err[:200])
+                continue
+            self.db.execute("UPDATE jobs SET status='failed', result=%s, updated_at=now() WHERE id=%s",
+                            (Jsonb(res), jid))
+            if j["kind"] == "plan":
+                s = self.db.execute("UPDATE sources SET status='failed', error=%s, updated_at=now() WHERE id=%s "
+                                    "RETURNING title", (f"plan: {err}"[:2000], j["source_id"])).fetchone()
+                alert(f"Dan Autopilot: planning \"{s['title']}\" failed. {err[:300]}")
+            else:
+                p = self.db.execute("SELECT title, status, format, video_key, thumb_key FROM pieces WHERE id=%s",
+                                    (j["piece_id"],)).fetchone()
+                if p and j["payload"].get("reason") == "fix" and p["status"] in ("planned", "fix_requested"):
+                    # the old render is still in R2: put it back in the feed rather than strand it
+                    back = "ready" if (p["video_key"] or (p["format"] == "4x5" and p["thumb_key"])) else "qa_failed"
+                    self.db.execute("UPDATE pieces SET status=%s, updated_at=now() WHERE id=%s", (back, j["piece_id"]))
+                alert(f"Dan Autopilot: re-editing \"{p['title'] if p else j['piece_id']}\" failed; "
+                      f"the previous version is back in the feed. {err[:300]}")
+
+    # ------------------------------------------------------------ 5. batches
+    def finish_sources(self) -> None:
+        rows = self.db.execute(
+            "SELECT s.id, s.title, s.brand FROM sources s WHERE s.status='rendering' "
+            "AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.source_id=s.id AND j.status IN ('queued','running')) "
+            "AND NOT EXISTS (SELECT 1 FROM pieces p WHERE p.source_id=s.id AND p.status IN ('planned','rendering') "
+            "                AND p.format <> '4x5')"
+        ).fetchall()
+        for s in rows:
+            c = self.db.execute(
+                "SELECT count(*) FILTER (WHERE status='ready' AND format='9x16') shorts, "
+                "count(*) FILTER (WHERE status='ready' AND format='16x9') longs, "
+                "count(*) FILTER (WHERE status IN ('ready','planned') AND format='4x5') carousels, "
+                "count(*) FILTER (WHERE status='qa_failed') failed FROM pieces WHERE source_id=%s",
+                (s["id"],)).fetchone()
+            self.db.execute("UPDATE sources SET status='done', updated_at=now() WHERE id=%s", (s["id"],))
+            parts = [f"{c['shorts']} Shorts", f"{c['longs']} long-form"]
+            if c["carousels"]:
+                parts.append(f"{c['carousels']} carousels (the app draws them)")
+            who = " (DepthMe)" if s["brand"] == "depthme" else ""
+            msg = (f"Dan Autopilot: batch ready for \"{s['title']}\"{who}: {' + '.join(parts)} "
+                   f"waiting for your swipe at {APP_URL}.")
+            if c["failed"]:
+                msg += f" {c['failed']} piece(s) failed QA and are parked."
+            alert(msg)
+
+    # ------------------------------------------------------------ 6. Drive
+    def _drive_due(self, key: str) -> bool:
+        if key in self.drive_tasks:
+            return False
+        raw = self.state(f"drive_retry:{key}")
+        if not raw:
+            return True
+        tries, next_at = raw.split("|")
+        return int(tries) < DRIVE_MAX_TRIES and time.time() >= float(next_at)
+
+    def _drive_submit(self, key: str, fn, arg: dict) -> None:
+        self.drive_tasks[key] = (arg, self.drive_pool.submit(fn, arg))
+
+    def drive_sync(self) -> None:
+        if not DRIVE_OUT:
+            return
+        # finals: every ready (or later) piece without a Drive copy
+        for p in self.db.execute(
+                "SELECT p.*, s.title src_title, s.created_at src_created, "
+                "  (SELECT count(*) FROM pieces q WHERE q.source_id=p.source_id AND q.created_at<=p.created_at) n "
+                "FROM pieces p JOIN sources s ON s.id=p.source_id "
+                "WHERE p.drive_file_id IS NULL AND p.status IN ('ready','approved','scheduled','posted') "
+                "AND ((p.format<>'4x5' AND p.video_key IS NOT NULL) OR (p.format='4x5' AND p.thumb_key IS NOT NULL))"
+        ).fetchall():
+            if self._drive_due(f"piece:{p['id']}"):
+                self._drive_submit(f"piece:{p['id']}", task_piece_to_drive, dict(p))
+        # app recordings/uploads: the raw file also lives on Drive
+        for s in self.db.execute("SELECT id, title, brand, r2_key, created_at created FROM sources "
+                                 "WHERE drive_file_id LIKE 'app-upload-%%' AND archive_drive_id IS NULL "
+                                 "AND r2_key IS NOT NULL").fetchall():
+            if self._drive_due(f"archive:{s['id']}"):
+                self._drive_submit(f"archive:{s['id']}", task_archive_upload, dict(s))
+        # transcripts (R2 deletes sources/ after 7 days; a late refix needs them)
+        for s in self.db.execute(
+                "SELECT s.id, s.title, s.brand, s.created_at created FROM sources s "
+                "WHERE s.status IN ('planning','rendering','done') AND NOT EXISTS "
+                "(SELECT 1 FROM autopilot_state a WHERE a.key='transcript_drive:' || s.id::text)").fetchall():
+            if self._drive_due(f"transcript:{s['id']}"):
+                self._drive_submit(f"transcript:{s['id']}", task_transcript_to_drive, dict(s))
+
+    def collect_drive(self) -> None:
+        for key, (arg, fut) in list(self.drive_tasks.items()):
+            if not fut.done():
+                continue
+            del self.drive_tasks[key]
+            kind, oid = key.split(":", 1)
+            try:
+                res = fut.result()
+            except Exception as e:  # noqa: BLE001 - retried with backoff, alert after the last try
+                raw = self.state(f"drive_retry:{key}") or "0|0"
+                tries = int(raw.split("|")[0]) + 1
+                self.set_state(f"drive_retry:{key}", f"{tries}|{time.time() + min(3600, 60 * 2 ** tries)}")
+                log.warning("Drive %s failed (try %d): %s", key, tries, e)
+                if kind == "restore" and ("no copy on Drive" in str(e) or tries >= 3):
+                    self.restore_failed(oid, str(e))
+                elif tries >= DRIVE_MAX_TRIES:
+                    alert(f"Dan Autopilot: copying {kind} {oid} to Drive failed {tries} times: {str(e)[:200]}")
+                continue
+            self.db.execute("DELETE FROM autopilot_state WHERE key=%s", (f"drive_retry:{key}",))
+            if kind == "piece":
+                self.db.execute("UPDATE pieces SET drive_file_id=%s WHERE id=%s", (res["drive_file_id"], oid))
+            elif kind == "archive":
+                self.db.execute("UPDATE sources SET archive_drive_id=%s WHERE id=%s", (res["archive_drive_id"], oid))
+            elif kind == "transcript":
+                self.set_state(f"transcript_drive:{oid}", res["transcript_drive_id"])
+            elif kind == "restore":
+                log.info("restored %s from Drive", res["restored"])
+            log.info("Drive: %s done", key)
+
+    def source_ready(self, source_id) -> bool:
+        """True when the source's raw file and transcript are in R2. If R2's lifecycle already deleted
+        them, start a restore from Drive and return False (the job waits a tick or two)."""
+        if not source_id:
+            return True
+        sid = str(source_id)
+        if time.time() - self.inputs_ok.get(sid, 0) < 3600:
+            return True
+        s = self.db.execute("SELECT id, r2_key, drive_file_id, archive_drive_id, status FROM sources WHERE id=%s",
+                            (sid,)).fetchone()
+        need = [s["r2_key"]] if s["r2_key"] else []
+        if s["status"] not in ("uploaded", "transcribing"):
+            need.append(f"sources/{sid}/transcript.json")
+        if all(self.store.exists(k) for k in need):
+            self.inputs_ok[sid] = time.time()
+            return True
+        key = f"restore:{sid}"
+        if key in self.drive_tasks:
+            return False
+        raw_id = s["archive_drive_id"] or (None if (s["drive_file_id"] or "").startswith("app-upload-")
+                                           else s["drive_file_id"])
+        if os.environ.get("MOCK_DRIVE_DIR") and raw_id and raw_id.startswith("mock-"):
+            raw_id = None   # the watcher's mock inbox ids are not readable here
+        self._drive_submit(key, task_restore, {"id": sid, "r2_key": s["r2_key"], "raw_drive_id": raw_id,
+                                               "transcript_drive_id": self.state(f"transcript_drive:{sid}")})
+        log.info("source %s: files gone from R2, restoring from Drive", sid)
+        return False
+
+    def restore_failed(self, sid: str, err: str) -> None:
+        """Nothing to restore from: park the source's waiting jobs instead of retrying forever."""
+        for j in self.db.execute("SELECT * FROM jobs WHERE source_id=%s AND status='queued'", (sid,)).fetchall():
+            if j["kind"] in GPU_KINDS:
+                self.gpu_error(dict(j, attempts=GPU_RETRIES + 1), f"input missing: {err}")
+            else:
+                self.db.execute("UPDATE jobs SET status='failed', result=%s, updated_at=now() WHERE id=%s",
+                                (Jsonb({"error": f"input missing: {err}"}), j["id"]))
+        alert(f"Dan Autopilot: a source's raw file is gone from R2 and Drive ({err[:200]}). Its waiting jobs are parked.")
+
+    # ------------------------------------------------------------ loop
+    def tick(self) -> None:
+        self.intake_uploaded()
+        self.sweep_fix_requests()
+        self.dispatch_gpu()
+        self.poll_gpu()
+        self.hard_stop()
+        self.collect_claude()
+        self.start_claude()
+        self.finish_sources()
+        self.collect_drive()
+        self.drive_sync()
+        self.db.execute("INSERT INTO autopilot_state(key,value) VALUES ('orchestrator_heartbeat', now()::text) "
+                        "ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now()")
+
+    def idle(self) -> bool:
+        busy = self.db.execute("SELECT count(*) n FROM jobs WHERE status IN ('queued','running')").fetchone()["n"]
+        fix = self.db.execute("SELECT count(*) n FROM pieces WHERE status='fix_requested'").fetchone()["n"]
+        open_src = self.db.execute("SELECT count(*) n FROM sources WHERE status IN ('uploaded','planning','rendering')"
+                                   ).fetchone()["n"]
+        gpu_waiting = self.db.execute("SELECT count(*) n FROM jobs WHERE status='queued' AND kind = ANY(%s)",
+                                      (list(GPU_KINDS),)).fetchone()["n"]
+        if self.budget_blocked and busy == gpu_waiting and not self.claude:
+            return True   # only budget-blocked GPU jobs left: nothing to do until tomorrow
+        quiet = self.state("runpod_max_workers") == "0" or self.idle_since is None and self._workers_down()
+        if DRIVE_OUT:
+            self.drive_sync()
+        return busy == 0 and not self.claude and open_src == 0 and fix == 0 and quiet and not self.drive_tasks
+
+    def _workers_down(self) -> bool:
+        try:
+            return not sum(v for v in (self.gpu.health().get("workers") or {}).values() if isinstance(v, (int, float)))
+        except Exception:  # noqa: BLE001
+            return True
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--until-idle", action="store_true", help="exit when no work is left (tests)")
+    ap.add_argument("--max-seconds", type=float, default=0, help="give up after this long (tests)")
+    a = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s",
+                        stream=sys.stdout)
+    stop = False
+
+    def _stop(*_):
+        nonlocal stop
+        stop = True
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+
+    o = Orchestrator()
+    log.info("orchestrator up: GPU in flight %s, %d Claude at once, budget $%.2f/day%s",
+             MAX_IN_FLIGHT or "unlimited", MAX_CLAUDE, DAILY_BUDGET,
+             " (MOCK RunPod)" if os.environ.get("MOCK_RUNPOD") == "1" else "")
+    t0 = time.time()
+    while not stop:
+        try:
+            o.tick()
+        except Exception:  # noqa: BLE001 - keep running; reconnect on db trouble
+            log.exception("tick failed")
+            try:
+                o.db.close()
+            finally:
+                time.sleep(5)
+                o.db = connect()
+        if a.until_idle and o.idle():
+            log.info("idle: nothing left to do")
+            break
+        if a.max_seconds and time.time() - t0 > a.max_seconds:
+            log.error("gave up after %ss", a.max_seconds)
+            o.shutdown()
+            sys.exit(2)
+        time.sleep(TICK_S)
+    o.shutdown()
+    o.pool.shutdown(wait=False, cancel_futures=True)
+    o.drive_pool.shutdown(wait=False, cancel_futures=True)
+
+
+if __name__ == "__main__":
+    main()

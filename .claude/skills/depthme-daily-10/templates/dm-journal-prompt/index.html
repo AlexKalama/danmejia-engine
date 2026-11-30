@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+  DepthMe template: dm-journal-prompt  ("Day N / 30": one journaling question typed onto a journal page,
+  a short timed pause to answer, then "answer in the comments / tomorrow: day N+1").
+  Device: the measured series-and-prompt winners (numbered days, one question the viewer answers in the comments;
+  REPORT.md). Text + music. Root data-duration 15 s by default.
+-->
+<html lang="en" data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"day","type":"number","label":"Day number","default":7,"min":1,"max":365,"step":1},
+    {"id":"of","type":"number","label":"Series length","default":30,"min":1,"max":365,"step":1},
+    {"id":"series","type":"string","label":"Series name","default":"30 nights of Night Reflections"},
+    {"id":"question","type":"string","label":"The prompt","default":"What did you carry today that was never yours to carry?"},
+    {"id":"pauseLine","type":"string","label":"Pause line","default":"Take 30 seconds. Write the first answer, not the best one."},
+    {"id":"ask","type":"string","label":"End ask","default":"Answer in the comments. Tomorrow: day 08."},
+    {"id":"cta","type":"string","label":"Product line","default":"DepthMe journal · depthme.app"},
+    {"id":"art","type":"string","label":"Background art","default":"assets/art/inner_journal.jpg"},
+    {"id":"music","type":"string","label":"Music bed","default":"assets/audio/sample-bed.wav"}
+  ]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Variable.ttf") format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Serif"; src: url("assets/fonts/SerifItalic-standin.ttf") format("truetype"); font-style: italic; }
+  :root { --bg:#050814; --ivory:#F5F5F7; --gold:#F2CC66; --violet:#8B6BFF; --lav:#CBC3FF; --page:#0F1A2F; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Outfit",sans-serif; color:var(--ivory); }
+  .layer { position:absolute; inset:0; }
+  #artwrap { position:absolute; inset:-40px; }
+  #art { width:100%; height:100%; object-fit:cover; object-position:70% 50%; display:block; filter:brightness(.55); }
+  #grain { position:absolute; inset:-200px; background:url("assets/art/grain.png"); opacity:.09; mix-blend-mode:screen; }
+
+  #head { position:absolute; left:120px; right:192px; top:322px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #day { font-family:"JetBrains Mono",monospace; font-size:104px; letter-spacing:.02em; color:#fff; line-height:1; }
+  #day b { color:var(--gold); font-weight:400; }
+  #series { margin-top:20px; font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.16em; text-transform:uppercase; color:var(--lav); }
+
+  /* the page: a midnight journal card with faint ruled lines */
+  #page { position:absolute; left:120px; right:300px; top:520px; height:560px; border-radius:28px;
+          background:linear-gradient(180deg, rgba(15,26,47,.94), rgba(7,11,22,.94));
+          box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(203,195,255,.18); overflow:hidden; }
+  #rules { position:absolute; inset:0; background:repeating-linear-gradient(180deg, transparent 0 77px, rgba(203,195,255,.10) 77px 79px); }
+  #margin { position:absolute; top:0; bottom:0; left:86px; width:2px; background:rgba(139,107,255,.45); }
+  #q { position:absolute; left:120px; right:44px; top:52px; font-family:"DM Serif",serif; font-style:italic; font-size:58px; line-height:79px; color:#fff; }
+  .ch { opacity:0; }
+  #pen { position:absolute; width:14px; height:14px; border-radius:50%; background:var(--gold); box-shadow:0 0 18px 6px rgba(242,204,102,.55); opacity:0; }
+
+  #pause { position:absolute; left:120px; right:300px; top:1110px; display:flex; align-items:center; gap:28px; opacity:0; }
+  #ring { width:84px; height:84px; flex:none; }
+  #pauseLine { font-size:34px; line-height:1.25; color:var(--ivory); font-weight:500; }
+
+  #end { position:absolute; left:120px; right:300px; top:1092px; text-align:center; opacity:0; }
+  #ask { font-size:40px; line-height:1.15; font-weight:800; color:#fff; }
+  #cta { margin-top:16px; font-family:"JetBrains Mono",monospace; font-size:26px; letter-spacing:.04em; line-height:1.5; color:var(--lav); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+  <div id="bg" class="clip layer" data-start="0" data-duration="15" data-track-index="0">
+    <div id="artwrap"><img id="art" data-var-src="art" src="assets/art/inner_journal.jpg" alt="" /></div>
+    <div id="grain"></div>
+  </div>
+  <div id="txt" class="clip layer" data-start="0" data-duration="15" data-track-index="1">
+    <div id="head"><div id="day"></div><div id="series" data-var-text="series">30 nights</div></div>
+    <div id="page"><div id="rules"></div><div id="margin"></div><div id="q"></div><div id="pen"></div></div>
+    <div id="pause">
+      <svg id="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(203,195,255,.25)" stroke-width="5"/>
+        <circle id="arc" cx="42" cy="42" r="36" fill="none" stroke="#F2CC66" stroke-width="5" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"/></svg>
+      <div id="pauseLine" data-var-text="pauseLine">Take 30 seconds.</div>
+    </div>
+    <div id="end"><div id="ask" data-var-text="ask">Answer in the comments.</div><div id="cta" data-var-text="cta">depthme.app</div></div>
+  </div>
+  <audio id="bed" data-var-src="music" src="assets/audio/sample-bed.wav" data-start="0" data-duration="15" data-track-index="6" data-volume="0.5"></audio>
+</div>
+<script>
+  const V = window.__hyperframes.getVariables();
+  const DUR = parseFloat(document.getElementById("root").dataset.duration);
+  const pad = (n) => String(n).padStart(2, "0");
+  document.getElementById("day").innerHTML = `DAY <b>${pad(V.day)}</b>/${pad(V.of)}`;
+  const q = document.getElementById("q");
+  const chars = [...String(V.question)];
+  chars.forEach((c, i) => { const s = document.createElement("span"); s.className = "ch"; s.id = "c" + i; s.textContent = c; q.appendChild(s); });
+
+  document.fonts.ready.then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#artwrap", { scale: 1.0 }, { scale: 1.06, duration: DUR, ease: "none" }, 0);
+    tl.fromTo("#grain", { x: 0, y: 0 }, { x: -120, y: -80, duration: DUR, ease: "steps(" + Math.round(DUR * 12) + ")" }, 0);
+    // frame 0: the day counter and the page are already there; the question types on from 0.3 s (~22 chars/s)
+    tl.fromTo("#day b", { color: "#FFFFFF" }, { color: "#F2CC66", duration: 0.4 }, 0.2);
+    tl.fromTo("#page", { y: 30, opacity: 0.0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0);
+    const T0 = 0.35, rate = 1 / 22;
+    chars.forEach((c, i) => tl.to("#c" + i, { opacity: 1, duration: 0.01, ease: "none" }, T0 + i * rate));
+    // the pen tip rides the last typed character
+    tl.set("#pen", { opacity: 1 }, T0);
+    chars.forEach((c, i) => {
+      if (i % 2) return;
+      const c_ = document.getElementById("c" + i);   // offsets are layout-space, unaffected by preview scaling
+      tl.set("#pen", { x: q.offsetLeft + c_.offsetLeft + c_.offsetWidth + 2, y: q.offsetTop + c_.offsetTop + c_.offsetHeight - 22 }, T0 + i * rate);
+    });
+    const typed = T0 + chars.length * rate;
+    tl.to("#pen", { opacity: 0, duration: 0.4 }, typed + 0.6);
+    // the pause: a ring fills while the viewer answers in their head
+    const P = typed + 0.6, PL = 4.2;
+    tl.fromTo("#pause", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, P);
+    tl.fromTo("#arc", { attr: { "stroke-dashoffset": 226.2 } }, { attr: { "stroke-dashoffset": 0 }, duration: PL, ease: "none", immediateRender: false }, P);
+    tl.to("#pause", { opacity: 0, duration: 0.3 }, P + PL);
+    tl.fromTo("#end", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, P + PL + 0.3);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  });
+</script>
+</body>
+</html>

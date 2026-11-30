@@ -1,0 +1,377 @@
+{
+ "_doc": "Brands Dan mentions. name = what shows on screen; aliases = spoken forms and Whisper mishearings (lower case, matched on whole words); si = Simple Icons slug (null when it has none); entity = what media-use resolve searches. Add brands freely; never add one Dan did not say. prefer=mark: use the official mark (media-use) before the Simple Icons glyph, for brands whose glyph is a tiny wordmark.",
+ "brands": [
+  {
+   "name": "Uber",
+   "aliases": [
+    "uber",
+    "ubers"
+   ],
+   "si": "uber",
+   "entity": "uber",
+   "kind": "ride app",
+   "prefer": "mark"
+  },
+  {
+   "name": "DiDi",
+   "aliases": [
+    "didi",
+    "di di",
+    "didis"
+   ],
+   "si": null,
+   "entity": "didi",
+   "kind": "ride app"
+  },
+  {
+   "name": "Grab",
+   "aliases": [
+    "grab app",
+    "grab car",
+    "grabcar",
+    "grab bike"
+   ],
+   "si": "grab",
+   "entity": "grab",
+   "kind": "ride app"
+  },
+  {
+   "name": "Bolt",
+   "aliases": [
+    "bolt app"
+   ],
+   "si": "bolt",
+   "entity": "bolt",
+   "kind": "ride app"
+  },
+  {
+   "name": "Lyft",
+   "aliases": [
+    "lyft"
+   ],
+   "si": "lyft",
+   "entity": "lyft",
+   "kind": "ride app"
+  },
+  {
+   "name": "Alipay",
+   "aliases": [
+    "alipay",
+    "ali pay"
+   ],
+   "si": "alipay",
+   "entity": "alipay",
+   "kind": "payments"
+  },
+  {
+   "name": "WeChat",
+   "aliases": [
+    "wechat",
+    "we chat",
+    "wechat pay"
+   ],
+   "si": "wechat",
+   "entity": "wechat",
+   "kind": "super app"
+  },
+  {
+   "name": "Amap",
+   "aliases": [
+    "amap",
+    "amaps",
+    "a-maps",
+    "a maps",
+    "gaode"
+   ],
+   "si": null,
+   "entity": "amap",
+   "kind": "maps"
+  },
+  {
+   "name": "Google Maps",
+   "aliases": [
+    "google maps",
+    "google map"
+   ],
+   "si": "googlemaps",
+   "entity": "google maps",
+   "kind": "maps"
+  },
+  {
+   "name": "Apple Maps",
+   "aliases": [
+    "apple maps"
+   ],
+   "si": "applemaps",
+   "entity": "apple maps",
+   "kind": "maps"
+  },
+  {
+   "name": "Meituan",
+   "aliases": [
+    "meituan",
+    "mate one",
+    "may twan"
+   ],
+   "si": "meituan",
+   "entity": "meituan",
+   "kind": "food delivery"
+  },
+  {
+   "name": "Uber Eats",
+   "aliases": [
+    "uber eats"
+   ],
+   "si": "ubereats",
+   "entity": "uber eats",
+   "kind": "food delivery"
+  },
+  {
+   "name": "Airbnb",
+   "aliases": [
+    "airbnb",
+    "air bnb"
+   ],
+   "si": "airbnb",
+   "entity": "airbnb",
+   "kind": "stays"
+  },
+  {
+   "name": "Booking.com",
+   "aliases": [
+    "booking.com",
+    "booking dot com"
+   ],
+   "si": "bookingdotcom",
+   "entity": "booking.com",
+   "kind": "stays"
+  },
+  {
+   "name": "Agoda",
+   "aliases": [
+    "agoda"
+   ],
+   "si": null,
+   "entity": "agoda",
+   "kind": "stays"
+  },
+  {
+   "name": "Trip.com",
+   "aliases": [
+    "trip.com",
+    "trip dot com"
+   ],
+   "si": "tripdotcom",
+   "entity": "trip.com",
+   "kind": "travel"
+  },
+  {
+   "name": "KFC",
+   "aliases": [
+    "kfc"
+   ],
+   "si": "kfc",
+   "entity": "kfc",
+   "kind": "food"
+  },
+  {
+   "name": "McDonald's",
+   "aliases": [
+    "mcdonald's",
+    "mcdonalds",
+    "mcdonald"
+   ],
+   "si": "mcdonalds",
+   "entity": "mcdonalds",
+   "kind": "food"
+  },
+  {
+   "name": "Starbucks",
+   "aliases": [
+    "starbucks"
+   ],
+   "si": "starbucks",
+   "entity": "starbucks",
+   "kind": "coffee"
+  },
+  {
+   "name": "7-Eleven",
+   "aliases": [
+    "7-eleven",
+    "seven eleven",
+    "7 eleven",
+    "7-11"
+   ],
+   "si": null,
+   "entity": "7-eleven",
+   "kind": "store"
+  },
+  {
+   "name": "Apple",
+   "aliases": [
+    "apple pay",
+    "iphone",
+    "apple watch"
+   ],
+   "si": "apple",
+   "entity": "apple",
+   "kind": "tech"
+  },
+  {
+   "name": "Instagram",
+   "aliases": [
+    "instagram",
+    "insta"
+   ],
+   "si": "instagram",
+   "entity": "instagram",
+   "kind": "social"
+  },
+  {
+   "name": "YouTube",
+   "aliases": [
+    "youtube",
+    "you tube"
+   ],
+   "si": "youtube",
+   "entity": "youtube",
+   "kind": "social"
+  },
+  {
+   "name": "TikTok",
+   "aliases": [
+    "tiktok",
+    "tik tok"
+   ],
+   "si": "tiktok",
+   "entity": "tiktok",
+   "kind": "social"
+  },
+  {
+   "name": "WhatsApp",
+   "aliases": [
+    "whatsapp",
+    "whats app"
+   ],
+   "si": "whatsapp",
+   "entity": "whatsapp",
+   "kind": "messaging"
+  },
+  {
+   "name": "Netflix",
+   "aliases": [
+    "netflix"
+   ],
+   "si": "netflix",
+   "entity": "netflix",
+   "kind": "streaming"
+  },
+  {
+   "name": "Spotify",
+   "aliases": [
+    "spotify"
+   ],
+   "si": "spotify",
+   "entity": "spotify",
+   "kind": "music"
+  },
+  {
+   "name": "ChatGPT",
+   "aliases": [
+    "chatgpt",
+    "chat gpt"
+   ],
+   "si": null,
+   "entity": "openai",
+   "kind": "ai"
+  },
+  {
+   "name": "Google",
+   "aliases": [
+    "google"
+   ],
+   "si": "google",
+   "entity": "google",
+   "kind": "tech"
+  },
+  {
+   "name": "Amazon",
+   "aliases": [
+    "amazon"
+   ],
+   "si": null,
+   "entity": "amazon",
+   "kind": "shopping"
+  },
+  {
+   "name": "Visa",
+   "aliases": [
+    "visa card"
+   ],
+   "si": "visa",
+   "entity": "visa",
+   "kind": "payments"
+  },
+  {
+   "name": "Mastercard",
+   "aliases": [
+    "mastercard",
+    "master card"
+   ],
+   "si": "mastercard",
+   "entity": "mastercard",
+   "kind": "payments"
+  },
+  {
+   "name": "PayPal",
+   "aliases": [
+    "paypal",
+    "pay pal"
+   ],
+   "si": "paypal",
+   "entity": "paypal",
+   "kind": "payments"
+  },
+  {
+   "name": "Revolut",
+   "aliases": [
+    "revolut"
+   ],
+   "si": "revolut",
+   "entity": "revolut",
+   "kind": "payments"
+  },
+  {
+   "name": "Wise",
+   "aliases": [
+    "wise card",
+    "wise app"
+   ],
+   "si": "wise",
+   "entity": "wise",
+   "kind": "payments"
+  },
+  {
+   "name": "Insta360",
+   "aliases": [
+    "insta360",
+    "insta 360"
+   ],
+   "si": null,
+   "entity": "insta360",
+   "kind": "camera"
+  },
+  {
+   "name": "DepthMe",
+   "aliases": [
+    "depthme",
+    "depth me",
+    "depthme.app"
+   ],
+   "si": null,
+   "entity": null,
+   "kind": "Dan's app",
+   "local": "library/brands/depthme.png"
+  }
+ ]
+}

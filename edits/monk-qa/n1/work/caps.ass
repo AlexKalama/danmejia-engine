@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Public Sans,56,&H00CEF0FD,&H00CEF0FD,&H00101010,&H8C000000,0,-1,0,0,100,100,0,0,1,2,2,2,192,192,292,1
+Style: G,Public Sans,56,&HFF000000,&HFF000000,&H8A000000,&HFF000000,0,-1,0,0,100,100,0,0,1,9,0,2,192,192,292,1
+Style: H1,YU-Helvetica,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H82000000,0,0,0,0,94,100,-3,0,1,5,3,8,150,150,0,1
+Style: H2,BodoniH,150,&H0000E3FF,&H0000E3FF,&H78000000,&H82000000,0,0,0,0,100,108,-6,0,1,5,4,8,150,150,0,1
+Style: B,YU-Helvetica,190,&H0000E3FF,&H0000E3FF,&H00000000,&H96000000,0,0,0,0,96,100,-6,0,1,0,6,8,150,150,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.87,C,,0,0,0,,{\fad(90,90)}Yeah. For me,
+Dialogue: 1,0:00:00.88,0:00:03.21,C,,0,0,0,,{\fad(90,90)}my monk life was\Nextremely hard.
+Dialogue: 1,0:00:03.22,0:00:05.61,C,,0,0,0,,{\fad(90,90)}Even before coming\Nto monk life,
+Dialogue: 1,0:00:05.62,0:00:06.67,C,,0,0,0,,{\fad(90,90)}because I made\Nthe decision
+Dialogue: 1,0:00:06.68,0:00:08.91,C,,0,0,0,,{\fad(90,90)}to go to monk life\Nlike two months ago,
+Dialogue: 1,0:00:08.92,0:00:10.42,C,,0,0,0,,{\fad(90,90)}so those two months,
+Dialogue: 1,0:00:10.79,0:00:12.79,C,,0,0,0,,{\fad(90,90)}this mind always talking,
+Dialogue: 1,0:00:12.80,0:00:14.85,C,,0,0,0,,{\fad(90,90)}start telling me, don't go.
+Dialogue: 1,0:00:14.86,0:00:16.25,C,,0,0,0,,{\fad(90,90)}Why you are going to go
+Dialogue: 1,0:00:16.26,0:00:17.81,C,,0,0,0,,{\fad(90,90)}spend time with\Nthese bald guys?
+Dialogue: 1,0:00:17.82,0:00:20.57,C,,0,0,0,,{\fad(90,90)}Like why? That doesn't\Nmake any sense.
+Dialogue: 1,0:00:20.58,0:00:22.47,C,,0,0,0,,{\fad(90,90)}You're going to\Nlose your eyebrows.
+Dialogue: 1,0:00:22.48,0:00:24.51,C,,0,0,0,,{\fad(90,90)}Like why you're putting\Nyourself through this?
+Dialogue: 1,0:00:24.52,0:00:25.71,C,,0,0,0,,{\fad(90,90)}You're going to\Nsleep on the floor.
+Dialogue: 1,0:00:25.72,0:00:27.25,C,,0,0,0,,{\fad(90,90)}You're going to do\Nall these things.
+Dialogue: 1,0:00:27.26,0:00:29.33,C,,0,0,0,,{\fad(90,90)}Like, you know, like you're\Ntraveling the world.
+Dialogue: 1,0:00:29.34,0:00:30.49,C,,0,0,0,,{\fad(90,90)}Like the mind, my mind
+Dialogue: 1,0:00:30.50,0:00:32.13,C,,0,0,0,,{\fad(90,90)}just keep telling me this.
+Dialogue: 1,0:00:32.14,0:00:34.25,C,,0,0,0,,{\fad(90,90)}So you know, it's like\Nmaking you crazy
+Dialogue: 1,0:00:34.26,0:00:35.35,C,,0,0,0,,{\fad(90,90)}because this is not you.
+Dialogue: 1,0:00:35.36,0:00:36.31,C,,0,0,0,,{\fad(90,90)}It's just like
+Dialogue: 1,0:00:40.99,0:00:42.21,C,,0,0,0,,{\fad(90,90)}And this happens\Nlike two months
+Dialogue: 1,0:00:42.22,0:00:45.53,C,,0,0,0,,{\fad(90,90)}before I went to\NiMonastery.
+Dialogue: 1,0:00:45.54,0:00:47.27,C,,0,0,0,,{\fad(90,90)}Then the first 10\Ndays was horrible
+Dialogue: 1,0:00:47.28,0:00:49.69,C,,0,0,0,,{\fad(90,90)}because like I was\Nthinking about quitting.
+Dialogue: 1,0:00:49.70,0:00:51.03,C,,0,0,0,,{\fad(90,90)}I was thinking\Nabout going home.
+Dialogue: 1,0:00:51.04,0:00:53.13,C,,0,0,0,,{\fad(90,90)}I was thinking that I\Nshould be at the beach.
+Dialogue: 1,0:00:53.14,0:00:54.15,C,,0,0,0,,{\fad(90,90)}I shouldn't be here.
+Dialogue: 1,0:00:54.16,0:00:56.64,C,,0,0,0,,{\fad(90,90)}Like why I'm\Nwaking up at four
+Dialogue: 1,0:00:56.65,0:00:58.49,C,,0,0,0,,{\fad(90,90)}just to go sit with\Na bunch of guys
+Dialogue: 1,0:00:58.50,0:00:59.35,C,,0,0,0,,{\fad(90,90)}just like breathing.
+Dialogue: 1,0:00:59.36,0:01:01.64,C,,0,0,0,,{\fad(90,90)}Like I can do this at home.
+Dialogue: 1,0:01:01.65,0:01:02.75,C,,0,0,0,,{\fad(90,90)}So you can see\Nlike the mind
+Dialogue: 1,0:01:02.76,0:01:03.31,C,,0,0,0,,{\fad(90,90)}is just like,
+Dialogue: 1,0:01:05.56,0:01:06.25,C,,0,0,0,,{\fad(90,90)}This is not reality.
+Dialogue: 1,0:01:06.26,0:01:08.32,C,,0,0,0,,{\fad(90,90)}It's just illusions\Nin your mind.

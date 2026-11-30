@@ -1,0 +1,268 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,47,&H00E6FBFF,&H00E6FBFF,&H00000000,&H64000000,0,-1,0,0,100,100,0.2,0,1,0,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there is something strange about the human
+Dialogue: 0,0:00:02.14,0:00:02.76,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}mind
+Dialogue: 0,0:00:03.37,0:00:05.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you can spend months wanting something
+Dialogue: 0,0:00:06.44,0:00:07.35,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}thinking about it
+Dialogue: 0,0:00:07.89,0:00:08.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}working for it
+Dialogue: 0,0:00:09.42,0:00:11.72,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}imagining how good {\c&H00E3FF&}life{\c&HE6FBFF&} is going to feel
+Dialogue: 0,0:00:11.74,0:00:13.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}once you finally have it
+Dialogue: 0,0:00:13.91,0:00:14.90,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then one day
+Dialogue: 0,0:00:15.80,0:00:16.41,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you get it
+Dialogue: 0,0:00:16.95,0:00:17.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the car
+Dialogue: 0,0:00:18.29,0:00:19.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the relationship
+Dialogue: 0,0:00:19.76,0:00:20.54,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the apartment
+Dialogue: 0,0:00:21.24,0:00:22.11,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the promotion
+Dialogue: 0,0:00:22.81,0:00:23.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the money
+Dialogue: 0,0:00:24.09,0:00:24.78,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the trip
+Dialogue: 0,0:00:25.42,0:00:27.36,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the body you were working toward
+Dialogue: 0,0:00:27.92,0:00:30.05,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and at first it feels incredible
+Dialogue: 0,0:00:30.77,0:00:32.99,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you look at the car every time you park
+Dialogue: 0,0:00:33.01,0:00:33.56,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it
+Dialogue: 0,0:00:34.03,0:00:36.24,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you wake up in the apartment and think
+Dialogue: 0,0:00:36.87,0:00:38.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I can't believe I live {\c&H00E3FF&}here{\c&HE6FBFF&}
+Dialogue: 0,0:00:39.41,0:00:40.93,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you check your bank account
+Dialogue: 0,0:00:41.59,0:00:43.38,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you look at the person sleeping next to
+Dialogue: 0,0:00:43.40,0:00:43.95,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you
+Dialogue: 0,0:00:44.44,0:00:46.41,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you arrive at the destination you've been
+Dialogue: 0,0:00:46.43,0:00:47.33,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}dreaming about
+Dialogue: 0,0:00:47.90,0:00:48.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and for a moment
+Dialogue: 0,0:00:58.16,0:00:59.28,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a few months pass
+Dialogue: 0,0:01:06.75,0:01:08.90,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the apartment becomes just your apartment
+Dialogue: 0,0:01:09.51,0:01:12.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the salary becomes your salary
+Dialogue: 0,0:01:12.75,0:01:15.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the relationship becomes part of your routine
+Dialogue: 0,0:01:16.30,0:01:18.46,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the vacation becomes another place
+Dialogue: 0,0:01:19.20,0:01:20.40,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and slowly
+Dialogue: 0,0:01:21.43,0:01:23.11,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}almost without {\c&H00E3FF&}noticing{\c&HE6FBFF&} it
+Dialogue: 0,0:01:23.93,0:01:26.27,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your mind begins looking somewhere else
+Dialogue: 0,0:01:31.57,0:01:32.59,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so {\c&H00E3FF&}here{\c&HE6FBFF&} is the question
+Dialogue: 0,0:01:38.53,0:01:39.15,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}wanted
+Dialogue: 0,0:01:39.17,0:01:42.44,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then somehow end up feeling like something
+Dialogue: 0,0:01:42.46,0:01:43.64,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is {\c&H00E3FF&}missing{\c&HE6FBFF&} again
+Dialogue: 0,0:01:44.46,0:01:45.70,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and even {\c&H00E3FF&}more{\c&HE6FBFF&} importantly
+Dialogue: 0,0:01:46.73,0:01:48.57,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}if we don't understand this pattern
+Dialogue: 0,0:01:49.57,0:01:51.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}could we spend our entire lives chasing
+Dialogue: 0,0:01:51.85,0:01:54.41,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}something that our minds are simply going
+Dialogue: 0,0:01:54.43,0:01:55.91,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to normalize anyway
+Dialogue: 0,0:02:04.54,0:02:05.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}hey
+Dialogue: 0,0:02:05.02,0:02:05.66,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I'm Dan Mejia
+Dialogue: 0,0:02:05.68,0:02:08.01,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and one of the things that fascinates me
+Dialogue: 0,0:02:08.03,0:02:10.93,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}most is understanding how the mind creates
+Dialogue: 0,0:02:10.95,0:02:12.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}our experience of {\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:02:13.03,0:02:14.15,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}why we suffer
+Dialogue: 0,0:02:14.83,0:02:16.01,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}why we overthink
+Dialogue: 0,0:02:16.61,0:02:19.19,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}why we can have so much and still feel
+Dialogue: 0,0:02:19.21,0:02:20.11,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}dissatisfied
+Dialogue: 0,0:02:20.82,0:02:23.76,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and why sometimes the problem isn't necessarily
+Dialogue: 0,0:02:23.92,0:02:25.15,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}what we have
+Dialogue: 0,0:02:43.72,0:02:44.52,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}good changes
+Dialogue: 0,0:02:45.34,0:02:46.20,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}bad changes
+Dialogue: 0,0:02:46.87,0:02:47.90,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}new experiences
+Dialogue: 0,0:02:48.65,0:02:49.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}new possessions
+Dialogue: 0,0:02:50.29,0:02:52.27,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}new levels of comfort
+Dialogue: 0,0:03:01.94,0:03:03.59,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}think about your first smartphone
+Dialogue: 0,0:03:04.27,0:03:05.77,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe the first time you held one
+Dialogue: 0,0:03:05.79,0:03:07.55,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it felt almost futuristic
+Dialogue: 0,0:03:25.40,0:03:27.18,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}nothing happened to the technology
+Dialogue: 0,0:03:27.86,0:03:29.77,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your expectations changed
+Dialogue: 0,0:03:37.76,0:03:39.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}at one point maybe they think
+Dialogue: 0,0:03:40.14,0:03:41.71,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}if I could just make $5000
+Dialogue: 0,0:03:41.99,0:03:42.89,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a month
+Dialogue: 0,0:03:42.99,0:03:44.55,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I'd finally relax
+Dialogue: 0,0:04:05.63,0:04:07.76,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and this is where things get interesting
+Dialogue: 0,0:04:07.78,0:04:10.55,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because the problem isn't necessarily ambition
+Dialogue: 0,0:04:10.57,0:04:13.35,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there is nothing wrong with wanting a better
+Dialogue: 0,0:04:13.37,0:04:13.92,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:04:14.56,0:04:16.56,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there is nothing wrong with building something
+Dialogue: 0,0:04:17.35,0:04:18.06,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}traveling
+Dialogue: 0,0:04:18.60,0:04:19.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}making money
+Dialogue: 0,0:04:21.11,0:04:22.27,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}improving your body
+Dialogue: 0,0:04:22.88,0:04:24.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}buying something you enjoy
+Dialogue: 0,0:04:25.12,0:04:26.13,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}creating a family
+Dialogue: 0,0:04:26.86,0:04:29.17,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}wanting beautiful experiences
+Dialogue: 0,0:04:29.80,0:04:32.22,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the problem begins when we unconsciously
+Dialogue: 0,0:04:32.24,0:04:33.72,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}make this {\c&H00E3FF&}agreement{\c&HE6FBFF&}
+Dialogue: 0,0:05:04.57,0:05:07.22,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and if you never become aware of that cycle
+Dialogue: 0,0:05:28.46,0:05:29.27,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}at the beginning
+Dialogue: 0,0:05:29.43,0:05:31.23,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}everything can feel amplified
+Dialogue: 0,0:05:31.97,0:05:33.16,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}every message matters
+Dialogue: 0,0:05:33.79,0:05:35.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you want to see the person
+Dialogue: 0,0:05:35.80,0:05:37.23,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you notice their face
+Dialogue: 0,0:05:37.77,0:05:38.51,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}their laugh
+Dialogue: 0,0:05:39.06,0:05:39.86,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}their smell
+Dialogue: 0,0:05:40.50,0:05:41.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the way they look at you
+Dialogue: 0,0:05:42.42,0:05:44.91,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you may have once prayed to meet somebody
+Dialogue: 0,0:05:44.93,0:05:46.47,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}exactly like them
+Dialogue: 0,0:05:47.02,0:05:48.13,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then years pass
+Dialogue: 0,0:05:48.75,0:05:50.28,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}now they're sitting across from you at
+Dialogue: 0,0:05:50.30,0:05:50.85,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}dinner
+Dialogue: 0,0:05:51.67,0:05:53.25,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and you're both looking at your phones
+Dialogue: 0,0:05:57.59,0:05:58.77,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your {\c&H00E3FF&}attention{\c&HE6FBFF&} changed
+Dialogue: 0,0:05:58.79,0:06:01.19,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this happens with our parents too
+Dialogue: 0,0:06:01.79,0:06:02.71,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}when you're a kid
+Dialogue: 0,0:06:02.93,0:06:05.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}having your mother call you is {\c&H00E3FF&}normal{\c&HE6FBFF&}
+Dialogue: 0,0:06:05.76,0:06:07.82,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}having your father around is {\c&H00E3FF&}normal{\c&HE6FBFF&}
+Dialogue: 0,0:06:08.52,0:06:11.41,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}having your grandparents alive feels {\c&H00E3FF&}normal{\c&HE6FBFF&}
+Dialogue: 0,0:06:12.06,0:06:13.27,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}until one day
+Dialogue: 0,0:06:14.15,0:06:14.81,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it isn't
+Dialogue: 0,0:06:15.35,0:06:17.64,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and suddenly the ordinary thing you barely
+Dialogue: 0,0:06:17.66,0:06:19.92,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}noticed becomes the thing you would give
+Dialogue: 0,0:06:19.94,0:06:22.54,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}anything to experience one {\c&H00E3FF&}more{\c&HE6FBFF&} time
+Dialogue: 0,0:06:22.56,0:06:24.29,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that should tell us something
+Dialogue: 0,0:06:24.91,0:06:27.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe value doesn't always disappear
+Dialogue: 0,0:06:32.22,0:06:34.46,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}abundance{\c&HE6FBFF&} can begin to feel ordinary
+Dialogue: 0,0:06:39.31,0:06:41.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you can be sitting inside a perfectly good
+Dialogue: 0,0:06:41.62,0:06:42.02,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:06:42.04,0:06:43.63,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then open your phone
+Dialogue: 0,0:06:44.32,0:06:45.96,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}someone has the car you don't have
+Dialogue: 0,0:06:46.50,0:06:47.84,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the body you don't have
+Dialogue: 0,0:06:48.38,0:06:49.99,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the relationship you don't have
+Dialogue: 0,0:06:50.53,0:06:51.23,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the house
+Dialogue: 0,0:06:51.91,0:06:52.57,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the vacation
+Dialogue: 0,0:06:53.40,0:06:54.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the business
+Dialogue: 0,0:06:54.76,0:06:55.63,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the lifestyle
+Dialogue: 0,0:07:16.05,0:07:16.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}meanwhile
+Dialogue: 0,0:07:16.75,0:07:18.29,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}someone else may be looking at your {\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:07:18.31,0:07:20.10,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}doing the exact same thing
+Dialogue: 0,0:07:20.64,0:07:22.13,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that's the insanity of {\c&H00E3FF&}comparison{\c&HE6FBFF&}
+Dialogue: 0,0:07:56.61,0:07:57.59,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that's unrealistic
+Dialogue: 0,0:07:58.44,0:07:59.56,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I still have goals
+Dialogue: 0,0:08:00.32,0:08:01.81,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you probably have goals
+Dialogue: 0,0:08:02.44,0:08:03.96,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there are places you want to go
+Dialogue: 0,0:08:04.57,0:08:05.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}things you want to create
+Dialogue: 0,0:08:06.41,0:08:07.72,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}people you want to meet
+Dialogue: 0,0:08:08.35,0:08:10.28,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}experiences you want to have
+Dialogue: 0,0:08:10.82,0:08:11.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}good
+Dialogue: 0,0:08:11.79,0:08:12.70,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}go after them
+Dialogue: 0,0:08:13.24,0:08:15.18,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but there is an important question worth
+Dialogue: 0,0:08:15.20,0:08:17.84,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}asking before every new chase
+Dialogue: 0,0:08:22.68,0:08:23.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is this growth
+Dialogue: 0,0:08:24.52,0:08:27.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is this something I genuinely want to experience
+Dialogue: 0,0:08:27.92,0:08:30.75,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}or am I secretly asking this thing to fix
+Dialogue: 0,0:08:30.77,0:08:32.67,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the feeling that I am not {\c&H00E3FF&}enough{\c&HE6FBFF&}
+Dialogue: 0,0:08:54.59,0:08:57.10,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so maybe the real skill isn't learning
+Dialogue: 0,0:08:57.12,0:08:59.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}how to stop wanting {\c&H00E3FF&}more{\c&HE6FBFF&}
+Dialogue: 0,0:09:08.27,0:09:10.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}look around your {\c&H00E3FF&}life{\c&HE6FBFF&} right now
+Dialogue: 0,0:09:10.54,0:09:13.15,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}find one thing that is completely {\c&H00E3FF&}normal{\c&HE6FBFF&}
+Dialogue: 0,0:09:13.17,0:09:13.94,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to you
+Dialogue: 0,0:09:14.48,0:09:15.19,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your bed
+Dialogue: 0,0:09:15.82,0:09:16.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your shower
+Dialogue: 0,0:09:17.21,0:09:17.73,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your car
+Dialogue: 0,0:09:17.75,0:09:19.02,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your phone
+Dialogue: 0,0:09:19.75,0:09:20.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your health
+Dialogue: 0,0:09:21.02,0:09:21.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your partner
+Dialogue: 0,0:09:22.38,0:09:23.13,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your mother
+Dialogue: 0,0:09:23.80,0:09:24.52,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your father
+Dialogue: 0,0:09:25.16,0:09:26.62,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your ability to walk
+Dialogue: 0,0:09:27.24,0:09:29.78,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your ability to breathe without assistance
+Dialogue: 0,0:09:30.41,0:09:32.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the food in your refrigerator
+Dialogue: 0,0:09:32.76,0:09:35.20,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the fact that you can open a faucet and
+Dialogue: 0,0:09:35.22,0:09:36.92,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}clean water comes out
+Dialogue: 0,0:09:37.47,0:09:38.62,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}now ask yourself
+Dialogue: 0,0:09:43.21,0:09:45.08,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe there was a time you wanted the apartment
+Dialogue: 0,0:09:45.10,0:09:46.78,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you now complain about cleaning
+Dialogue: 0,0:09:47.55,0:09:49.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe there was a time you wanted the job
+Dialogue: 0,0:09:49.67,0:09:52.39,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you now complain about waking up for
+Dialogue: 0,0:09:52.98,0:09:55.10,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe there was a time you prayed for the
+Dialogue: 0,0:09:55.12,0:09:57.61,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}relationship you now barely notice
+Dialogue: 0,0:09:58.15,0:10:00.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe there was a time you wanted the freedom
+Dialogue: 0,0:10:00.50,0:10:02.52,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you currently take for granted
+Dialogue: 0,0:10:03.14,0:10:04.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this doesn't mean you can't improve your
+Dialogue: 0,0:10:04.71,0:10:05.26,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:10:16.62,0:10:18.33,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}we do the same thing with time
+Dialogue: 0,0:10:19.12,0:10:21.44,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}we're always waiting for the next thing
+Dialogue: 0,0:10:22.08,0:10:22.67,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}Friday
+Dialogue: 0,0:10:23.37,0:10:24.17,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the vacation
+Dialogue: 0,0:10:24.95,0:10:25.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the promotion
+Dialogue: 0,0:10:26.42,0:10:27.08,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the move
+Dialogue: 0,0:10:27.73,0:10:28.85,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the next relationship
+Dialogue: 0,0:10:29.61,0:10:30.16,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}retirement
+Dialogue: 0,0:10:30.92,0:10:31.50,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}we say
+Dialogue: 0,0:10:32.11,0:10:33.70,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I can't wait until
+Dialogue: 0,0:10:34.66,0:10:36.89,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but think about what those words actually
+Dialogue: 0,0:10:36.91,0:10:37.46,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}mean
+Dialogue: 0,0:10:50.91,0:10:53.01,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then you arrive at the thing you were
+Dialogue: 0,0:10:53.03,0:10:53.91,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}waiting for
+Dialogue: 0,0:10:54.81,0:10:56.46,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your mind adapts
+Dialogue: 0,0:10:57.28,0:10:59.86,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and it begins waiting for something else
+Dialogue: 0,0:11:00.50,0:11:03.08,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that is how a human being can accidentally
+Dialogue: 0,0:11:03.10,0:11:05.06,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}spend an entire {\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:11:09.03,0:11:10.51,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}always preparing to live
+Dialogue: 0,0:11:11.07,0:11:13.08,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}always almost {\c&H00E3FF&}satisfied{\c&HE6FBFF&}
+Dialogue: 0,0:11:13.76,0:11:15.55,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}always one {\c&H00E3FF&}more{\c&HE6FBFF&} achievement away
+Dialogue: 0,0:11:16.27,0:11:16.95,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and meanwhile
+Dialogue: 0,0:11:18.00,0:11:19.53,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}today keeps disappearing
+Dialogue: 0,0:11:20.21,0:11:21.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the ordinary Tuesday
+Dialogue: 0,0:11:22.71,0:11:23.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the drive home
+Dialogue: 0,0:11:24.38,0:11:24.93,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}dinner
+Dialogue: 0,0:11:25.45,0:11:27.01,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a conversation with your mother
+Dialogue: 0,0:11:27.64,0:11:29.24,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the dog sleeping next to you
+Dialogue: 0,0:11:29.78,0:11:31.75,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the sun coming through your window
+Dialogue: 0,0:11:32.49,0:11:33.43,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}nothing dramatic
+Dialogue: 0,0:11:34.03,0:11:35.55,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}nothing instagram-worthy
+Dialogue: 0,0:11:36.21,0:11:37.11,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}just your {\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:11:37.69,0:11:39.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and this might be the hardest thing for
+Dialogue: 0,0:11:46.24,0:11:47.28,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it will feel {\c&H00E3FF&}normal{\c&HE6FBFF&}
+Dialogue: 0,0:11:47.90,0:11:51.34,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because {\c&H00E3FF&}normal{\c&HE6FBFF&} is what happens when you
+Dialogue: 0,0:11:51.36,0:11:53.32,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}experience something repeatedly
+Dialogue: 0,0:11:59.30,0:12:01.86,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}by something valuable for so long
+Dialogue: 0,0:12:02.77,0:12:04.01,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you stopped seeing it
+Dialogue: 0,0:12:04.55,0:12:06.22,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so the next time your mind says
+Dialogue: 0,0:12:06.83,0:12:07.80,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I need {\c&H00E3FF&}more{\c&HE6FBFF&}
+Dialogue: 0,0:12:08.68,0:12:09.85,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}pause for a second
+Dialogue: 0,0:12:10.56,0:12:12.63,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you might still decide you want {\c&H00E3FF&}more{\c&HE6FBFF&}
+Dialogue: 0,0:12:13.23,0:12:14.05,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}go build it
+Dialogue: 0,0:12:14.59,0:12:15.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}go create it
+Dialogue: 0,0:12:16.03,0:12:16.99,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}go experience it
+Dialogue: 0,0:12:17.53,0:12:18.54,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but first ask
+Dialogue: 0,0:12:24.06,0:12:24.76,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}here{\c&HE6FBFF&}
+Dialogue: 0,0:12:25.49,0:12:27.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because maybe the goal isn't to abandon
+Dialogue: 0,0:12:27.71,0:12:28.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}ambition
+Dialogue: 0,0:12:29.21,0:12:32.17,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe the goal is to stop sacrificing today
+Dialogue: 0,0:12:32.19,0:12:35.29,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}for a version of tomorrow that your mind
+Dialogue: 0,0:12:35.31,0:12:37.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}will eventually normalize too
+Dialogue: 0,0:12:37.98,0:12:39.08,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you can want {\c&H00E3FF&}more{\c&HE6FBFF&}
+Dialogue: 0,0:12:40.03,0:12:41.35,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and still appreciate this
+Dialogue: 0,0:12:41.89,0:12:43.41,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you can build the future
+Dialogue: 0,0:12:47.80,0:12:48.96,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you can chase the dream
+Dialogue: 0,0:12:48.98,0:12:51.56,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}without making the dream a requirement
+Dialogue: 0,0:12:51.58,0:12:52.34,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}for peace
+Dialogue: 0,0:12:58.31,0:13:00.21,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and this ordinary day you're trying to
+Dialogue: 0,0:13:00.23,0:13:00.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}get through
+Dialogue: 0,0:13:00.71,0:13:03.36,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this isn't something standing between you
+Dialogue: 0,0:13:03.38,0:13:04.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and your {\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:13:09.15,0:13:10.75,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you still have time
+Dialogue: 0,0:13:11.41,0:13:13.25,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and maybe today doesn't need to become
+Dialogue: 0,0:13:13.27,0:13:15.91,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}extraordinary{\c&HE6FBFF&} for you to finally recognize
+Dialogue: 0,0:13:15.93,0:13:16.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it
+Dialogue: 0,0:13:16.97,0:13:18.30,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}maybe it already is
+Dialogue: 0,0:13:21.50,0:13:24.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}even if you understand why your mind always
+Dialogue: 0,0:13:24.76,0:13:25.72,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}wants {\c&H00E3FF&}more{\c&HE6FBFF&}
+Dialogue: 0,0:13:26.64,0:13:28.35,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there's still a deeper question
+Dialogue: 0,0:13:34.04,0:13:37.11,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}why does one person see success as a million
+Dialogue: 0,0:13:37.13,0:13:37.89,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}dollars
+Dialogue: 0,0:13:38.85,0:13:40.97,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}another sees it as having a family
+Dialogue: 0,0:13:41.90,0:13:43.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}another sees it as freedom
+Dialogue: 0,0:13:44.55,0:13:46.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and another sees it as leaving everything
+Dialogue: 0,0:13:46.76,0:13:49.04,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}behind and living in a monastery
+Dialogue: 0,0:13:49.96,0:13:52.96,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}why can two people look at the exact same
+Dialogue: 0,0:13:52.98,0:13:53.34,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}life{\c&HE6FBFF&}
+Dialogue: 0,0:13:53.36,0:13:56.67,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and experience completely different realities
+Dialogue: 0,0:14:32.54,0:14:34.51,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but whether you read the book or just keep
+Dialogue: 0,0:14:34.53,0:14:35.77,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}watching these videos
+Dialogue: 0,0:14:36.71,0:14:38.06,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}pay {\c&H00E3FF&}attention{\c&HE6FBFF&} to your mind
+Dialogue: 0,0:14:38.70,0:14:40.39,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because the {\c&H00E3FF&}more{\c&HE6FBFF&} you understand how it
+Dialogue: 0,0:14:40.41,0:14:41.03,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}works
+Dialogue: 0,0:14:41.88,0:14:44.17,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the less power it has over you
+Dialogue: 0,0:14:44.71,0:14:45.32,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and remember

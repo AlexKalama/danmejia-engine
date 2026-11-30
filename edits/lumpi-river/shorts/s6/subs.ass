@@ -1,0 +1,50 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,56,&H00E6FBFF,&H00E6FBFF,&H00000000,&H50000000,0,-1,0,0,100,100,1,0,1,0.8,2.8,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.58,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so before we close up
+Dialogue: 0,0:00:01.83,0:00:03.93,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}what would you say to\Nthe people watching
+Dialogue: 0,0:00:03.95,0:00:04.89,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}us right now
+Dialogue: 0,0:00:05.07,0:00:07.61,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}if they want to go deeper\Ninto their meditations
+Dialogue: 0,0:00:07.70,0:00:10.71,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}or to really feel this\Ntaste of {\c&H00E3FF&}happiness{\c&HE6FBFF&}
+Dialogue: 0,0:00:10.72,0:00:11.57,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}of {\c&H00E3FF&}stillness{\c&HE6FBFF&}
+Dialogue: 0,0:00:11.98,0:00:13.81,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}honestly I always say\Nif you want a taste
+Dialogue: 0,0:00:13.83,0:00:14.89,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}of meditation
+Dialogue: 0,0:00:15.17,0:00:16.99,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a taste of meditation\Nisn't a five-minute
+Dialogue: 0,0:00:17.01,0:00:17.69,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}meditation
+Dialogue: 0,0:00:17.81,0:00:20.13,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a taste of meditation\Nis like a seven-to-
+Dialogue: 0,0:00:20.15,0:00:22.39,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}ten-day meditation {\c&H00E3FF&}retreat{\c&HE6FBFF&}
+Dialogue: 0,0:00:23.39,0:00:26.29,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it takes that much to\Nreally get a proper
+Dialogue: 0,0:00:26.31,0:00:27.08,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}taste of it
+Dialogue: 0,0:00:27.10,0:00:29.99,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you need a foundation\Nthat's been established
+Dialogue: 0,0:00:30.01,0:00:31.68,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}through that {\c&H00E3FF&}kind{\c&HE6FBFF&}\Nof intense practice
+Dialogue: 0,0:00:32.46,0:00:34.16,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}once you have\Nthat foundation
+Dialogue: 0,0:00:34.30,0:00:36.16,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then when you've\Nleft the {\c&H00E3FF&}retreat{\c&HE6FBFF&}
+Dialogue: 0,0:00:36.37,0:00:38.47,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you now have\Nsomething to work with
+Dialogue: 0,0:00:38.49,0:00:41.35,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you have something\Nthat you can continue
+Dialogue: 0,0:00:41.37,0:00:42.93,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}on and build and develop
+Dialogue: 0,0:00:42.95,0:00:43.34,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but
+Dialogue: 0,0:00:43.36,0:00:45.68,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}honestly if you've\Nyet to do an actual
+Dialogue: 0,0:00:45.70,0:00:46.76,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}meditation {\c&H00E3FF&}retreat{\c&HE6FBFF&}
+Dialogue: 0,0:00:46.94,0:00:48.23,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you really won't know\Nwhat we're talking
+Dialogue: 0,0:00:48.25,0:00:50.28,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}about it's very\Ndifficult to get this from
+Dialogue: 0,0:00:50.30,0:00:52.82,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a few minutes here\Na few minutes there
+Dialogue: 0,0:00:52.84,0:00:55.03,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}without having that\Nfoundation established
+Dialogue: 0,0:00:55.45,0:00:57.83,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I would say have\Nlonger meditations
+Dialogue: 0,0:00:57.89,0:01:01.65,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}have an intense period\Nof just meditating
+Dialogue: 0,0:01:01.77,0:01:04.15,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}put aside the mobile phone
+Dialogue: 0,0:01:04.17,0:01:06.21,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}digitally detox\Ngo on {\c&H00E3FF&}retreat{\c&HE6FBFF&}
+Dialogue: 0,0:01:06.43,0:01:08.37,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then you can start\Nto experience what
+Dialogue: 0,0:01:08.39,0:01:09.17,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this is all about
+Dialogue: 0,0:01:09.43,0:01:11.32,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so if you want to learn\Nmore about meditation
+Dialogue: 0,0:01:11.38,0:01:14.38,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I have all other videos\Non my YouTube channel
+Dialogue: 0,0:01:14.76,0:01:16.03,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and thanks for watching

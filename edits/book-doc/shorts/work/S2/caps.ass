@@ -1,0 +1,96 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,YU-Helvetica,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,94,100,-5,0,1,0,0,8,0,0,0,1
+Style: Y,BodoniH,138,&H0000FCFC,&H0000FCFC,&H00000000,&H2E001C1E,-1,-1,0,0,100,112,-8,0,1,0,0,8,0,0,0,1
+Style: B,Bodoni 72,110,&H0000FCFC,&H0000FCFC,&H00000000,&H00000000,0,-1,0,0,100,108,-3,0,1,0,0,8,0,0,0,1
+Style: D,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.16,0:00:00.93,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}And why sometimes
+Dialogue: 5,0:00:00.95,0:00:01.45,D,,0,0,0,,{\an7\pos(315,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(315,0,315,1920)\t(0,260,\clip(315,0,765,1920))\t(280,480,\1a&HFF&)}m 0 0 l 450 0 l 450 94 l 0 94 {\p0}
+Dialogue: 6,0:00:00.95,0:00:01.90,D,,0,0,0,,{\an7\pos(315,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(311,0,311,1920)\t(0,260,\clip(311,0,769,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 430 0 l 450 0 l 450 3 l 430 3 m 447 0 l 450 0 l 450 20 l 447 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 430 91 l 450 91 l 450 94 l 430 94 m 447 74 l 450 74 l 450 94 l 447 94 {\p0}
+Dialogue: 2,0:00:00.95,0:00:02.09,W,,0,0,0,,{\an8\pos(540,1215)\clip(315,0,315,1920)\t(0,260,\clip(315,0,765,1920))\fad(90,0)}the problem
+Dialogue: 2,0:00:02.11,0:00:03.43,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}isn't
+Dialogue: 2,0:00:02.31,0:00:03.43,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}necessarily what
+Dialogue: 2,0:00:03.45,0:00:04.31,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}we have…
+Dialogue: 2,0:00:04.33,0:00:06.29,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}but what
+Dialogue: 1,0:00:05.59,0:00:06.29,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}our minds
+Dialogue: 2,0:00:05.59,0:00:06.29,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}our minds
+Dialogue: 2,0:00:06.31,0:00:08.29,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(1740,1980,\blur12\alpha&HFF&)}have
+Dialogue: 3,0:00:06.53,0:00:06.93,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}stopped
+Dialogue: 4,0:00:06.53,0:00:08.29,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1520,1760,\blur12\alpha&HFF&)}stopped
+Dialogue: 3,0:00:06.61,0:00:07.01,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}noticing
+Dialogue: 4,0:00:06.61,0:00:08.29,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1520,1760,\blur12\alpha&HFF&)}noticing
+Dialogue: 2,0:00:08.31,0:00:09.57,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Psychology has
+Dialogue: 2,0:00:09.11,0:00:09.57,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}a name
+Dialogue: 2,0:00:09.59,0:00:10.01,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}for
+Dialogue: 2,0:00:10.03,0:00:11.02,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)\t(750,990,\blur12\alpha&HFF&)}part of what I'm
+Dialogue: 2,0:00:11.04,0:00:11.57,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}describing
+Dialogue: 2,0:00:11.59,0:00:13.02,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}It's
+Dialogue: 0,0:00:22.93,0:00:23.53,D,,0,0,0,,{\an7\pos(374,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 331 0 l 331 80 l 0 80 {\p0}
+Dialogue: 2,0:00:22.93,0:00:23.53,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}changes
+Dialogue: 0,0:00:23.55,0:00:25.25,D,,0,0,0,,{\an7\pos(299,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 483 0 l 483 80 l 0 80 {\p0}
+Dialogue: 2,0:00:23.55,0:00:25.25,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Bad changes
+Dialogue: 2,0:00:25.27,0:00:26.66,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}New experiences
+Dialogue: 2,0:00:26.68,0:00:28.49,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}New possessions
+Dialogue: 2,0:00:28.51,0:00:32.16,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}New levels
+Dialogue: 1,0:00:30.25,0:00:32.16,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}of comfort
+Dialogue: 2,0:00:30.25,0:00:32.16,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}of comfort
+Dialogue: 2,0:00:32.29,0:00:32.93,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Something happens
+Dialogue: 2,0:00:32.95,0:00:35.49,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Your emotional
+Dialogue: 2,0:00:34.53,0:00:35.49,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}experience changes
+Dialogue: 2,0:00:35.51,0:00:37.87,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}Then, over time…
+Dialogue: 2,0:00:37.89,0:00:39.73,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}your mind begins
+Dialogue: 2,0:00:39.75,0:00:40.31,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}adjusting
+Dialogue: 2,0:00:40.33,0:00:42.11,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Think about
+Dialogue: 1,0:00:41.51,0:00:42.11,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}your first
+Dialogue: 2,0:00:41.51,0:00:42.11,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}your first
+Dialogue: 2,0:00:42.13,0:00:42.53,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}smartphone
+Dialogue: 2,0:00:42.55,0:00:44.31,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Maybe the
+Dialogue: 2,0:00:43.91,0:00:44.31,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}first time
+Dialogue: 2,0:00:44.33,0:00:45.30,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you held one
+Dialogue: 2,0:00:45.32,0:00:47.01,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}it felt
+Dialogue: 1,0:00:45.59,0:00:47.01,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}almost futuristic
+Dialogue: 2,0:00:45.59,0:00:47.01,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}almost futuristic
+Dialogue: 2,0:00:47.03,0:00:48.53,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}You had
+Dialogue: 2,0:00:48.01,0:00:48.53,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}the internet
+Dialogue: 2,0:00:48.55,0:00:49.65,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}in your pocket
+Dialogue: 2,0:00:49.67,0:00:51.03,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}A camera
+Dialogue: 2,0:00:51.05,0:00:52.24,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Maps
+Dialogue: 2,0:00:52.26,0:00:53.14,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Music
+Dialogue: 5,0:00:53.16,0:00:53.66,D,,0,0,0,,{\an7\pos(345,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(345,0,345,1920)\t(0,260,\clip(345,0,735,1920))\t(280,480,\1a&HFF&)}m 0 0 l 391 0 l 391 94 l 0 94 {\p0}
+Dialogue: 6,0:00:53.16,0:00:54.11,D,,0,0,0,,{\an7\pos(345,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(341,0,341,1920)\t(0,260,\clip(341,0,739,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 371 0 l 391 0 l 391 3 l 371 3 m 388 0 l 391 0 l 391 20 l 388 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 371 91 l 391 91 l 391 94 l 371 94 m 388 74 l 391 74 l 391 94 l 388 94 {\p0}
+Dialogue: 2,0:00:53.16,0:00:54.99,W,,0,0,0,,{\an8\pos(540,1215)\clip(345,0,345,1920)\t(0,260,\clip(345,0,735,1920))\fad(90,0)}Messages
+Dialogue: 2,0:00:55.01,0:00:55.76,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Videos
+Dialogue: 2,0:00:55.78,0:00:58.99,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Almost
+Dialogue: 2,0:00:56.97,0:00:58.99,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}unlimited information
+Dialogue: 2,0:00:59.01,0:00:59.62,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Today?
+Dialogue: 2,0:00:59.64,0:01:02.03,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Your phone
+Dialogue: 2,0:01:01.33,0:01:02.03,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}freezes for
+Dialogue: 2,0:01:02.05,0:01:03.31,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}three seconds
+Dialogue: 1,0:01:02.77,0:01:03.31,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}and you're
+Dialogue: 2,0:01:02.77,0:01:03.31,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}and you're
+Dialogue: 0,0:01:03.33,0:01:04.21,D,,0,0,0,,{\an7\pos(356,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 368 0 l 368 80 l 0 80 {\p0}
+Dialogue: 2,0:01:03.33,0:01:04.21,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}pissed off
+Dialogue: 2,0:01:04.23,0:01:05.41,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}Nothing happened
+Dialogue: 2,0:01:05.43,0:01:06.49,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to the technology
+Dialogue: 0,0:01:06.51,0:01:09.03,D,,0,0,0,,{\an7\pos(120,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 840 0 l 840 80 l 0 80 {\p0}
+Dialogue: 2,0:01:06.51,0:01:09.03,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Your
+Dialogue: 2,0:01:07.19,0:01:09.03,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}expectations changed
+Dialogue: 0,0:01:09.05,0:01:11.02,D,,0,0,0,,{\an7\pos(120,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 840 0 l 840 80 l 0 80 {\p0}
+Dialogue: 2,0:01:09.05,0:01:11.02,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}The
+Dialogue: 2,0:01:09.76,0:01:11.02,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}extraordinary became
+Dialogue: 0,0:01:11.04,0:01:12.34,D,,0,0,0,,{\an7\pos(269,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 541 0 l 541 150 l 0 150 {\p0}
+Dialogue: 3,0:01:11.04,0:01:11.44,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}normal
+Dialogue: 4,0:01:11.04,0:01:12.34,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1180,1300,\alpha&HFF&)}normal
+Dialogue: 5,0:01:11.16,0:01:12.34,D,,0,0,0,,{\an7\pos(267,1211)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(263,0,817,1920))\blur.6\fad(0,90)\t(1180,1300,\alpha&HFF&)}m 0 0 l 545 0 l 545 3 l 0 3 m 0 146 l 545 146 l 545 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 542 0 l 545 0 l 545 149 l 542 149 {\p0}
+Dialogue: 7,0:01:12.02,0:01:12.34,D,,0,0,0,,{\an7\pos(267,1215)\bord0\shad0\p1\1c&H00E3FF&\clip(267,0,267,1920)\t(0,180,\clip(267,0,813,1920))\t(200,320,\1a&HFF&)}m 0 0 l 545 0 l 545 141 l 0 141 {\p0}
+Dialogue: 8,0:01:12.02,0:01:12.34,Y,,0,0,0,,{\an8\pos(540,1205)\1c&H101010&\bord0\shad0\clip(267,0,267,1920)\t(0,180,\clip(267,0,813,1920))\t(200,320,\alpha&HFF&)}normal

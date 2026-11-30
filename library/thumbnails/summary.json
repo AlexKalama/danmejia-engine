@@ -1,0 +1,62 @@
+{
+  "long_winners": {
+    "brightness": 95.0,
+    "contrast": 71.1,
+    "saturation": 105.9,
+    "faces": 1.0,
+    "face_area": 0.021,
+    "busy_top": 0.043,
+    "busy_bottom": 0.028,
+    "n": 7
+  },
+  "long_rest": {
+    "brightness": 92.5,
+    "contrast": 61.6,
+    "saturation": 99.45,
+    "faces": 1.0,
+    "face_area": 0.023,
+    "busy_top": 0.029,
+    "busy_bottom": 0.025,
+    "n": 26
+  },
+  "reel_winners": {
+    "brightness": 118.55,
+    "contrast": 64.05,
+    "saturation": 105.75,
+    "faces": 1.0,
+    "face_area": 0.027,
+    "busy_top": 0.002,
+    "busy_bottom": 0.017,
+    "n": 26
+  },
+  "reel_rest": {
+    "brightness": 105.1,
+    "contrast": 53.2,
+    "saturation": 105.3,
+    "faces": 1.0,
+    "face_area": 0.021,
+    "busy_top": 0.005,
+    "busy_bottom": 0.021,
+    "n": 103
+  },
+  "short_winners": {
+    "brightness": 60.6,
+    "contrast": 52.6,
+    "saturation": 109.9,
+    "faces": 1.0,
+    "face_area": 0.018,
+    "busy_top": 0.005,
+    "busy_bottom": 0.016,
+    "n": 20
+  },
+  "short_rest": {
+    "brightness": 60.2,
+    "contrast": 49.7,
+    "saturation": 104.5,
+    "faces": 1.0,
+    "face_area": 0.013,
+    "busy_top": 0.006,
+    "busy_bottom": 0.02,
+    "n": 81
+  }
+}

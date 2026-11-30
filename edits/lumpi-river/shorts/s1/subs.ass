@@ -1,0 +1,48 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,56,&H00E6FBFF,&H00E6FBFF,&H00000000,&H50000000,0,-1,0,0,100,100,1,0,1,0.8,2.8,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:01.25,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a lot of people\Nhave been asking
+Dialogue: 0,0:00:01.27,0:00:03.21,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}me like I don't like\Nto meditate because
+Dialogue: 0,0:00:03.23,0:00:05.59,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}once I meditate\Nand I close my eyes
+Dialogue: 0,0:00:05.61,0:00:06.89,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the only thing\NI see is {\c&H00E3FF&}chaos{\c&HE6FBFF&}
+Dialogue: 0,0:00:06.91,0:00:10.28,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so I tell them you\Nknow like the mind or
+Dialogue: 0,0:00:10.30,0:00:12.90,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}meditation first\Nreveals {\c&H00E3FF&}chaos{\c&HE6FBFF&} in order
+Dialogue: 0,0:00:12.92,0:00:13.96,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to dissolve it
+Dialogue: 0,0:00:13.98,0:00:14.37,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is this right
+Dialogue: 0,0:00:14.39,0:00:17.62,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}embrace the {\c&H00E3FF&}chaos{\c&HE6FBFF&} right\Nyou know recognize
+Dialogue: 0,0:00:17.64,0:00:19.55,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that it's got to {\c&H00E3FF&}unwind{\c&HE6FBFF&}
+Dialogue: 0,0:00:19.69,0:00:22.19,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you've already been\Nmanaging to coil up
+Dialogue: 0,0:00:22.21,0:00:23.75,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this stuff so much\Nyou've got to start
+Dialogue: 0,0:00:23.77,0:00:24.61,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to {\c&H00E3FF&}unwind{\c&HE6FBFF&} it
+Dialogue: 0,0:00:24.63,0:00:27.29,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you've got to start\Nto reduce the stack
+Dialogue: 0,0:00:27.47,0:00:29.01,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there's no way\Nto avoid that
+Dialogue: 0,0:00:29.65,0:00:31.95,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and it's a good thing\Nbecause this is stuff
+Dialogue: 0,0:00:31.97,0:00:33.51,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that's on your\Nnervous system
+Dialogue: 0,0:00:33.73,0:00:35.51,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the more stuff you're\Nstoring on your nervous
+Dialogue: 0,0:00:35.53,0:00:36.31,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}system
+Dialogue: 0,0:00:36.52,0:00:39.44,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then the more your\Nhealth and mental balance
+Dialogue: 0,0:00:39.46,0:00:41.27,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is going to be\Ndisturbed by this
+Dialogue: 0,0:00:41.29,0:00:42.63,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you end up with stress
+Dialogue: 0,0:00:42.65,0:00:44.27,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you end up with\Nanxiety and depression
+Dialogue: 0,0:00:44.29,0:00:45.00,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and so on
+Dialogue: 0,0:00:45.02,0:00:47.52,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so we need to release\Na lot of this stored
+Dialogue: 0,0:00:47.55,0:00:48.87,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}up issue
+Dialogue: 0,0:00:48.98,0:00:50.26,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and as it does
+Dialogue: 0,0:00:50.38,0:00:52.72,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then we naturally\Nstart to recover our
+Dialogue: 0,0:00:52.74,0:00:53.32,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}mental health
+Dialogue: 0,0:00:53.34,0:00:56.18,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}we naturally start\Nto feel lighter
+Dialogue: 0,0:00:56.34,0:00:58.74,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}easier more relaxed\Nbecause we're not carrying
+Dialogue: 0,0:00:58.76,0:01:01.27,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this baggage around\Nwith us all the time
+Dialogue: 0,0:01:01.53,0:01:03.42,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so if you want to learn\Nmore about meditation
+Dialogue: 0,0:01:03.48,0:01:06.48,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I have all other videos\Non my YouTube channel
+Dialogue: 0,0:01:06.86,0:01:08.13,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and thanks for watching

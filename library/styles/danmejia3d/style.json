@@ -1,0 +1,770 @@
+{
+  "handle": "danmejia3d",
+  "videos": 129,
+  "aspect": "9:16",
+  "pace": {
+    "wpm": 172,
+    "max_pause_s": 0.62,
+    "cuts_per_10s": 1.75,
+    "median_shot_s": 4.53,
+    "cut_kinds": {
+      "hard": 41,
+      "zoom-punch": 23,
+      "whip": 19,
+      "jump": 8,
+      "match": 5,
+      "dissolve": 2,
+      "mask": 1
+    }
+  },
+  "zoom": {
+    "per_min": 4.2,
+    "kind": "punch",
+    "scale": 2.0,
+    "duration_s": 0.0,
+    "on": "every_cut",
+    "ease": "none"
+  },
+  "camera": {
+    "pan_per_min": 5.5,
+    "shake_pct": 4,
+    "push_per_min": 0.7
+  },
+  "transitions": [
+    "push",
+    "match"
+  ],
+  "captions": {
+    "present": true,
+    "words_per_caption": 6,
+    "lines": 1,
+    "y_pct": 75.2,
+    "x_pct": 49.9,
+    "size_pct": 2.36,
+    "case": "lower",
+    "color": "#FFFFFF",
+    "stroke": false,
+    "stroke_color": "#7C3E12",
+    "box": false,
+    "box_color": null,
+    "highlight_color": null,
+    "entrance": "none",
+    "ease_s": 0.0,
+    "animation": "none",
+    "shadow": false,
+    "weight": 500,
+    "word_effect": "none",
+    "timing_err_s": 0.0,
+    "effect": "none",
+    "source": {
+      "numbers": "ocr",
+      "font": "gemini-3.1-flash-lite"
+    },
+    "font_match": "Montserrat"
+  },
+  "face": {
+    "present_pct": 83,
+    "x_pct": 48.3,
+    "y_pct": 40.7,
+    "height_pct": 14.6,
+    "framing": "medium"
+  },
+  "graphics": {
+    "share_pct": 32,
+    "per_min": 5.4,
+    "hold_s": 2.33,
+    "ease_in_s": 0.1,
+    "palette": [
+      {
+        "hex": "#000000",
+        "pct": 39
+      },
+      {
+        "hex": "#FFFFFF",
+        "pct": 1
+      },
+      {
+        "hex": "#4A9CD0",
+        "pct": 0
+      },
+      {
+        "hex": "#C8D1CC",
+        "pct": 0
+      },
+      {
+        "hex": "#303537",
+        "pct": 0
+      },
+      {
+        "hex": "#E0E6E7",
+        "pct": 0
+      }
+    ],
+    "kinds": {
+      "text card": 76,
+      "b-roll": 8,
+      "chart": 7,
+      "real screenshot": 7,
+      "UI recording": 2,
+      "photo": 0
+    },
+    "kinds_source": "model",
+    "measured": 120,
+    "per_min_measured": 1.8,
+    "share_pct_measured": 11,
+    "hold_s_measured": 3.1,
+    "layout": {
+      "zones_pct": {
+        "top": 51,
+        "middle": 8,
+        "bottom": 19,
+        "full": 21
+      },
+      "median_box": [
+        2.8,
+        16.2,
+        95.8,
+        21.1
+      ],
+      "area_pct": 18.1,
+      "covers_face_pct": 35,
+      "heatmap": "graphics/heatmap.png",
+      "grid": [
+        [
+          45,
+          46,
+          46,
+          46,
+          47,
+          47,
+          47,
+          47,
+          47
+        ],
+        [
+          52,
+          53,
+          53,
+          53,
+          55,
+          54,
+          54,
+          54,
+          54
+        ],
+        [
+          74,
+          99,
+          99,
+          99,
+          100,
+          100,
+          99,
+          98,
+          77
+        ],
+        [
+          73,
+          98,
+          98,
+          98,
+          99,
+          99,
+          100,
+          99,
+          76
+        ],
+        [
+          69,
+          89,
+          88,
+          88,
+          88,
+          88,
+          88,
+          88,
+          70
+        ],
+        [
+          58,
+          63,
+          62,
+          61,
+          61,
+          61,
+          62,
+          62,
+          55
+        ],
+        [
+          58,
+          58,
+          55,
+          56,
+          56,
+          56,
+          55,
+          55,
+          55
+        ],
+        [
+          55,
+          55,
+          58,
+          59,
+          59,
+          59,
+          59,
+          55,
+          55
+        ],
+        [
+          52,
+          53,
+          56,
+          57,
+          57,
+          56,
+          58,
+          52,
+          52
+        ],
+        [
+          54,
+          55,
+          55,
+          56,
+          56,
+          55,
+          56,
+          55,
+          55
+        ],
+        [
+          50,
+          51,
+          50,
+          52,
+          53,
+          52,
+          51,
+          51,
+          50
+        ],
+        [
+          50,
+          51,
+          51,
+          52,
+          53,
+          52,
+          51,
+          51,
+          50
+        ],
+        [
+          35,
+          35,
+          35,
+          35,
+          37,
+          36,
+          36,
+          35,
+          35
+        ],
+        [
+          16,
+          21,
+          21,
+          21,
+          22,
+          22,
+          22,
+          21,
+          21
+        ],
+        [
+          16,
+          21,
+          21,
+          21,
+          22,
+          22,
+          22,
+          21,
+          21
+        ],
+        [
+          15,
+          20,
+          20,
+          20,
+          21,
+          21,
+          21,
+          20,
+          20
+        ]
+      ]
+    },
+    "entrances": [
+      {
+        "kind": "cut",
+        "ease": "none",
+        "share_pct": 36,
+        "n": 42,
+        "duration_s": 0.0,
+        "overshoot": 0.0,
+        "fade": false
+      },
+      {
+        "kind": "fade",
+        "ease": "none",
+        "share_pct": 11,
+        "n": 13,
+        "duration_s": 0.85,
+        "overshoot": 0.0,
+        "fade": true
+      },
+      {
+        "kind": "fade",
+        "ease": "power1.out",
+        "share_pct": 7,
+        "n": 8,
+        "duration_s": 1.3,
+        "overshoot": 0.0,
+        "fade": true
+      },
+      {
+        "kind": "slide",
+        "ease": "back.out(3.5)",
+        "share_pct": 7,
+        "n": 8,
+        "duration_s": 0.241,
+        "overshoot": 0.6,
+        "fade": false,
+        "from": "bottom",
+        "distance_pct": 15.2
+      },
+      {
+        "kind": "slide",
+        "ease": "power3.inOut",
+        "share_pct": 4,
+        "n": 5,
+        "duration_s": 0.817,
+        "overshoot": 0.0,
+        "fade": true,
+        "from": "bottom",
+        "distance_pct": 18.4
+      }
+    ],
+    "exits": [
+      {
+        "kind": "cut",
+        "ease": "none",
+        "share_pct": 43,
+        "n": 33,
+        "duration_s": 0.0,
+        "overshoot": 0.0,
+        "fade": false
+      },
+      {
+        "kind": "slide",
+        "ease": "back.in(3.5)",
+        "share_pct": 14,
+        "n": 11,
+        "duration_s": 0.283,
+        "overshoot": 0.6,
+        "fade": false,
+        "to": "bottom",
+        "distance_pct": 16.2
+      },
+      {
+        "kind": "fade",
+        "ease": "none",
+        "share_pct": 10,
+        "n": 8,
+        "duration_s": 1.133,
+        "overshoot": 0.0,
+        "fade": true
+      },
+      {
+        "kind": "slide",
+        "ease": "back.in(3.5)",
+        "share_pct": 4,
+        "n": 3,
+        "duration_s": 0.467,
+        "overshoot": 0.6,
+        "fade": false,
+        "to": "top",
+        "distance_pct": 5.0
+      },
+      {
+        "kind": "fade",
+        "ease": "expo.in",
+        "share_pct": 4,
+        "n": 3,
+        "duration_s": 0.117,
+        "overshoot": 0.0,
+        "fade": true
+      }
+    ],
+    "secondary_motion": {
+      "still": 72,
+      "video": 23,
+      "push": 5
+    },
+    "blur_behind_pct": 18,
+    "crop_palette": [
+      {
+        "hex": "#000000",
+        "pct": 46
+      },
+      {
+        "hex": "#312E26",
+        "pct": 14
+      },
+      {
+        "hex": "#DCE0E1",
+        "pct": 12
+      },
+      {
+        "hex": "#89A3B1",
+        "pct": 12
+      },
+      {
+        "hex": "#4D6879",
+        "pct": 11
+      },
+      {
+        "hex": "#BC7C1E",
+        "pct": 5
+      }
+    ]
+  },
+  "motion": {
+    "cuts_per_min": 10.5,
+    "ease_in_s": 0.1,
+    "hold_s": 2.33,
+    "caption_ease_s": 0.0,
+    "zoom_punch_per_min": 4.2,
+    "personality": "snappy"
+  },
+  "look": {
+    "source": "gemini-3.1-flash-lite",
+    "videos": 5,
+    "font_class": "geometric sans",
+    "closest_google_font": "Montserrat",
+    "weight_class": "bold",
+    "caption_case": "sentence",
+    "caption_animation": "none",
+    "motion_personality": "calm",
+    "graphics_style": [
+      "stock footage"
+    ],
+    "transitions": [
+      "hard cut"
+    ],
+    "broll_types": [
+      "stock video"
+    ],
+    "not_generic": [
+      "captions are centered in the lower third",
+      "specific words in captions are highlighted in yellow",
+      "minimalist aesthetic with clean sans-serif typography",
+      "consistent use of a single speaker in a serene outdoor setting",
+      "captions are centered and placed in the lower third",
+      "frequent hard cuts to stock footage and historical imagery"
+    ],
+    "font_votes": 4,
+    "font_confident": true
+  },
+  "sound": {
+    "sfx_per_min": 4.2,
+    "sfx_per_min_by_video": [
+      3.4,
+      5.9,
+      23.6,
+      0.0,
+      2.6,
+      3.1,
+      29.7,
+      5.4,
+      0.4,
+      11.6,
+      1.9,
+      8.0,
+      2.8,
+      0.7,
+      8.3,
+      3.1,
+      23.0,
+      0.0,
+      0.0,
+      2.9,
+      0.0,
+      2.7,
+      3.4,
+      0.0,
+      1.0,
+      1.6,
+      13.1,
+      5.4,
+      4.4,
+      5.3,
+      2.1,
+      2.0,
+      0.0,
+      15.1,
+      10.1,
+      2.6,
+      24.4,
+      3.6,
+      3.0,
+      7.5,
+      2.7,
+      45.9,
+      7.1,
+      5.4,
+      1.1,
+      2.0,
+      0.7,
+      9.3,
+      4.3,
+      0.0,
+      2.4,
+      2.0,
+      3.4,
+      3.9,
+      11.8,
+      0.7,
+      0.8,
+      3.5,
+      1.3,
+      8.4,
+      0.0,
+      2.0,
+      4.0,
+      4.5,
+      2.1,
+      14.5,
+      0.7,
+      2.2,
+      2.2,
+      1.7,
+      0.8,
+      1.5,
+      27.5,
+      0.8,
+      1.6,
+      2.8,
+      0.7,
+      19.9,
+      0.0,
+      0.7,
+      2.7,
+      3.9,
+      1.7,
+      28.0,
+      0.0,
+      0.8,
+      3.2,
+      4.4,
+      1.8,
+      1.4,
+      2.0,
+      13.6,
+      3.3,
+      0.0,
+      6.0,
+      7.0,
+      27.5,
+      0.9,
+      5.5,
+      9.2,
+      5.8,
+      15.7,
+      1.6,
+      2.1,
+      4.6,
+      1.4,
+      2.0,
+      1.6,
+      0.7,
+      12.3,
+      3.0,
+      2.7,
+      2.1,
+      2.4,
+      2.1,
+      1.7,
+      2.7,
+      17.1,
+      0.7,
+      4.7,
+      0.8,
+      0.7,
+      1.2,
+      0.8,
+      4.2,
+      0.0,
+      2.3,
+      53.4,
+      5.5
+    ],
+    "kinds": {
+      "impact": 75,
+      "other": 11,
+      "pop": 10,
+      "riser": 2,
+      "ding": 1,
+      "whoosh": 1,
+      "click": 0
+    },
+    "on_cut_pct": 6,
+    "on_graphic_pct": 2,
+    "in_voice_pct": 29,
+    "music": {
+      "present_pct": 65,
+      "level_db": -12.4
+    },
+    "measured": 129,
+    "source": "code"
+  },
+  "hook": {
+    "winner": {
+      "first_cut_s": 3.53,
+      "first_graphic_s": 21.8,
+      "first_text_s": 0.33,
+      "first_caption_s": 0.0,
+      "first_word_s": 0.0,
+      "face_pct": 100.0
+    },
+    "control": {
+      "first_cut_s": 3.7,
+      "first_graphic_s": 17.6,
+      "first_text_s": 0.33,
+      "first_caption_s": 0.33,
+      "first_word_s": 0.0,
+      "face_pct": 100.0
+    },
+    "title_on_screen_pct": 87
+  },
+  "winners": {
+    "n_winners": 40,
+    "n_control": 48,
+    "differs": [
+      "zooms a minute: winners 3.65 (n=40), control 2.2 (n=48), higher for winners; the groups overlap.",
+      "graphics a minute: winners 1.5 (n=27), control 0.85 (n=24), higher for winners; the groups overlap.",
+      "graphics on screen (% of runtime): winners 13 (n=27), control 2.5 (n=24), higher for winners; the groups overlap.",
+      "graphic hold (s): winners 3.4 (n=21), control 2.2 (n=13), higher for winners; the groups overlap.",
+      "animated entrances (%): winners 77.5 (n=20), control 40 (n=11), higher for winners; the groups overlap.",
+      "first graphic (s): winners 21.8 (n=21), control 17.6 (n=13), higher for winners; the groups overlap.",
+      "caption size (% of frame): winners 1.77 (n=39), control 2.51 (n=46), lower for winners; the groups overlap."
+    ]
+  },
+  "ai_tells": {
+    "ran": true,
+    "found": [
+      {
+        "level": "BAN",
+        "tell": "default-grotesk-display",
+        "where": "look 'creator': Montserrat",
+        "fix": "a serif or the creator's own measured display face; grotesks only for small UI labels"
+      },
+      {
+        "level": "WARN",
+        "tell": "default-grotesk-body",
+        "where": "look 'creator': Montserrat",
+        "fix": "fine for UI labels; for anything read as a heading use the creator's face or a serif"
+      },
+      {
+        "level": "WARN",
+        "tell": "default-grotesk-body",
+        "where": "captions: Montserrat (fine if measured from the creator)",
+        "fix": "fine for UI labels; for anything read as a heading use the creator's face or a serif"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/DY69ZqkPdEq_0.jpg (text overlay about constant stimulation)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "flat-saturated-ground",
+        "where": "graphics/DZ4soIUBA1l_2.jpg (text overlay on a blue background): a flat saturated ground over 81% of the card",
+        "fix": "the real thing on the footage, or the creator's measured palette; no poster grounds"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/DZ4soIUBA1l_7.jpg (text overlay on a sunset background): 73% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/DZBzfjLRdhD_5.jpg (text overlay about sleep statistics): 38% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "neon-on-black",
+        "where": "graphics/DZEvTpYhwZP_18.jpg (text saying Grateful): near-black panel (72%) lit by one bright colour (hue 195 deg)",
+        "fix": "a real dark UI (terminal, app) if the subject has one; otherwise white card, near-black ink"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/DZRa4LuCqOq_0.jpg (text overlay with the word NOISE)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "accent-rule",
+        "where": "graphics/DZXIL_Hh5Fo_1.jpg (text overlay)",
+        "fix": "remove the short bar under the heading"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/DZXIL_Hh5Fo_2.jpg (text overlay Spirituality Living from a deeper place): 37% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/Da2vLWCxhF5_4.jpg (quote about judging the person sharing wisdom)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/DaErNY0BNQY_6.jpg (text overlay): 95% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/DaJ0xWhBFEl_1.jpg (text card saying world is gonna): 51% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/Db5j0qIp1-5_4.jpg (YouTube channel subscription call to action)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "gradient-ground",
+        "where": "graphics/DbACqzqxLES_4.jpg (text overlay saying COME AND DANCE): 23 Lab across, plane fit 0.93",
+        "fix": "a flat neutral or the real capture; gradients only when the brand uses one"
+      }
+    ],
+    "bans": 8,
+    "warns": 8
+  }
+}

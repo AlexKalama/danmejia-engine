@@ -1,0 +1,188 @@
+<!doctype html><html><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/><title>cta</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family:"YU"; src:url("fonts/YUHelveticaBold.ttf"); font-weight:700; }
+@font-face { font-family:"BodoniH"; src:url("fonts/BodoniHBoldItalic.ttf"); font-weight:700; font-style:italic; }
+html,body{margin:0;background:transparent}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:transparent}
+.clip{position:absolute;inset:0}
+#dim{position:absolute;inset:0;opacity:0;background:
+  radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.14) 0%,rgba(0,0,0,.14) 45%,rgba(0,0,0,.42) 100%)}
+#ui{position:absolute;inset:0;transform:translateY(-192px) scale(1.08);transform-origin:1810px 300px}
+#glow{position:absolute;left:1460px;top:420px;width:1100px;height:760px;margin:-380px 0 0 -550px;opacity:0;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(252,252,0,.16) 0%,rgba(255,200,60,.07) 40%,rgba(0,0,0,0) 70%)}
+.card{position:absolute;left:1070px;width:740px;box-sizing:border-box;border-radius:34px;opacity:0;color:#fff;font-family:"YU";font-weight:700;
+  background:linear-gradient(150deg,rgba(52,52,60,.94) 0%,rgba(22,22,28,.96) 55%,rgba(14,14,18,.97) 100%);
+  border:1.5px solid rgba(255,255,255,.20);
+  box-shadow:0 38px 90px rgba(0,0,0,.62),0 10px 26px rgba(0,0,0,.45),inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.35);
+  transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:0;border-radius:34px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 32%)}
+.sheen{position:absolute;inset:0;border-radius:34px;overflow:hidden;pointer-events:none}
+.sheen i{position:absolute;top:-20%;bottom:-20%;left:-30%;width:26%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0))}
+/* ---- comment composer */
+#cm{top:300px;height:250px;padding:30px 34px}
+.eyebrow{font-size:21px;letter-spacing:.30em;color:#FCFC00;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.eyebrow svg{width:30px;height:30px;fill:#FCFC00}
+.eyebrow b{display:block;flex:1;height:1.5px;background:linear-gradient(90deg,rgba(252,252,0,.55),rgba(252,252,0,0))}
+.inrow{display:flex;align-items:center;gap:20px;margin-top:24px}
+.pfp{width:68px;height:68px;border-radius:50%;flex:none;background:linear-gradient(145deg,#8a8a96,#3a3a44);position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.pfp:before{content:"";position:absolute;left:50%;top:15px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:rgba(255,255,255,.85)}
+.pfp:after{content:"";position:absolute;left:50%;top:42px;width:46px;height:40px;margin-left:-23px;border-radius:50%;background:rgba(255,255,255,.85)}
+.field{flex:1;height:68px;border-radius:20px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);display:flex;align-items:center;padding:0 22px;
+  font-size:29px;letter-spacing:-.01em;color:rgba(255,255,255,.96);white-space:nowrap;position:relative;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+.field .c{opacity:0}
+.caret{display:inline-block;width:3px;height:34px;background:#FCFC00;margin-left:3px;opacity:0;box-shadow:0 0 8px rgba(252,252,0,.8)}
+.btnrow{display:flex;justify-content:flex-end;margin-top:20px}
+.cbtn{position:relative;display:flex;align-items:center;gap:12px;height:58px;padding:0 30px 0 24px;border-radius:30px;background:#2a2a32;border:1.5px solid rgba(255,255,255,.2);font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.cbtn svg{width:28px;height:28px;fill:currentColor}
+.ring{position:absolute;inset:-3px;border-radius:34px;border:3px solid #FCFC00;opacity:0}
+/* ---- subscribe card */
+#sb{top:316px;height:158px;padding:0 30px;display:flex;align-items:center;gap:20px}
+.av{width:88px;height:88px;border-radius:50%;flex:none;position:relative;box-shadow:0 0 0 5px #D0021B,0 0 0 8px rgba(255,255,255,.9),0 8px 22px rgba(0,0,0,.6)}
+.av img{width:100%;height:100%;border-radius:50%;display:block}
+.nm{flex:1;min-width:0}
+.nm .a{font-size:32px;letter-spacing:-.025em;line-height:1.05;white-space:nowrap}
+.nm .b{font-family:"BodoniH";font-style:italic;font-weight:700;font-size:20px;letter-spacing:-.01em;color:#FCFC00;margin-top:6px;white-space:nowrap}
+.sub{position:relative;height:60px;border-radius:30px;background:linear-gradient(#F0213A,#C4001C);padding:0 22px;display:flex;align-items:center;justify-content:center;min-width:190px;box-sizing:border-box;gap:10px;font-size:21px;letter-spacing:.1em;text-transform:uppercase;flex:none;
+  box-shadow:0 8px 22px rgba(208,2,27,.5),inset 0 2px 0 rgba(255,255,255,.35);overflow:hidden}
+.sub .t1,.sub .t2{display:block;white-space:nowrap}
+.sub .t2{position:absolute;left:0;right:0;text-align:center;opacity:0;line-height:60px}
+.sub .t2{font-size:18px;letter-spacing:.05em}.sub .t2 svg{width:22px;height:24px;fill:currentColor;vertical-align:-4px;margin-right:6px}
+.bell{position:relative;width:60px;height:60px;border-radius:50%;flex:none;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.bell svg{width:34px;height:34px;fill:#15151a;transform-origin:50% 8%}
+.bell .arc{position:absolute;top:50%;width:14px;height:34px;margin-top:-17px;border:3px solid #FCFC00;border-radius:50%;opacity:0}
+.bell .arc.l{left:-18px;border-right:none;border-top-color:transparent;border-bottom-color:transparent}
+.bell .arc.r{right:-18px;border-left:none;border-top-color:transparent;border-bottom-color:transparent}
+.dot{position:absolute;right:-2px;top:-2px;width:22px;height:22px;border-radius:50%;background:#FF2D46;border:3px solid #fff;opacity:0;transform:scale(0)}
+/* ---- like / share chips */
+.chip{position:absolute;top:500px;height:84px;border-radius:42px;opacity:0;display:flex;align-items:center;gap:16px;padding:0 34px 0 26px;font-size:27px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-family:"YU";font-weight:700;
+  background:linear-gradient(150deg,rgba(52,52,60,.94),rgba(18,18,24,.97));border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.28)}
+.chip svg{width:38px;height:38px;fill:#fff}
+#lk{left:1070px;width:290px}#sh{left:1400px;width:330px}
+.fill{position:absolute;inset:0;border-radius:42px;background:#FCFC00;opacity:0}
+.chip .in{position:relative;display:flex;align-items:center;gap:16px}
+#lk .in svg{transform-origin:50% 80%}
+.pt{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;opacity:0}
+#cur{position:absolute;left:0;top:0;width:54px;height:54px;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+#cur svg{width:100%;height:100%}
+.cr{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid rgba(255,255,255,.95);opacity:0}
+
+/* ---- print aesthetic (same system as the motion graphics) */
+.card{background:url(tex/paper_k.jpg) center/1920px 1080px;border:1px solid rgba(255,227,0,.62);border-radius:3px;box-shadow:0 34px 80px rgba(0,0,0,.7),0 8px 20px rgba(0,0,0,.5)}
+.card:before{display:none}.sheen{border-radius:3px}.sheen i{background:linear-gradient(90deg,rgba(255,227,0,0),rgba(255,227,0,.16),rgba(255,227,0,0))}
+#cm{rotate:-1deg}#sb{rotate:.8deg}#lk{rotate:-2deg}#sh{rotate:1.6deg}
+.eyebrow{font-family:"BodoniH";font-style:italic;font-size:38px;letter-spacing:-.02em;text-transform:none;color:#FFE300}.eyebrow svg{display:none}.eyebrow b{background:rgba(255,227,0,.55);height:1px}
+.pfp{border-radius:2px;border:1px solid rgba(255,227,0,.5);background:#1b1b19}.field{background:url(tex/paper_w.jpg) center/1920px 1080px;border:none;border-radius:2px;color:#0B0B0A;box-shadow:none}.caret{background:#0B0B0A;box-shadow:none}
+.cbtn{background:#0E0E0D;border:1px solid rgba(255,227,0,.7);border-radius:2px;letter-spacing:.1em}.ring{border-radius:3px;border-color:#FFE300}
+.av{box-shadow:0 0 0 3px #FFE300,0 8px 22px rgba(0,0,0,.6)}.nm .a{font-size:32px}.nm .b{color:#FFE300;font-size:18px}
+.sub{background:url(tex/paper_y.jpg) center/1920px 1080px;border-radius:2px;color:#0B0B0A;box-shadow:0 8px 20px rgba(0,0,0,.55)}
+.bell{background:url(tex/paper_w.jpg) center/1920px 1080px;border-radius:2px}.dot{background:#0B0B0A;border:2px solid #FFE300;border-radius:2px;width:14px;height:14px;right:-7px;top:-7px}.bell .arc{border-color:#FFE300}
+.chip{background:url(tex/paper_k.jpg) center/1920px 1080px;border:1px solid rgba(255,227,0,.6);border-radius:3px;box-shadow:0 22px 50px rgba(0,0,0,.6)}.fill{border-radius:2px;background:url(tex/paper_y.jpg) center/1920px 1080px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="5.45">
+<div class="clip" data-start="0" data-duration="5.45" data-track-index="1">
+  <div id="dim"></div><div id="glow"></div><div id="ui">
+
+  <!-- 1. COMMENT -->
+  <div class="card" id="cm">
+    <div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Join the conversation<b></b></div>
+    <div class="inrow"><div class="pfp"></div><div class="field" id="fld"></div></div>
+    <div class="btnrow"><div class="cbtn" id="cbtn"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Comment</div></div>
+    <div class="ring" id="cring"></div><div class="sheen"><i id="csh"></i></div>
+  </div>
+
+  <!-- 2. SUBSCRIBE -->
+  <div class="card" id="sb">
+    <div class="av" id="av"><img src="avatar.png"/></div>
+    <div class="nm"><div class="a">Dan Free Mind</div><div class="b">Master your mind. Live free.</div></div>
+    <div class="sub" id="subbtn"><span class="t1">Subscribe</span><span class="t2"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Subscribed</span></div>
+    <div class="bell" id="bellc"><span class="arc l"></span><span class="arc r"></span>
+      <svg id="bellsvg" viewBox="0 0 24 24"><path d="M12 2a1.5 1.5 0 0 1 1.5 1.5v.7A6.5 6.5 0 0 1 18.5 10.5v3.8l1.6 2.2c.4.6 0 1.5-.8 1.5H4.7c-.8 0-1.2-.9-.8-1.5l1.6-2.2v-3.8A6.5 6.5 0 0 1 10.5 4.2v-.7A1.5 1.5 0 0 1 12 2Zm0 20a2.6 2.6 0 0 0 2.5-2h-5A2.6 2.6 0 0 0 12 22Z"/></svg>
+      <span class="dot" id="dot"></span></div>
+    <div class="sheen"><i id="ssh"></i></div>
+  </div>
+
+  <!-- 3. LIKE + SHARE -->
+  <div class="chip" id="lk"><div class="fill" id="lkf"></div><div class="in" id="lkin"><svg id="lkic" viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>Like</div></div>
+  <div class="chip" id="sh"><div class="fill" id="shf"></div><div class="in" id="shin"><svg id="shic" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>Share</div></div>
+
+  <div id="pts"></div>
+  <div id="cur"><svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 3.1 7.1 3.1-1.4-3.1-6.9H19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+  <div class="cr" id="cr"></div></div>
+</div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const P=1500;                                    // perspective
+const sp=(el,t,f={})=>tl.fromTo(el,Object.assign({opacity:0,y:70,scale:.86,rotationY:-26,rotationX:8,transformPerspective:P,transformOrigin:"50% 50%"},f),
+  {opacity:1,y:0,scale:1,rotationY:-5,rotationX:0,duration:.8,ease:"back.out(1.5)"},t);
+const out=(el,t,d=.38,y=-46)=>tl.to(el,{opacity:0,y:y,scale:.95,filter:"blur(10px)",duration:d,ease:"power2.in"},t);
+
+// ---------- stage
+tl.to("#dim",{opacity:1,duration:.55,ease:"sine.inOut"},0);
+tl.to("#glow",{opacity:1,duration:.9,ease:"sine.out"},.2);
+tl.to("#dim",{opacity:0,duration:.5,ease:"sine.inOut"},4.95); tl.to("#glow",{opacity:0,duration:.5},4.95);
+
+// ---------- 1. comment composer (speech: "put it in your comments")
+sp("#cm",.42);
+tl.fromTo("#csh",{x:0},{x:1100,duration:.9,ease:"power2.inOut"},.85);
+const txt="Which level are you on?"; const fld=document.getElementById("fld");
+txt.split("").forEach((ch,i)=>{const s=document.createElement("span");s.className="c";s.textContent=ch===" "?" ":ch;fld.appendChild(s);});
+const cs=[...fld.querySelectorAll(".c")]; fld.insertAdjacentHTML("beforeend",'<span class="caret" id="caret"></span>');
+tl.to("#caret",{opacity:1,duration:.05},.78);
+tl.to(cs,{opacity:1,duration:.02,stagger:.034},.84);               // typed over ~0.9 s
+tl.to("#caret",{opacity:0,duration:.05},1.78);
+// press the Comment button
+tl.to("#cbtn",{scale:.93,duration:.1,ease:"power2.in"},1.5).to("#cbtn",{scale:1,duration:.35,ease:"back.out(3)"},1.6);
+tl.to("#cbtn",{backgroundColor:"#FFE300",color:"#111",borderColor:"#FFE300",duration:.18},1.5);
+tl.set("#cring",{opacity:0},0).fromTo("#cring",{opacity:.95,scale:.97},{opacity:0,scale:1.07,duration:.55,ease:"power2.out",immediateRender:false},1.52);
+out("#cm",2.02);
+
+// ---------- 2. subscribe card (speech: "please subscribe")
+sp("#sb",2.14);
+tl.fromTo("#av",{scale:.6},{scale:1,duration:.6,ease:"back.out(2.4)"},2.3);
+tl.fromTo("#ssh",{x:0},{x:1100,duration:.9,ease:"power2.inOut"},2.55);
+// cursor flies to the button and clicks ("subscribe")
+const cur="#cur";
+tl.set(cur,{x:1700,y:610,opacity:0},0);
+tl.to(cur,{opacity:1,duration:.2},2.55).to(cur,{x:1590,y:392,duration:.6,ease:"power3.inOut"},2.55);
+tl.to(cur,{scale:.86,duration:.08},3.17).to(cur,{scale:1,duration:.18,ease:"back.out(3)"},3.25);
+tl.set("#cr",{x:1600,y:398,opacity:0},0).fromTo("#cr",{opacity:.95,scale:.4},{opacity:0,scale:4.2,duration:.55,ease:"power2.out",immediateRender:false},3.19);
+// button -> Subscribed, bell lights up and rings
+tl.to("#subbtn",{scale:.94,duration:.08},3.17).to("#subbtn",{scale:1,duration:.3,ease:"back.out(3)"},3.25);
+tl.set("#subbtn",{backgroundImage:"url(tex/paper_k.jpg)",color:"#FFE300",outline:"1px solid rgba(255,227,0,.7)"},3.2);
+tl.to("#subbtn .t1",{opacity:0,y:-14,duration:.18},3.2).fromTo("#subbtn .t2",{opacity:0,y:16},{opacity:1,y:0,duration:.28,ease:"back.out(2)"},3.28);
+tl.set("#bellc",{backgroundImage:"url(tex/paper_y.jpg)"},3.3);
+tl.to("#bellc",{scale:1.2,duration:.14,ease:"power2.out"},3.3).to("#bellc",{scale:1,duration:.4,ease:"elastic.out(1,.45)"},3.44);
+const sw=[[26,.1],[-22,.15],[17,.15],[-12,.15],[7,.15],[-3,.15],[0,.15]]; let tt=3.38;
+sw.forEach(([a,d])=>{tl.to("#bellsvg",{rotation:a,duration:d,ease:"sine.inOut"},tt);tt+=d;});
+[".arc.l",".arc.r"].forEach(s=>{tl.fromTo("#bellc "+s,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.18,ease:"power2.out"},3.38).to("#bellc "+s,{opacity:0,duration:.25},3.62)
+  .fromTo("#bellc "+s,{opacity:0,scale:.6},{opacity:1,scale:1,duration:.18,ease:"power2.out"},3.72).to("#bellc "+s,{opacity:0,duration:.25},3.98);});
+tl.to("#dot",{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},3.45);
+tl.to(cur,{opacity:0,x:1650,y:450,duration:.35,ease:"power2.in"},3.75);
+
+// ---------- 3. like + share (speech: "send this to your family")
+tl.to("#sb",{y:-36,duration:.6,ease:"power3.inOut"},3.4);
+const chipIn=(el,t)=>tl.fromTo(el,{opacity:0,y:50,scale:.88,rotationY:-20,transformPerspective:P},{opacity:1,y:0,scale:1,rotationY:-3,duration:.65,ease:"back.out(1.6)"},t);
+chipIn("#lk",3.62); chipIn("#sh",3.82);
+// LIKE press: thumb lifts, chip fills yellow, particles burst
+tl.to("#lkic",{rotation:-24,y:-6,scale:1.35,duration:.16,ease:"power2.out"},4.05).to("#lkic",{rotation:0,y:0,scale:1,duration:.4,ease:"elastic.out(1.1,.4)"},4.21);
+tl.to("#lkf",{opacity:1,duration:.18},4.07).to("#lk",{color:"#111",scale:1.06,duration:.14},4.07).to("#lk",{scale:1,duration:.35,ease:"back.out(3)"},4.21);
+tl.to("#lkic",{fill:"#111",duration:.15},4.07);
+// SHARE press
+tl.to("#shic",{x:10,y:-8,rotation:-8,scale:1.25,duration:.16,ease:"power2.out"},4.4).to("#shic",{x:0,y:0,rotation:0,scale:1,duration:.4,ease:"elastic.out(1.1,.4)"},4.56);
+tl.to("#shf",{opacity:1,duration:.18},4.42).to("#sh",{color:"#111",scale:1.06,duration:.14},4.42).to("#sh",{scale:1,duration:.35,ease:"back.out(3)"},4.56);
+tl.to("#shic",{fill:"#111",duration:.15},4.42);
+// bursts
+const pts=document.getElementById("pts");
+function burst(cx,cy,t,n,col){for(let i=0;i<n;i++){const d=document.createElement("div");d.className="pt";d.style.left=cx+"px";d.style.top=cy+"px";d.style.background=i%3?col:"#fff";pts.appendChild(d);tl.set(d,{opacity:0},0);
+  const a=(i/n)*Math.PI*2+.3,r=70+((i*37)%50);tl.fromTo(d,{opacity:1,x:0,y:0,scale:1},{x:Math.cos(a)*r,y:Math.sin(a)*r,opacity:0,scale:.2,duration:.6,ease:"power3.out",immediateRender:false},t);}}
+burst(1115,542,4.08,14,"#FCFC00"); burst(1445,542,4.43,14,"#FCFC00");
+// ---------- exit
+["#sb","#lk","#sh"].forEach(s=>tl.to(s,{opacity:0,y:"-=30",filter:"blur(10px)",duration:.42,ease:"power2.in"},4.95));
+window.__timelines["main"]=tl;
+</script></body></html>

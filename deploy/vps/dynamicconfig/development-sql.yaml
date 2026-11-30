@@ -1,0 +1,7 @@
+# Temporal dynamic config, as in the Postiz / Temporal docker-compose repos.
+limit.maxIDLength:
+  - value: 255
+    constraints: {}
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true
+    constraints: {}

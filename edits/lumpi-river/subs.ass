@@ -1,0 +1,505 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,42,&H00E6FBFF,&H00E6FBFF,&H00000000,&H78000000,0,-1,0,0,100,100,0.3,0,1,0,2,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.43,0:00:02.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so I think another thing that has helped
+Dialogue: 0,0:00:03.01,0:00:05.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}me going deeper into my meditation practice
+Dialogue: 0,0:00:05.97,0:00:09.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is kind of understanding the levels of Samadhi
+Dialogue: 0,0:00:09.97,0:00:12.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the first is like you're there
+Dialogue: 0,0:00:12.37,0:00:13.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're thinking
+Dialogue: 0,0:00:13.61,0:00:15.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but you have a little bit of concentration
+Dialogue: 0,0:00:15.43,0:00:16.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I mean
+Dialogue: 0,0:00:16.49,0:00:18.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}can you tell us more a bit like how these
+Dialogue: 0,0:00:18.71,0:00:19.97,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I know it's like three levels
+Dialogue: 0,0:00:20.17,0:00:22.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so how these levels work for the people that
+Dialogue: 0,0:00:22.41,0:00:24.03,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}want to go deeper into their meditation
+Dialogue: 0,0:00:24.05,0:00:26.73,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}they want to really go deep
+Dialogue: 0,0:00:26.75,0:00:29.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}how these levels of Samadhi concentration
+Dialogue: 0,0:00:29.71,0:00:30.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}work
+Dialogue: 0,0:00:31.25,0:00:32.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so yes
+Dialogue: 0,0:00:32.77,0:00:33.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}at the beginning
+Dialogue: 0,0:00:34.03,0:00:36.57,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're going to be lucky to even get a moment
+Dialogue: 0,0:00:36.59,0:00:37.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}of stillness right
+Dialogue: 0,0:00:38.01,0:00:40.09,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you'll be lucky to get even a moment of stillness
+Dialogue: 0,0:00:40.11,0:00:41.97,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that doesn't mean that it's not having a
+Dialogue: 0,0:00:41.99,0:00:42.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}benefit
+Dialogue: 0,0:00:43.11,0:00:45.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you know there's degrees to this right
+Dialogue: 0,0:00:45.27,0:00:46.55,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you imagine
+Dialogue: 0,0:00:47.04,0:00:50.60,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you know the ocean the ocean has these huge
+Dialogue: 0,0:00:50.62,0:00:54.46,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}waves that keep on rolling on for very long
+Dialogue: 0,0:00:54.48,0:00:55.20,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}distances
+Dialogue: 0,0:00:55.52,0:00:57.54,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}sometimes you get a meditation like that
+Dialogue: 0,0:00:57.56,0:00:59.72,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}like one topic is on your mind
+Dialogue: 0,0:00:59.74,0:01:01.42,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just goes on and on and on
+Dialogue: 0,0:01:01.44,0:01:03.46,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is not even the first level of Samadhi
+Dialogue: 0,0:01:03.48,0:01:04.36,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is like zero
+Dialogue: 0,0:01:04.38,0:01:05.68,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is zero right
+Dialogue: 0,0:01:05.70,0:01:06.16,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}yeah
+Dialogue: 0,0:01:06.18,0:01:07.82,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but it happens you know
+Dialogue: 0,0:01:07.84,0:01:10.20,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and that's still not to say that oh
+Dialogue: 0,0:01:10.82,0:01:11.66,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I'm rubbish at this
+Dialogue: 0,0:01:11.68,0:01:13.26,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}there's no benefit to this
+Dialogue: 0,0:01:13.70,0:01:17.32,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's helped to discharge something from your
+Dialogue: 0,0:01:17.34,0:01:18.04,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}consciousness
+Dialogue: 0,0:01:18.06,0:01:19.90,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's helped to reduce a lot of the energy
+Dialogue: 0,0:01:19.92,0:01:22.26,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that was being kept in there
+Dialogue: 0,0:01:22.44,0:01:25.32,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and if we had neutrality towards it
+Dialogue: 0,0:01:25.34,0:01:26.62,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then fine
+Dialogue: 0,0:01:26.66,0:01:27.42,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you keep moving
+Dialogue: 0,0:01:27.72,0:01:31.30,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}we had mindfulness and we developed our mindfulness
+Dialogue: 0,0:01:31.36,0:01:33.16,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}we still developed our religious
+Dialogue: 0,0:01:33.22,0:01:34.68,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's still a lot of the positive qualities
+Dialogue: 0,0:01:34.70,0:01:35.80,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}were being developed
+Dialogue: 0,0:01:36.20,0:01:36.70,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}fine
+Dialogue: 0,0:01:36.72,0:01:39.32,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you know we don't want to attach to being
+Dialogue: 0,0:01:39.34,0:01:41.18,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}still or not still because those are two
+Dialogue: 0,0:01:41.20,0:01:43.34,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}things which are not under our control and
+Dialogue: 0,0:01:43.36,0:01:45.14,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}are constantly changing right
+Dialogue: 0,0:01:45.28,0:01:47.22,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so we have to be neutral even to that
+Dialogue: 0,0:01:47.40,0:01:49.04,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but as we do it you know
+Dialogue: 0,0:01:49.06,0:01:50.96,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}instead of big waves it's going to become
+Dialogue: 0,0:01:50.98,0:01:52.60,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}one meter waves
+Dialogue: 0,0:01:52.62,0:01:55.78,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that is to say that you maybe think for five
+Dialogue: 0,0:01:55.80,0:01:57.84,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}to ten minutes rather than the whole session
+Dialogue: 0,0:01:57.86,0:01:59.06,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}about one topic
+Dialogue: 0,0:01:59.16,0:02:01.06,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and then it changes topic
+Dialogue: 0,0:02:01.08,0:02:03.70,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and as the days went on during your first
+Dialogue: 0,0:02:03.72,0:02:05.44,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}month you'll have noticed that now you were
+Dialogue: 0,0:02:05.46,0:02:06.54,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}thinking about something
+Dialogue: 0,0:02:06.80,0:02:09.34,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}for a minute before it changed topic
+Dialogue: 0,0:02:09.88,0:02:12.12,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}now you have many topics in one session
+Dialogue: 0,0:02:12.56,0:02:14.38,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}now is having many topics in one session
+Dialogue: 0,0:02:14.40,0:02:15.06,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a bad result
+Dialogue: 0,0:02:15.08,0:02:15.68,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}no
+Dialogue: 0,0:02:15.88,0:02:16.80,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}think of it like this
+Dialogue: 0,0:02:16.82,0:02:20.96,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}imagine you have an entry with a stack of
+Dialogue: 0,0:02:20.98,0:02:21.84,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}papers in it
+Dialogue: 0,0:02:22.43,0:02:24.77,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you were to spend five to ten minutes
+Dialogue: 0,0:02:24.79,0:02:26.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}on each piece of paper
+Dialogue: 0,0:02:26.53,0:02:27.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's going to take you all day to get through
+Dialogue: 0,0:02:28.01,0:02:28.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}your stack
+Dialogue: 0,0:02:29.15,0:02:31.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you're now going through them after 30
+Dialogue: 0,0:02:31.55,0:02:33.09,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}seconds to a minute
+Dialogue: 0,0:02:33.47,0:02:34.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}to revise them real quick
+Dialogue: 0,0:02:34.97,0:02:36.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're going to get through that stack much
+Dialogue: 0,0:02:36.47,0:02:37.07,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}quicker
+Dialogue: 0,0:02:37.09,0:02:38.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's more efficient
+Dialogue: 0,0:02:38.64,0:02:40.76,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so we're learning to empty and clear out
+Dialogue: 0,0:02:40.78,0:02:44.22,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what's on our mind more and more efficiently
+Dialogue: 0,0:02:44.84,0:02:45.44,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you see
+Dialogue: 0,0:02:45.62,0:02:48.00,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and so obviously on a meditation retreat
+Dialogue: 0,0:02:48.16,0:02:51.18,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're getting a chance to do this all day
+Dialogue: 0,0:02:51.20,0:02:52.58,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}long every day
+Dialogue: 0,0:02:52.78,0:02:54.94,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and not having any new issues coming in
+Dialogue: 0,0:02:54.96,0:02:56.22,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}at least not so many
+Dialogue: 0,0:02:56.80,0:02:58.40,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then you've got a chance to start emptying
+Dialogue: 0,0:02:58.42,0:02:59.08,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}your stack
+Dialogue: 0,0:02:59.10,0:03:02.28,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what happens as the stack starts to empty
+Dialogue: 0,0:03:02.30,0:03:03.48,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is now
+Dialogue: 0,0:03:04.06,0:03:06.30,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}after a minute of thinking about something
+Dialogue: 0,0:03:06.60,0:03:10.30,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it pauses for three seconds and then thinks
+Dialogue: 0,0:03:10.32,0:03:11.54,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}about something else
+Dialogue: 0,0:03:11.56,0:03:13.06,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so you get these little pauses
+Dialogue: 0,0:03:13.08,0:03:14.56,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that's the first stage
+Dialogue: 0,0:03:14.74,0:03:15.92,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}little pauses
+Dialogue: 0,0:03:15.94,0:03:18.92,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}before we move into the first level of Samadhi
+Dialogue: 0,0:03:18.94,0:03:20.28,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I think this is really interesting because
+Dialogue: 0,0:03:20.30,0:03:21.98,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a lot of people have been asking me
+Dialogue: 0,0:03:22.20,0:03:25.28,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I don't like to meditate because once I meditate
+Dialogue: 0,0:03:25.30,0:03:27.08,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and I close my eyes the only thing I see
+Dialogue: 0,0:03:27.10,0:03:27.68,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is chaos
+Dialogue: 0,0:03:27.70,0:03:29.12,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so I tell them
+Dialogue: 0,0:03:29.68,0:03:32.70,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the mind or meditation first reveals chaos
+Dialogue: 0,0:03:32.72,0:03:34.46,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}in order to dissolve it
+Dialogue: 0,0:03:34.48,0:03:35.24,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is this right
+Dialogue: 0,0:03:35.65,0:03:38.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}yes actually what I'm saying is embrace the
+Dialogue: 0,0:03:38.35,0:03:38.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}chaos
+Dialogue: 0,0:03:39.35,0:03:42.27,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}recognize that it's got to unwind
+Dialogue: 0,0:03:42.91,0:03:43.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it has to unwind
+Dialogue: 0,0:03:44.01,0:03:47.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you've already been managing to coil up this
+Dialogue: 0,0:03:47.93,0:03:49.87,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}stuff so much you've got to start to unwind
+Dialogue: 0,0:03:49.89,0:03:50.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it
+Dialogue: 0,0:03:50.13,0:03:52.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you've got to start to reduce the stack
+Dialogue: 0,0:03:52.97,0:03:54.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}there's no way to avoid that
+Dialogue: 0,0:03:55.15,0:03:57.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and it's a good thing because this is stuff
+Dialogue: 0,0:03:57.47,0:03:59.03,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that's on your nervous system
+Dialogue: 0,0:03:59.23,0:04:01.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the more stuff you're storing on your nervous
+Dialogue: 0,0:04:01.03,0:04:01.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}system
+Dialogue: 0,0:04:02.35,0:04:05.27,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then the more your health and mental balance
+Dialogue: 0,0:04:05.29,0:04:07.37,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is going to be disturbed by this
+Dialogue: 0,0:04:07.43,0:04:08.77,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you end up with stress
+Dialogue: 0,0:04:08.79,0:04:10.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you end up with anxiety and depression and
+Dialogue: 0,0:04:10.63,0:04:11.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so on
+Dialogue: 0,0:04:11.63,0:04:14.13,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so we need to release a lot of this stored
+Dialogue: 0,0:04:14.15,0:04:15.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}up issue
+Dialogue: 0,0:04:16.31,0:04:17.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and as it does
+Dialogue: 0,0:04:17.71,0:04:20.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then we naturally start to recover our mental
+Dialogue: 0,0:04:20.31,0:04:20.65,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}health
+Dialogue: 0,0:04:20.67,0:04:23.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}we naturally start to feel lighter
+Dialogue: 0,0:04:23.67,0:04:25.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}easier more relaxed
+Dialogue: 0,0:04:25.35,0:04:28.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}because we're not carrying this baggage around
+Dialogue: 0,0:04:28.35,0:04:29.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}with us all the time
+Dialogue: 0,0:04:30.15,0:04:32.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and as that starts to happen
+Dialogue: 0,0:04:32.97,0:04:34.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}when it comes to meditation
+Dialogue: 0,0:04:34.37,0:04:36.55,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}there's less issues on our mind
+Dialogue: 0,0:04:36.95,0:04:38.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the mind is quieter
+Dialogue: 0,0:04:38.75,0:04:40.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so we now get these little gaps
+Dialogue: 0,0:04:40.61,0:04:42.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}we start to get little pauses
+Dialogue: 0,0:04:42.21,0:04:43.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and when they happen
+Dialogue: 0,0:04:43.75,0:04:46.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then the whole neutrality thing happens again
+Dialogue: 0,0:04:47.49,0:04:48.37,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}excited right
+Dialogue: 0,0:04:48.39,0:04:49.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}or afraid
+Dialogue: 0,0:04:49.03,0:04:49.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what's going on
+Dialogue: 0,0:04:50.07,0:04:51.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}yeah but at this point
+Dialogue: 0,0:04:51.03,0:04:52.51,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's so little that you don't get excited
+Dialogue: 0,0:04:53.01,0:04:54.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}well some people maybe do
+Dialogue: 0,0:04:54.37,0:04:57.09,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but it starts off with a few seconds
+Dialogue: 0,0:04:57.11,0:04:59.73,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and then it starts to grow organically
+Dialogue: 0,0:04:59.75,0:05:01.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a couple of seconds here
+Dialogue: 0,0:05:01.27,0:05:02.93,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}soon becomes 15 seconds
+Dialogue: 0,0:05:02.95,0:05:04.87,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but that is still level zero
+Dialogue: 0,0:05:04.97,0:05:06.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's still level one now
+Dialogue: 0,0:05:06.55,0:05:08.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}now you jump to level one
+Dialogue: 0,0:05:08.21,0:05:12.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}even these brief moments of stillness will
+Dialogue: 0,0:05:12.03,0:05:14.51,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}mean you're now starting to get inner experiences
+Dialogue: 0,0:05:14.53,0:05:15.13,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}as well
+Dialogue: 0,0:05:15.15,0:05:18.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what is the name of the level one in Pali
+Dialogue: 0,0:05:18.81,0:05:19.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what's the name
+Dialogue: 0,0:05:19.49,0:05:20.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}Upacara Samadhi
+Dialogue: 0,0:05:21.07,0:05:22.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}Khanika Samadhi
+Dialogue: 0,0:05:22.03,0:05:23.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's momentary concentration
+Dialogue: 0,0:05:23.85,0:05:24.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}Khanika Samadhi
+Dialogue: 0,0:05:24.83,0:05:26.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you want to look for more information
+Dialogue: 0,0:05:26.73,0:05:28.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you want to understand this topic better
+Dialogue: 0,0:05:28.85,0:05:29.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you can
+Dialogue: 0,0:05:29.25,0:05:31.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is pretty hard to find these stuff
+Dialogue: 0,0:05:31.83,0:05:33.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but we'll soon get back to where this is
+Dialogue: 0,0:05:33.21,0:05:34.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}all coming from
+Dialogue: 0,0:05:34.79,0:05:36.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so already even just this
+Dialogue: 0,0:05:36.71,0:05:38.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just these brief moments of stillness
+Dialogue: 0,0:05:38.65,0:05:40.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're already having some inner experiences
+Dialogue: 0,0:05:40.33,0:05:41.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}at this point
+Dialogue: 0,0:05:41.03,0:05:43.11,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe you're already starting to experience
+Dialogue: 0,0:05:43.13,0:05:44.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}them in a happiness and joy
+Dialogue: 0,0:05:45.13,0:05:47.87,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so little with these little levels of stillness
+Dialogue: 0,0:05:47.89,0:05:48.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it doesn't take a lot
+Dialogue: 0,0:05:49.37,0:05:51.03,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe the visualized object
+Dialogue: 0,0:05:51.05,0:05:52.07,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you're starting to visualize
+Dialogue: 0,0:05:52.11,0:05:55.37,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is probably now starting to be there more
+Dialogue: 0,0:05:55.39,0:05:56.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}than disappear
+Dialogue: 0,0:05:56.23,0:05:57.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's starting to linger
+Dialogue: 0,0:05:57.81,0:05:59.87,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe you're starting to experience the physical
+Dialogue: 0,0:05:59.89,0:06:01.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}body having some weird effects
+Dialogue: 0,0:06:01.77,0:06:05.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}some of you felt heavy yesterday
+Dialogue: 0,0:06:05.79,0:06:06.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}like weird
+Dialogue: 0,0:06:06.27,0:06:09.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}some people experience their body slightly
+Dialogue: 0,0:06:09.45,0:06:12.85,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}disappearing or getting very light or expanding
+Dialogue: 0,0:06:12.87,0:06:14.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}or merging into the environment
+Dialogue: 0,0:06:14.53,0:06:15.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you get all sorts of weird effects
+Dialogue: 0,0:06:15.71,0:06:18.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}yeah I felt that level one was still fighting
+Dialogue: 0,0:06:18.31,0:06:18.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}with the mind
+Dialogue: 0,0:06:18.93,0:06:21.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you don't feel any nice effect in level one
+Dialogue: 0,0:06:21.63,0:06:23.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I thought you would get that into level two
+Dialogue: 0,0:06:23.43,0:06:25.65,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I called that level zero at that point in
+Dialogue: 0,0:06:25.67,0:06:26.17,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the beginning
+Dialogue: 0,0:06:26.19,0:06:27.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you still got the hindrances
+Dialogue: 0,0:06:27.31,0:06:28.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so strong
+Dialogue: 0,0:06:28.43,0:06:30.67,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but no it doesn't have to get completely
+Dialogue: 0,0:06:30.69,0:06:32.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}still to have something to experience
+Dialogue: 0,0:06:32.75,0:06:34.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but then you start to gain
+Dialogue: 0,0:06:34.81,0:06:37.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it grows organically until you suddenly get
+Dialogue: 0,0:06:37.41,0:06:40.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a moment where maybe you're still for three
+Dialogue: 0,0:06:40.27,0:06:42.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}to five minutes now
+Dialogue: 0,0:06:42.41,0:06:43.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're starting to get minutes of stillness
+Dialogue: 0,0:06:43.99,0:06:46.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that can only come through a lot of repetition
+Dialogue: 0,0:06:46.71,0:06:48.73,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so that you're no longer reacting to being
+Dialogue: 0,0:06:48.75,0:06:49.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}still
+Dialogue: 0,0:06:49.59,0:06:51.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're starting to be familiar with being
+Dialogue: 0,0:06:51.71,0:06:52.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}still
+Dialogue: 0,0:06:52.63,0:06:53.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's not novel
+Dialogue: 0,0:06:54.07,0:06:55.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and you start to become comfortable with
+Dialogue: 0,0:06:55.83,0:06:56.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this
+Dialogue: 0,0:06:56.35,0:06:59.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so you can then settle into that stillness
+Dialogue: 0,0:06:59.71,0:07:01.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}once you've settled into that stillness
+Dialogue: 0,0:07:01.25,0:07:03.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then definitely some of the inner experiences
+Dialogue: 0,0:07:03.37,0:07:04.65,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}are going to start coming on
+Dialogue: 0,0:07:04.67,0:07:07.05,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}certainly most likely to get very strong
+Dialogue: 0,0:07:07.07,0:07:09.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}feelings of inner happiness and joy starting
+Dialogue: 0,0:07:09.71,0:07:11.17,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}to kick in at this point
+Dialogue: 0,0:07:11.69,0:07:14.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and that we can then get excited about
+Dialogue: 0,0:07:15.35,0:07:17.49,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so again the whole same process
+Dialogue: 0,0:07:17.51,0:07:18.73,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}get used to it
+Dialogue: 0,0:07:18.75,0:07:20.57,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}have it happen many times until you get more
+Dialogue: 0,0:07:20.59,0:07:21.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and more used to it
+Dialogue: 0,0:07:21.49,0:07:23.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}until you become neutral to it again
+Dialogue: 0,0:07:23.57,0:07:25.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that allows you to go to the next deeper
+Dialogue: 0,0:07:25.77,0:07:26.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}inner experience
+Dialogue: 0,0:07:26.97,0:07:29.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}until the mind really starts to be still
+Dialogue: 0,0:07:30.01,0:07:32.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}for long periods of time
+Dialogue: 0,0:07:32.73,0:07:35.13,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you can go for maybe half an hour
+Dialogue: 0,0:07:35.15,0:07:36.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe even a long period
+Dialogue: 0,0:07:36.65,0:07:37.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is it still level one
+Dialogue: 0,0:07:38.07,0:07:39.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I don't know how this is coming towards level
+Dialogue: 0,0:07:39.33,0:07:39.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}three
+Dialogue: 0,0:07:39.65,0:07:42.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I said level two would be three to five minutes
+Dialogue: 0,0:07:42.49,0:07:43.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}of stillness
+Dialogue: 0,0:07:43.31,0:07:44.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so just to summarize it
+Dialogue: 0,0:07:44.73,0:07:45.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}level one
+Dialogue: 0,0:07:45.87,0:07:46.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're still thinking
+Dialogue: 0,0:07:46.81,0:07:48.15,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're still going back and forward
+Dialogue: 0,0:07:48.17,0:07:48.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the mind leaves
+Dialogue: 0,0:07:48.77,0:07:49.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you come back
+Dialogue: 0,0:07:49.95,0:07:51.67,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but then you start stretching these levels
+Dialogue: 0,0:07:51.69,0:07:53.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}of stillness
+Dialogue: 0,0:07:53.75,0:07:54.77,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so that's level one
+Dialogue: 0,0:07:54.79,0:07:58.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}level two is where it's now stretched to
+Dialogue: 0,0:07:58.91,0:08:00.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the level of maybe five
+Dialogue: 0,0:08:00.25,0:08:01.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}ten minutes or something like that
+Dialogue: 0,0:08:01.65,0:08:03.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but you're still wondering
+Dialogue: 0,0:08:03.53,0:08:04.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're still thinking
+Dialogue: 0,0:08:04.35,0:08:05.27,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're leaving stillness
+Dialogue: 0,0:08:05.73,0:08:07.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}long periods of stillness now
+Dialogue: 0,0:08:07.37,0:08:09.05,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you still have this problem
+Dialogue: 0,0:08:09.13,0:08:12.93,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}in an hour period you can have some thinking
+Dialogue: 0,0:08:12.95,0:08:14.05,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}for a couple of minutes
+Dialogue: 0,0:08:14.07,0:08:15.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then it comes still for five
+Dialogue: 0,0:08:15.37,0:08:16.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}ten minutes
+Dialogue: 0,0:08:16.61,0:08:19.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just one good spot in the middle of the meditation
+Dialogue: 0,0:08:19.71,0:08:22.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and then it breaks up when you start thinking
+Dialogue: 0,0:08:22.37,0:08:22.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}again
+Dialogue: 0,0:08:23.42,0:08:25.22,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe if it's a long meditation
+Dialogue: 0,0:08:25.28,0:08:26.94,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but maybe you only get one period like that
+Dialogue: 0,0:08:26.96,0:08:28.14,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}in one meditation
+Dialogue: 0,0:08:28.16,0:08:30.26,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so level two what's the name of level two
+Dialogue: 0,0:08:30.56,0:08:32.44,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that becomes Upacara Samadhi
+Dialogue: 0,0:08:32.46,0:08:33.58,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}Upacara Samadhi
+Dialogue: 0,0:08:33.60,0:08:34.98,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're getting close to it basically is what
+Dialogue: 0,0:08:35.00,0:08:35.50,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}he's saying
+Dialogue: 0,0:08:35.52,0:08:36.94,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's in the neighborhood concentration
+Dialogue: 0,0:08:36.96,0:08:39.14,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're getting close to it at this point
+Dialogue: 0,0:08:39.32,0:08:41.20,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}not yet there but getting closer
+Dialogue: 0,0:08:41.81,0:08:43.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but then finally
+Dialogue: 0,0:08:43.43,0:08:45.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I said you can really now start to properly
+Dialogue: 0,0:08:45.41,0:08:47.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}still the mind for long periods
+Dialogue: 0,0:08:47.55,0:08:49.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and this is definitely going to be having
+Dialogue: 0,0:08:49.61,0:08:52.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a lot of inner experience at this point
+Dialogue: 0,0:08:52.70,0:08:55.56,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that is to say the outer world is probably
+Dialogue: 0,0:08:55.58,0:08:57.22,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}quite fully gone
+Dialogue: 0,0:08:57.58,0:08:59.74,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but this is when it's coming what we call
+Dialogue: 0,0:08:59.76,0:09:01.24,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}Appana Samadhi
+Dialogue: 0,0:09:01.76,0:09:02.48,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the third one
+Dialogue: 0,0:09:02.50,0:09:06.76,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the third one is basically almost absorption
+Dialogue: 0,0:09:06.78,0:09:07.38,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}level
+Dialogue: 0,0:09:07.98,0:09:09.48,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's really that
+Dialogue: 0,0:09:09.50,0:09:11.46,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're like right next to it at this point
+Dialogue: 0,0:09:11.58,0:09:13.54,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}where you can completely and utterly one
+Dialogue: 0,0:09:13.56,0:09:14.64,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}single -pointed focus
+Dialogue: 0,0:09:14.66,0:09:16.78,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but yeah these are deep
+Dialogue: 0,0:09:16.80,0:09:18.36,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}deep levels of meditation
+Dialogue: 0,0:09:19.11,0:09:21.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but do these mean that you don't have any
+Dialogue: 0,0:09:21.25,0:09:21.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}thoughts
+Dialogue: 0,0:09:21.63,0:09:22.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}like once you reach level three
+Dialogue: 0,0:09:22.91,0:09:24.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're just like non -duality
+Dialogue: 0,0:09:24.43,0:09:25.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}is that what it means
+Dialogue: 0,0:09:26.05,0:09:29.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}at this third level you're going for extremely
+Dialogue: 0,0:09:29.27,0:09:30.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}long periods of time
+Dialogue: 0,0:09:30.99,0:09:32.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}let's say no thoughts
+Dialogue: 0,0:09:32.41,0:09:33.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it depends on how you define thought
+Dialogue: 0,0:09:34.51,0:09:36.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}one single object
+Dialogue: 0,0:09:36.47,0:09:37.93,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you want to call that one single object
+Dialogue: 0,0:09:37.95,0:09:39.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a thought then you have one thought only
+Dialogue: 0,0:09:39.83,0:09:41.07,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if you don't want to call it a thought
+Dialogue: 0,0:09:41.53,0:09:42.67,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then yeah no thoughts
+Dialogue: 0,0:09:42.89,0:09:43.77,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}for a long period of time
+Dialogue: 0,0:09:43.79,0:09:46.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just one single experience that's unbroken
+Dialogue: 0,0:09:46.45,0:09:48.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and sustained for a long period of time
+Dialogue: 0,0:09:48.81,0:09:49.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}yeah
+Dialogue: 0,0:09:49.57,0:09:52.03,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}for me understanding these levels are like
+Dialogue: 0,0:09:52.05,0:09:53.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a guide
+Dialogue: 0,0:09:53.03,0:09:54.05,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}now I have a guide
+Dialogue: 0,0:09:54.07,0:09:55.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I know that at first I was just going in
+Dialogue: 0,0:09:55.71,0:09:56.49,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and out in and out
+Dialogue: 0,0:09:56.51,0:09:58.15,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and it was just so frustrating
+Dialogue: 0,0:09:58.17,0:09:59.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but I know this is the first level
+Dialogue: 0,0:09:59.71,0:10:01.25,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and I have to train in order to go to the
+Dialogue: 0,0:10:01.27,0:10:01.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}second level
+Dialogue: 0,0:10:02.59,0:10:04.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so for me understanding these is like
+Dialogue: 0,0:10:04.71,0:10:05.85,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}okay I know I have to see
+Dialogue: 0,0:10:05.87,0:10:07.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}now this is my motivation to meditate
+Dialogue: 0,0:10:07.33,0:10:09.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}because now I have a guide that I know that
+Dialogue: 0,0:10:09.93,0:10:10.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}okay
+Dialogue: 0,0:10:10.63,0:10:13.17,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I'm kind of getting to level two
+Dialogue: 0,0:10:13.21,0:10:14.95,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and maybe someday to level three that I'm
+Dialogue: 0,0:10:14.97,0:10:15.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just
+Dialogue: 0,0:10:15.41,0:10:17.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and maybe for some meditations
+Dialogue: 0,0:10:17.55,0:10:18.81,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's like a crazy meditation
+Dialogue: 0,0:10:18.83,0:10:19.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then they're just like
+Dialogue: 0,0:10:19.41,0:10:21.49,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}wow I just wanted to keep meditating
+Dialogue: 0,0:10:21.51,0:10:24.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I didn't want to stop because I'm so still
+Dialogue: 0,0:10:24.43,0:10:26.93,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so focused that I just want to be here because
+Dialogue: 0,0:10:26.95,0:10:29.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I'm just like keep floating
+Dialogue: 0,0:10:29.87,0:10:31.97,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}when you get to these higher stages
+Dialogue: 0,0:10:31.99,0:10:35.57,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that's one of the most notable things is
+Dialogue: 0,0:10:35.59,0:10:37.97,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you have this feeling that you just want
+Dialogue: 0,0:10:37.99,0:10:39.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}to continue to meditate
+Dialogue: 0,0:10:40.41,0:10:41.27,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}at the end of the meditation
+Dialogue: 0,0:10:41.29,0:10:42.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you want to keep going
+Dialogue: 0,0:10:42.45,0:10:45.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and you're really motivated to keep meditating
+Dialogue: 0,0:10:46.05,0:10:48.57,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}like later that day your motivation just
+Dialogue: 0,0:10:48.59,0:10:50.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}massively jumps up to meditate
+Dialogue: 0,0:10:51.07,0:10:54.13,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}because once you start touching on the inner
+Dialogue: 0,0:10:54.15,0:10:56.11,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}bliss and joy of meditation
+Dialogue: 0,0:10:56.50,0:10:59.50,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}honestly everything else fades away in comparison
+Dialogue: 0,0:10:59.64,0:11:01.60,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it just cannot compare
+Dialogue: 0,0:11:02.20,0:11:03.56,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}whatever drug out there
+Dialogue: 0,0:11:03.58,0:11:04.80,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}whatever other experience out there
+Dialogue: 0,0:11:04.82,0:11:06.42,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it does not compare
+Dialogue: 0,0:11:07.02,0:11:08.84,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and this is just the early stages
+Dialogue: 0,0:11:08.86,0:11:10.68,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and there's many stages beyond what we've
+Dialogue: 0,0:11:10.70,0:11:11.66,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just been talking about
+Dialogue: 0,0:11:12.04,0:11:14.02,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the Buddha said that nirvana is the most
+Dialogue: 0,0:11:14.04,0:11:16.94,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}supreme bliss or supreme happiness
+Dialogue: 0,0:11:17.39,0:11:19.77,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that there's nothing else that can compare
+Dialogue: 0,0:11:19.79,0:11:21.85,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and so suddenly this becomes a reorientation
+Dialogue: 0,0:11:21.87,0:11:22.77,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}of your life
+Dialogue: 0,0:11:23.23,0:11:26.03,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but this is normally only for the monks or
+Dialogue: 0,0:11:26.05,0:11:28.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what causes people to become monks
+Dialogue: 0,0:11:28.47,0:11:30.31,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}certainly when I was on my first meditation
+Dialogue: 0,0:11:30.33,0:11:30.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}retreat
+Dialogue: 0,0:11:31.29,0:11:32.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I was doing mindfulness of breathing when
+Dialogue: 0,0:11:32.85,0:11:34.27,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I first came to Thailand
+Dialogue: 0,0:11:34.78,0:11:36.28,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and when I started to taste this
+Dialogue: 0,0:11:36.30,0:11:38.00,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I was like I don't want to do anything else
+Dialogue: 0,0:11:38.02,0:11:39.74,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I just want to meditate all day long
+Dialogue: 0,0:11:40.11,0:11:43.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and so I began my process on this path towards
+Dialogue: 0,0:11:43.43,0:11:44.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}becoming a monk
+Dialogue: 0,0:11:44.55,0:11:46.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so it's very very powerful once you start
+Dialogue: 0,0:11:46.35,0:11:48.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}accessing these states
+Dialogue: 0,0:11:48.49,0:11:50.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I feel it's amazing and I've been enjoying
+Dialogue: 0,0:11:50.91,0:11:53.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}meditation so much now that I joined
+Dialogue: 0,0:11:53.21,0:11:55.85,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is a little bit deeper program
+Dialogue: 0,0:11:55.87,0:11:57.93,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}MIT meditation instruction training
+Dialogue: 0,0:11:57.95,0:12:00.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}here with i Monastery
+Dialogue: 0,0:12:00.69,0:12:02.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I really enjoy this program
+Dialogue: 0,0:12:02.83,0:12:04.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I feel that I have a guide
+Dialogue: 0,0:12:04.25,0:12:05.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and every time I meditate
+Dialogue: 0,0:12:05.65,0:12:09.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I'm so happy because I know I'm moving forward
+Dialogue: 0,0:12:09.53,0:12:12.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I know by consistency and by doing it every
+Dialogue: 0,0:12:12.21,0:12:13.69,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}day and then just practicing
+Dialogue: 0,0:12:13.77,0:12:15.29,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just bringing my mind back
+Dialogue: 0,0:12:15.31,0:12:17.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}keep bringing my energy back
+Dialogue: 0,0:12:17.03,0:12:18.17,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I feel more clarity
+Dialogue: 0,0:12:18.19,0:12:20.37,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that's probably one of the gifts that I have
+Dialogue: 0,0:12:20.39,0:12:22.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}gotten from being a monk
+Dialogue: 0,0:12:22.41,0:12:25.15,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}being a monk gave me the gift of clarity
+Dialogue: 0,0:12:25.17,0:12:27.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}of understanding that all these things are
+Dialogue: 0,0:12:27.81,0:12:28.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}illusions
+Dialogue: 0,0:12:28.73,0:12:30.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I don't have to think
+Dialogue: 0,0:12:30.45,0:12:31.11,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}why
+Dialogue: 0,0:12:31.29,0:12:32.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I don't need to think
+Dialogue: 0,0:12:32.63,0:12:34.83,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and most of these things are illusions of
+Dialogue: 0,0:12:34.85,0:12:35.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the mind
+Dialogue: 0,0:12:35.41,0:12:36.55,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's not based on reality
+Dialogue: 0,0:12:36.57,0:12:38.11,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's just this mental chatter
+Dialogue: 0,0:12:38.47,0:12:39.87,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so for me
+Dialogue: 0,0:12:40.11,0:12:43.19,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I'm really grateful for all your teachings
+Dialogue: 0,0:12:43.21,0:12:44.37,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}on Lumpi River
+Dialogue: 0,0:12:44.69,0:12:46.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I'm really happy that I was able to spend
+Dialogue: 0,0:12:46.91,0:12:48.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}more time here in the monastery
+Dialogue: 0,0:12:48.92,0:12:50.96,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}before we close up
+Dialogue: 0,0:12:51.06,0:12:53.16,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what would you say to the people watching
+Dialogue: 0,0:12:53.18,0:12:54.14,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}us right now
+Dialogue: 0,0:12:54.60,0:12:57.16,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}if they want to go deeper into their meditations
+Dialogue: 0,0:12:57.32,0:12:59.68,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}why would you tell them what they can do
+Dialogue: 0,0:12:59.70,0:13:02.94,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}to keep going deeper or to really feel this
+Dialogue: 0,0:13:02.96,0:13:05.36,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}taste of happiness of stillness
+Dialogue: 0,0:13:05.38,0:13:06.44,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}what would you tell them
+Dialogue: 0,0:13:06.74,0:13:07.08,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}honestly
+Dialogue: 0,0:13:07.10,0:13:09.94,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I would say if you want a taste of meditation
+Dialogue: 0,0:13:10.20,0:13:12.02,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a taste of meditation isn't a five -minute
+Dialogue: 0,0:13:12.04,0:13:13.24,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}meditation from a nap
+Dialogue: 0,0:13:13.26,0:13:15.96,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}a taste of meditation is like a seven -to
+Dialogue: 0,0:13:15.98,0:13:18.24,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}-ten -day meditation retreat
+Dialogue: 0,0:13:18.76,0:13:21.66,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it takes that much to really get a proper
+Dialogue: 0,0:13:21.68,0:13:22.60,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}taste of it
+Dialogue: 0,0:13:22.66,0:13:25.54,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you need a foundation that's been established
+Dialogue: 0,0:13:25.56,0:13:27.44,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}through that kind of intense practice
+Dialogue: 0,0:13:27.93,0:13:29.65,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}once you have that foundation
+Dialogue: 0,0:13:29.77,0:13:31.65,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}then when you've left the retreat
+Dialogue: 0,0:13:32.01,0:13:34.11,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you now have something to work with
+Dialogue: 0,0:13:34.13,0:13:36.99,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you have something that you can continue
+Dialogue: 0,0:13:37.01,0:13:38.57,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}on and build and develop
+Dialogue: 0,0:13:38.59,0:13:41.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but honestly if you've yet to do an actual
+Dialogue: 0,0:13:41.49,0:13:42.57,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}meditation retreat
+Dialogue: 0,0:13:42.89,0:13:44.33,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you really won't know what we're talking
+Dialogue: 0,0:13:44.35,0:13:45.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}about honestly
+Dialogue: 0,0:13:45.55,0:13:48.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's very difficult to get this from a few
+Dialogue: 0,0:13:48.63,0:13:50.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}minutes here a few minutes there
+Dialogue: 0,0:13:50.73,0:13:53.17,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}without having that foundation established
+Dialogue: 0,0:13:53.65,0:13:58.63,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}it's much easier to maintain from a nervous
+Dialogue: 0,0:13:58.65,0:14:00.21,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}system that's been reset
+Dialogue: 0,0:14:00.77,0:14:04.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe carrying around this anxiety
+Dialogue: 0,0:14:04.47,0:14:05.97,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}maybe carrying around this issue
+Dialogue: 0,0:14:05.99,0:14:09.05,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}once you put them all down
+Dialogue: 0,0:14:09.55,0:14:11.53,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you've managed to heal your nervous system
+Dialogue: 0,0:14:11.55,0:14:13.49,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you're in a good state now
+Dialogue: 0,0:14:13.85,0:14:15.35,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}coming out of the meditation retreat
+Dialogue: 0,0:14:15.93,0:14:17.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you've got a degree of concentration
+Dialogue: 0,0:14:18.10,0:14:20.24,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}meditating after the retreat becomes much
+Dialogue: 0,0:14:20.26,0:14:21.02,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}easier
+Dialogue: 0,0:14:21.64,0:14:23.78,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but if you're just doing a few minutes here
+Dialogue: 0,0:14:23.80,0:14:25.82,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and you're not having really enough dosage
+Dialogue: 0,0:14:25.84,0:14:28.64,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so to speak to really reset maybe the conditions
+Dialogue: 0,0:14:28.66,0:14:30.30,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}that you're starting off with
+Dialogue: 0,0:14:30.68,0:14:32.02,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so definitely that would be the first thing
+Dialogue: 0,0:14:32.04,0:14:34.72,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I would say is find a deep
+Dialogue: 0,0:14:34.74,0:14:36.58,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}have longer meditations
+Dialogue: 0,0:14:36.62,0:14:40.40,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}have an intense period of just meditating
+Dialogue: 0,0:14:40.50,0:14:42.88,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}put aside the mobile phone
+Dialogue: 0,0:14:42.90,0:14:44.96,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}digitally detox go on retreat
+Dialogue: 0,0:14:45.16,0:14:47.10,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and then you can start to experience what
+Dialogue: 0,0:14:47.12,0:14:48.26,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is all about
+Dialogue: 0,0:14:48.86,0:14:49.46,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}okay
+Dialogue: 0,0:14:49.76,0:14:50.50,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}amazing
+Dialogue: 0,0:14:50.56,0:14:52.04,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I hope you guys helped
+Dialogue: 0,0:14:52.14,0:14:55.66,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I hope you guys take a lot of information
+Dialogue: 0,0:14:55.68,0:14:57.04,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}because like I said
+Dialogue: 0,0:14:57.49,0:14:59.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the teachings from Lumpi River have helped
+Dialogue: 0,0:14:59.93,0:15:02.85,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}me a lot to go deeper into my meditation
+Dialogue: 0,0:15:03.25,0:15:06.49,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I feel that now I'm really enjoying meditation
+Dialogue: 0,0:15:06.57,0:15:08.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}but it's because of what he just said
+Dialogue: 0,0:15:08.25,0:15:10.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}like I've been just sitting for five hours
+Dialogue: 0,0:15:10.25,0:15:11.75,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}every day just meditating
+Dialogue: 0,0:15:11.77,0:15:14.07,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just observing this person always talking
+Dialogue: 0,0:15:14.09,0:15:15.91,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}inside of me and then just being patient
+Dialogue: 0,0:15:15.93,0:15:16.79,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}with myself
+Dialogue: 0,0:15:17.25,0:15:19.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just understanding that I'm not my thoughts
+Dialogue: 0,0:15:19.61,0:15:21.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and then just bringing my mind back
+Dialogue: 0,0:15:21.25,0:15:22.59,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}bringing my energy back
+Dialogue: 0,0:15:22.61,0:15:25.17,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and doing this multiple times
+Dialogue: 0,0:15:25.35,0:15:26.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}because people is like
+Dialogue: 0,0:15:26.49,0:15:27.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}they quit because they're like
+Dialogue: 0,0:15:27.73,0:15:29.23,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}oh no this is too much chaos
+Dialogue: 0,0:15:29.27,0:15:30.61,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}this is just too much for me
+Dialogue: 0,0:15:30.63,0:15:32.67,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}just be kind to yourself
+Dialogue: 0,0:15:32.99,0:15:35.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}the best thing you can do is have an attitude
+Dialogue: 0,0:15:35.03,0:15:35.89,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}of rest
+Dialogue: 0,0:15:36.07,0:15:37.71,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}have an attitude of gratitude
+Dialogue: 0,0:15:37.83,0:15:39.47,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}once you have an attitude of gratitude and
+Dialogue: 0,0:15:39.49,0:15:40.01,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}rest
+Dialogue: 0,0:15:40.03,0:15:42.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}you can just sit and observe these thoughts
+Dialogue: 0,0:15:42.45,0:15:44.13,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}become better at meditation
+Dialogue: 0,0:15:44.45,0:15:46.39,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}so if you want to learn more about meditation
+Dialogue: 0,0:15:46.43,0:15:49.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}I have all other videos on my youtube channel
+Dialogue: 0,0:15:50.07,0:15:51.41,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}and thanks for watching
+Dialogue: 0,0:15:52.05,0:15:53.43,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}thank you for having me
+Dialogue: 0,0:15:53.45,0:15:54.45,S,,0,0,0,,{\an5\pos(960,916)\fad(70,90)}thank you Lumpi River

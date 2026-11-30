@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,47,&H00E6FBFF,&H00E6FBFF,&H00000000,&H64000000,0,-1,0,0,100,100,0.2,0,1,0,3,5,0,0,0,1
+Style: H,YU-Helvetica,66,&H00F7F8FA,&H00F7F8FA,&H00000000,&H78000000,-1,0,0,0,100,100,-1.5,0,1,0,4,5,0,0,0,1
+Style: HY,BodoniH,80,&H0000E3FF,&H0000E3FF,&H00000000,&H78000000,-1,-1,0,0,100,100,-1,0,1,0,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:01.23,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I haven't felt that I
+Dialogue: 0,0:00:01.25,0:00:02.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}guess if you obey the rules
+Dialogue: 0,0:00:02.51,0:00:04.39,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}everything should be okay so
+Dialogue: 0,0:00:04.41,0:00:05.85,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that's pretty much it I didn't
+Dialogue: 0,0:00:05.87,0:00:07.31,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}feel any oppression I didn't
+Dialogue: 0,0:00:07.33,0:00:10.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}feel like the police was like
+Dialogue: 0,0:00:10.11,0:00:11.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}right next to me like I said
+Dialogue: 0,0:00:11.51,0:00:12.59,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}there is a lot of cameras
+Dialogue: 0,0:00:12.61,0:00:14.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}everywhere but I think that's
+Dialogue: 0,0:00:14.11,0:00:15.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}good because you kind of
+Dialogue: 0,0:00:15.39,0:00:17.79,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}feel {\c&H00E3FF&}safe{\c&HE6FBFF&} I know a lot of people
+Dialogue: 0,0:00:17.81,0:00:19.47,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}have problem problems with
+Dialogue: 0,0:00:19.49,0:00:21.81,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the privacy and all that but
+Dialogue: 0,0:00:21.83,0:00:23.73,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}like I said I feel safety and
+Dialogue: 0,0:00:23.75,0:00:25.15,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I think these people love this
+Dialogue: 0,0:00:25.17,0:00:26.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because they also feel {\c&H00E3FF&}safe{\c&HE6FBFF&}
+Dialogue: 0,0:00:26.62,0:00:27.98,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}So no issue with that
+Dialogue: 0,0:00:28.60,0:00:32.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}about prices has been okay
+Dialogue: 0,0:00:32.08,0:00:33.42,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I mean like their transportation is
+Dialogue: 0,0:00:33.44,0:00:34.72,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}pretty cheap food cheap
+Dialogue: 0,0:00:34.74,0:00:35.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}food in the street
+Dialogue: 0,0:00:37.12,0:00:38.16,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}Like I said, they still
+Dialogue: 0,0:00:38.18,0:00:39.46,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}have like a lot of Western
+Dialogue: 0,0:00:40.78,0:00:42.70,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}Restaurants I mainly eat steak
+Dialogue: 0,0:00:42.88,0:00:46.04,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}So for me I have been finding a steak
+Dialogue: 0,0:00:46.06,0:00:48.02,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I also love pork So for me
+Dialogue: 0,0:00:48.04,0:00:49.30,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}hasn't been that hard it
+Dialogue: 0,0:00:49.80,0:00:51.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you know eating I
+Dialogue: 0,0:00:51.90,0:00:53.40,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}haven't have trouble and
+Dialogue: 0,0:00:53.42,0:00:54.10,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you know everywhere
+Dialogue: 0,0:00:54.12,0:00:54.84,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}in the world they have
+Dialogue: 0,0:00:54.86,0:00:56.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}McDonald's so last
+Dialogue: 0,0:00:56.02,0:00:58.70,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}resort you get you go
+Dialogue: 0,0:00:58.72,0:00:59.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to McDonald's you get
+Dialogue: 0,0:00:59.50,0:01:00.44,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your Mickey d's and
+Dialogue: 0,0:01:01.00,0:01:02.36,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you should be okay as well

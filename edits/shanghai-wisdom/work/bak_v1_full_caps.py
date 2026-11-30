@@ -1,0 +1,100 @@
+"""Every-word captions for the body (approved sample style: Public Sans Italic, cream, yellow keywords, soft entrance).
+Words: the large-v3 word list of each raw clip, keeping exactly the words whose middle lies inside a kept segment,
+mapped onto the body timeline. Spelling follows what Dan means. Out: full/subs_body.json (events) for the assembler."""
+import json, re
+FPS = 30000 / 1001
+S = json.load(open("full/edl.json"))["segs"]
+TX = {}
+def raw(c):
+    if c not in TX: TX[c] = [w for sg in json.load(open(f"tx2/{c}.json")) for w in sg["w"]]
+    return TX[c]
+# words = a large-v3 pass over the finished cut voice, so captions match exactly what is heard
+words = [dict(w=w[2].strip(), s=max(w[0], 0.0), e=w[1]) for w in json.load(open("full/words_cut.json")) if w[2].strip()]
+# the transcript was made on an earlier cut (edl_tx.json): carry each word to the current cut through its raw source time
+OLD = json.load(open("full/edl_tx.json"))["segs"]
+def remap(t):
+    o = next((x for x in OLD if x["kind"] == "say" and x["t0"] <= t < x["t0"] + x["n"] / FPS), None)
+    if o is None: return None
+    r = o["a"] + (t - o["t0"])
+    nw = next((x for x in S if x["kind"] == "say" and x["clip"] == o["clip"] and x["a"] - .02 <= r <= x["b"] + .02), None)
+    return None if nw is None else nw["t0"] + (r - nw["a"])
+W2 = []
+for w in words:
+    m = remap((w["s"] + w["e"]) / 2)
+    if m is None: continue
+    h = (w["e"] - w["s"]) / 2; W2.append(dict(w=w["w"], s=max(m - h, 0), e=m + h))
+words = W2
+MUTE = [(x["t0"], x["t0"] + x["n"] / FPS) for x in S if x["kind"] == "mute"]
+words = [w for w in words if not any(a_ <= (w["s"] + w["e"]) / 2 <= b_ for a_, b_ in MUTE)]
+# merge Whisper's split tokens ("A" "-Maps", "u" ".s", "self" "-talk")
+out = []
+for w in words:
+    if out and (w["w"].startswith("-") or w["w"].startswith(".")) and len(w["w"]) > 1 and w["s"] - out[-1]["e"] < .3:
+        out[-1]["w"] += w["w"]; out[-1]["e"] = w["e"]; continue
+    out.append(w)
+words = [w for w in out if re.sub(r"[^a-z]", "", w["w"].lower()) not in {"uh", "um", "uhm"}]
+# meaning-level fixes on the running text (pattern over lowercase letters-only tokens -> replacement tokens)
+PH = [("chiang hai", "Shanghai"), ("ferry scary", "ferry"), ("side of the sea", "side of the city"), ("and if somebody works", "and the subway works"),
+      ("last resource", "last resort"), ("just see it and do nothing", "just sit and do nothing"), ("google maps", "Google Maps"), ("minute other", "minute"),
+      ("relationship relationship the", "relationship the"), ("crossing crossing", "crossing"), ("around around", "around"), ("they they just push", "they just push"),
+      ("you want garden", "Yuyuan Garden"), ("if no anything", "anything"), ("prices um about prices", "about prices"), ("prices about prices", "about prices"), ("check how date", "checkout date"), ("check update", "checkout date"), ("bonsai scene tunnel", "Bund Sightseeing Tunnel"), ("bund sightseeing tunnel", "Bund Sightseeing Tunnel"),
+      ("over eats", "Uber Eats"), ("over each", "Uber Eats"), ("uber eats", "Uber Eats"), ("get over", "get Uber"), ("in japan", "in China"), ("it's pitting", "spitting"), ("aren't on you", "are not you"),
+      ("yujuan garden", "Yuyuan Garden"), ("yuyun garden", "Yuyuan Garden"), ("yuyuan garden", "Yuyuan Garden"), ("pudong sightseeing tunnel", "Pudong Sightseeing Tunnel"), ("checkout day", "checkout date"), ("a maps", "Amap"), ("amaps", "Amap"), ("a-maps", "Amap"), ("mate one", "Meituan"),
+      ("last research", "last resort"), ("haven't feel", "haven't felt"), ("splitting", "spitting"), ("yuan garden", "Yuyuan Garden"), ("dd or uber", "DiDi or Uber"),
+      ("u.s", "U.S."), ("you see it and do nothing", "you sit and do nothing")]
+WORD = {"check-out": "checkout", "pudong": "Pudong", "budong": "Pudong", "budu": "Pudong", "chenghai": "Shanghai", "changhai": "Shanghai", "amaps": "Amap", "shanghai": "Shanghai", "china": "China", "chinese": "Chinese", "alipay": "Alipay", "didi": "DiDi", "uber": "Uber",
+        "wechat": "WeChat", "kfc": "KFC", "miami": "Miami", "dallas": "Dallas", "chongqing": "Chongqing", "grab": "Grab", "yuyuan": "Yuyuan", "google": "Google",
+        "mcdonald's": "McDonald's", "i": "I", "i'm": "I'm", "i've": "I've", "i'll": "I'll", "i'd": "I'd", "led": "LED", "us": None, "id": "ID", "amap": "Amap", "amaps": "Amap",
+        "ubers": "Ubers", "mickey": "Mickey", "american": "American", "british": "British", "french": "French", "gatorade": "Gatorade", "qr": "QR", "bund": "Bund"}
+def core(t): return re.sub(r"[^a-z0-9'.\-]", "", t.lower())
+for w in words:
+    c = core(w["w"]).strip(".")
+    if c in WORD and WORD[c]:
+        w["w"] = re.sub(r"[A-Za-z][A-Za-z'.\-]*", WORD[c], w["w"], count=1)
+i = 0; res = []
+while i < len(words):
+    hit = None
+    for pat, rep in PH:
+        n = len(pat.split()); seq = " ".join(core(x["w"]).strip(".,") for x in words[i:i + n])
+        if seq == pat: hit = (n, rep); break
+    if hit:
+        n, rep = hit; tail = re.sub(r"^[A-Za-z'\-.]+", "", words[i + n - 1]["w"]) if not rep.endswith(".") else ""
+        res.append(dict(w=rep + tail, s=words[i]["s"], e=words[i + n - 1]["e"])); i += n
+    else: res.append(words[i]); i += 1
+words = res
+for w in words:
+    if core(w["w"]) == "us" and w["w"].strip(".,?") == "US": w["w"] = w["w"]
+json.dump(words, open("full/words_body.json", "w"))
+YELLOW = {"checkout", "date", "present", "moment", "futuristic", "skyline", "free", "alive", "witchcraft", "reframe", "amap", "alipay", "tip", "split", "underwater",
+          "friend", "illusions", "meditate", "yuyuan", "future", "negatives", "safe", "eye-opener", "tunnel", "ancestors", "planet", "magical", "infrastructure"}
+sent = []; cur = []
+for w in words:
+    if cur and (w["s"] - cur[-1]["e"] > .35): sent.append(cur); cur = []
+    cur.append(w)
+    if re.search(r"[.?!]$", w["w"]): sent.append(cur); cur = []
+if cur: sent.append(cur)
+def L(ws): return len(" ".join(x["w"] for x in ws))
+def split(ws):
+    if L(ws) <= 38 or len(ws) < 4: return [ws]
+    best = None
+    for i in range(2, len(ws) - 1):
+        a, b = ws[:i], ws[i:]
+        cost = abs(L(a) - L(b)) - (12 if a[-1]["w"].endswith(",") else 0) + (40 if L(a) > 40 or L(b) > 40 else 0) + (25 if len(a) < 2 or len(b) < 2 else 0)
+        if best is None or cost < best[0]: best = (cost, i)
+    i = best[1]; return split(ws[:i]) + split(ws[i:])
+ph = [p for s_ in sent for p in split(s_)]
+ev = []
+for k, p in enumerate(ph):
+    s = p[0]["s"]; e = p[-1]["e"] + .12
+    if k + 1 < len(ph): e = min(e, ph[k + 1][0]["s"] - .02)
+    e = max(e, s + .3)
+    toks = []
+    for w in p:
+        t = w["w"].rstrip(",.?!") if w is p[-1] else w["w"]
+        c = re.sub(r"[^a-z\-]", "", t.lower())
+        toks.append("{\\c&H00E3FF&}" + t + "{\\c&HE6FBFF&}" if c in YELLOW else t)
+    line = " ".join(toks)
+    if (k == 0 or re.search(r"[.?!]$", ph[k - 1][-1]["w"])) and line[:1].isalpha(): line = line[0].upper() + line[1:]
+    ev.append(dict(s=round(s, 3), e=round(e, 3), text=line))
+json.dump(ev, open("full/subs_body.json", "w"), indent=0)
+print("caption lines", len(ev), "words", len(words))

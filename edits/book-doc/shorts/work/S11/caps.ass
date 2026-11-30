@@ -1,0 +1,105 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,YU-Helvetica,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,94,100,-5,0,1,0,0,8,0,0,0,1
+Style: Y,BodoniH,138,&H0000FCFC,&H0000FCFC,&H00000000,&H2E001C1E,-1,-1,0,0,100,112,-8,0,1,0,0,8,0,0,0,1
+Style: B,Bodoni 72,110,&H0000FCFC,&H0000FCFC,&H00000000,&H00000000,0,-1,0,0,100,108,-3,0,1,0,0,8,0,0,0,1
+Style: D,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.18,0:00:01.13,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Why can
+Dialogue: 2,0:00:00.18,0:00:01.13,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}we finally
+Dialogue: 2,0:00:01.15,0:00:02.72,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}get something
+Dialogue: 1,0:00:01.81,0:00:02.72,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}we desperately
+Dialogue: 2,0:00:01.81,0:00:02.72,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}we desperately
+Dialogue: 2,0:00:02.74,0:00:03.31,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}wanted…
+Dialogue: 2,0:00:03.33,0:00:05.35,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}and then
+Dialogue: 2,0:00:03.99,0:00:05.35,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}somehow end
+Dialogue: 2,0:00:05.37,0:00:06.37,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}up feeling like
+Dialogue: 2,0:00:06.39,0:00:08.41,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}something is
+Dialogue: 1,0:00:06.93,0:00:08.41,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}missing again?
+Dialogue: 2,0:00:06.93,0:00:08.41,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}missing again?
+Dialogue: 2,0:00:08.43,0:00:09.89,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}And even
+Dialogue: 2,0:00:08.75,0:00:09.89,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}more importantly…
+Dialogue: 2,0:00:09.91,0:00:11.81,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}if we
+Dialogue: 1,0:00:11.03,0:00:11.81,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}don't understand
+Dialogue: 2,0:00:11.03,0:00:11.81,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}don't understand
+Dialogue: 2,0:00:11.83,0:00:13.40,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)\t(1330,1570,\blur12\alpha&HFF&)}this pattern…
+Dialogue: 2,0:00:13.53,0:00:14.65,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}could we
+Dialogue: 2,0:00:13.87,0:00:14.65,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}spend our
+Dialogue: 2,0:00:14.67,0:00:15.83,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}entire lives
+Dialogue: 2,0:00:15.85,0:00:17.35,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}chasing something
+Dialogue: 1,0:00:16.67,0:00:17.35,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}that our
+Dialogue: 2,0:00:16.67,0:00:17.35,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}that our
+Dialogue: 2,0:00:17.37,0:00:18.61,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}minds are
+Dialogue: 2,0:00:17.99,0:00:18.61,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}simply going
+Dialogue: 2,0:00:18.63,0:00:19.69,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}to normalize
+Dialogue: 2,0:00:19.71,0:00:20.69,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(740,980,\blur12\alpha&HFF&)}anyway?
+Dialogue: 3,0:00:20.71,0:00:21.11,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Stay with me
+Dialogue: 4,0:00:20.71,0:00:21.67,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Stay with me
+Dialogue: 2,0:00:21.69,0:00:23.35,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Because once
+Dialogue: 1,0:00:22.75,0:00:23.35,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}you understand
+Dialogue: 2,0:00:22.75,0:00:23.35,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}you understand
+Dialogue: 2,0:00:23.37,0:00:24.39,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(780,1020,\blur12\alpha&HFF&)}this mechanism
+Dialogue: 0,0:00:24.41,0:00:25.85,D,,0,0,0,,{\an7\pos(162,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 756 0 l 756 80 l 0 80 {\p0}
+Dialogue: 2,0:00:24.41,0:00:25.85,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}you may
+Dialogue: 2,0:00:24.90,0:00:25.85,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}start looking
+Dialogue: 0,0:00:25.87,0:00:26.91,D,,0,0,0,,{\an7\pos(269,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 543 0 l 543 80 l 0 80 {\p0}
+Dialogue: 2,0:00:25.87,0:00:26.91,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}at your own life
+Dialogue: 0,0:00:26.93,0:00:27.83,D,,0,0,0,,{\an7\pos(120,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 840 0 l 840 150 l 0 150 {\p0}
+Dialogue: 3,0:00:26.93,0:00:27.33,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}very
+Dialogue: 4,0:00:26.93,0:00:27.83,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}very
+Dialogue: 3,0:00:27.01,0:00:27.41,B,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}differently
+Dialogue: 4,0:00:27.01,0:00:27.83,B,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}differently
+Dialogue: 5,0:00:27.85,0:00:28.35,D,,0,0,0,,{\an7\pos(308,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(308,0,308,1920)\t(0,260,\clip(308,0,772,1920))\t(280,480,\1a&HFF&)}m 0 0 l 464 0 l 464 94 l 0 94 {\p0}
+Dialogue: 6,0:00:27.85,0:00:28.80,D,,0,0,0,,{\an7\pos(308,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(304,0,304,1920)\t(0,260,\clip(304,0,776,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 444 0 l 464 0 l 464 3 l 444 3 m 461 0 l 464 0 l 464 20 l 461 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 444 91 l 464 91 l 464 94 l 444 94 m 461 74 l 464 74 l 464 94 l 461 94 {\p0}
+Dialogue: 2,0:00:27.85,0:00:29.32,W,,0,0,0,,{\an8\pos(540,1215)\clip(308,0,308,1920)\t(0,260,\clip(308,0,772,1920))\fad(90,0)}Hey, I'm Dan
+Dialogue: 2,0:00:29.34,0:00:30.07,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Mejía
+Dialogue: 2,0:00:30.09,0:00:31.01,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}And one of the
+Dialogue: 0,0:00:31.03,0:00:32.21,D,,0,0,0,,{\an7\pos(120,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 840 0 l 840 80 l 0 80 {\p0}
+Dialogue: 2,0:00:31.03,0:00:32.21,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}things that
+Dialogue: 1,0:00:31.47,0:00:32.21,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}fascinates me
+Dialogue: 2,0:00:31.47,0:00:32.21,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}fascinates me
+Dialogue: 0,0:00:32.23,0:00:34.13,D,,0,0,0,,{\an7\pos(120,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 840 0 l 840 80 l 0 80 {\p0}
+Dialogue: 2,0:00:32.23,0:00:34.13,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}most is
+Dialogue: 2,0:00:33.02,0:00:34.13,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}understanding how
+Dialogue: 2,0:00:34.15,0:00:35.79,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}the mind
+Dialogue: 1,0:00:34.69,0:00:35.79,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}creates our
+Dialogue: 2,0:00:34.69,0:00:35.79,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}creates our
+Dialogue: 2,0:00:35.81,0:00:36.73,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}experience of life
+Dialogue: 2,0:00:36.75,0:00:38.33,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}Why we suffer
+Dialogue: 2,0:00:38.35,0:00:40.19,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}Why we overthink
+Dialogue: 2,0:00:40.21,0:00:41.65,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Why we
+Dialogue: 2,0:00:40.91,0:00:41.65,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}can have
+Dialogue: 2,0:00:41.67,0:00:43.04,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}so much
+Dialogue: 1,0:00:42.29,0:00:43.04,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}and still
+Dialogue: 2,0:00:42.29,0:00:43.04,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}and still
+Dialogue: 2,0:00:43.06,0:00:44.16,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}feel dissatisfied
+Dialogue: 2,0:00:44.18,0:00:45.87,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}And why sometimes
+Dialogue: 2,0:00:45.89,0:00:47.05,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}the problem
+Dialogue: 2,0:00:47.07,0:00:48.40,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}isn't
+Dialogue: 2,0:00:47.27,0:00:48.40,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}necessarily what
+Dialogue: 5,0:00:48.42,0:00:48.92,D,,0,0,0,,{\an7\pos(341,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(341,0,341,1920)\t(0,260,\clip(341,0,739,1920))\t(280,480,\1a&HFF&)}m 0 0 l 399 0 l 399 94 l 0 94 {\p0}
+Dialogue: 6,0:00:48.42,0:00:49.29,D,,0,0,0,,{\an7\pos(341,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(337,0,337,1920)\t(0,260,\clip(337,0,743,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 379 0 l 399 0 l 399 3 l 379 3 m 396 0 l 399 0 l 399 20 l 396 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 379 91 l 399 91 l 399 94 l 379 94 m 396 74 l 399 74 l 399 94 l 396 94 {\p0}
+Dialogue: 2,0:00:48.42,0:00:49.29,W,,0,0,0,,{\an8\pos(540,1215)\clip(341,0,341,1920)\t(0,260,\clip(341,0,739,1920))\fad(90,0)}we have…
+Dialogue: 2,0:00:49.31,0:00:51.27,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}but what
+Dialogue: 1,0:00:50.28,0:00:51.27,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}our minds
+Dialogue: 2,0:00:50.28,0:00:51.27,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}our minds
+Dialogue: 2,0:00:51.29,0:00:53.26,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)\t(1730,1970,\blur12\alpha&HFF&)}have
+Dialogue: 3,0:00:51.51,0:00:51.91,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}stopped
+Dialogue: 4,0:00:51.51,0:00:53.26,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1510,1750,\blur12\alpha&HFF&)}stopped
+Dialogue: 3,0:00:51.59,0:00:51.99,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}noticing
+Dialogue: 4,0:00:51.59,0:00:53.26,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1510,1750,\blur12\alpha&HFF&)}noticing
+Dialogue: 2,0:00:53.28,0:00:54.57,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}Psychology has
+Dialogue: 2,0:00:54.07,0:00:54.57,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}a name
+Dialogue: 2,0:00:54.59,0:00:55.49,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}for part of what
+Dialogue: 2,0:00:55.51,0:00:55.99,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}I'm
+Dialogue: 2,0:00:56.01,0:00:56.07,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}describing
+Dialogue: 2,0:00:56.09,0:00:57.68,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}It's

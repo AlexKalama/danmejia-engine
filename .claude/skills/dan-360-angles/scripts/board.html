@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angle Board</title>
+<style>
+  :root { --bg:#0d0d0f; --panel:#17171b; --line:#2a2a31; --text:#ececf1; --mute:#9a9aa6; --yellow:#ffd21f; --red:#ff5a4f;
+          --full:#ffd21f; --wide:#59c1ff; --medium:#b98cff; --view:#3ddc97; --planet:#ff7ac8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 -apple-system, "Inter", system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(13,13,15,.96); border-bottom:1px solid var(--line); padding:10px 16px; }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:16px; margin:0 12px 0 0; letter-spacing:.04em; }
+  h1 b { color:var(--yellow); }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--yellow); }
+  button.primary { background:var(--yellow); color:#000; border-color:var(--yellow); font-weight:700; }
+  .stats { display:flex; gap:14px; margin-left:auto; color:var(--mute); font-size:13px; flex-wrap:wrap; }
+  .stats b { color:var(--text); }
+  .stage { display:grid; grid-template-columns: minmax(0, 1fr) 320px; gap:14px; padding:12px 16px 0; }
+  .player { position:relative; background:#000; border-radius:10px; overflow:hidden; aspect-ratio:16/9; max-height:52vh; margin:0 auto; width:100%; }
+  .player.v916 { aspect-ratio:9/16; width:auto; height:52vh; }
+  .player video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; }
+  .player video.on { opacity:1; }
+  .now { position:absolute; left:12px; bottom:12px; right:12px; display:flex; gap:8px; align-items:flex-end; pointer-events:none; }
+  .now .tag { background:var(--yellow); color:#000; font-weight:800; padding:3px 8px; border-radius:5px; }
+  .now .txt { background:rgba(0,0,0,.6); padding:4px 8px; border-radius:5px; max-width:70%; }
+  .side { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; overflow:auto; max-height:52vh; }
+  .side h3 { margin:0 0 6px; font-size:13px; color:var(--yellow); letter-spacing:.05em; }
+  .keys { color:var(--mute); font-size:12.5px; margin-bottom:10px; }
+  .keys kbd { background:#26262c; border:1px solid #3a3a42; border-radius:4px; padding:0 5px; color:var(--text); }
+  .legend div { margin:5px 0; font-size:12.5px; color:var(--mute); }
+  .legend b { color:var(--text); }
+  .timeline { display:flex; height:30px; margin:12px 16px 4px; border-radius:6px; overflow:hidden; border:1px solid var(--line); cursor:pointer; }
+  .timeline div { border-right:1px solid #000; font-size:10.5px; font-weight:700; color:#000; display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; }
+  .timeline div.playing { outline:3px solid #fff; outline-offset:-3px; }
+  .timeline div.cut { background:repeating-linear-gradient(45deg,#333,#333 4px,#222 4px,#222 8px)!important; color:var(--mute); }
+  main { padding:6px 16px 60px; }
+  .beat { display:grid; grid-template-columns: 230px 1fr; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .beat.playing { background:linear-gradient(90deg, rgba(255,210,31,.08), transparent 60%); }
+  .meta .id { font-weight:800; }
+  .meta .t { color:var(--mute); font-size:12px; }
+  .meta .say { margin:6px 0; }
+  .badge { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; border:1px solid var(--line); color:var(--mute); margin:2px 3px 0 0; }
+  .badge.look { color:var(--view); border-color:var(--view); } .badge.insight { color:var(--medium); border-color:var(--medium); }
+  .badge.opener { color:var(--planet); border-color:var(--planet); }
+  .tiles { display:flex; gap:10px; overflow-x:auto; padding-bottom:4px; }
+  .tile { flex:0 0 240px; background:var(--panel); border:2px solid var(--line); border-radius:9px; overflow:hidden; cursor:pointer; position:relative; transition:transform .12s; }
+  .tile:hover { transform:translateY(-2px); border-color:#555; }
+  .tile.pick { border-color:var(--yellow); box-shadow:0 0 0 2px rgba(255,210,31,.25); }
+  .tile .media { position:relative; aspect-ratio:16/9; background:#000; }
+  .v916 .tile { flex-basis:150px; } .v916 .tile .media { aspect-ratio:9/16; }
+  .tile img, .tile video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .tile video { opacity:0; } .tile:hover video { opacity:1; }
+  .tile .k { position:absolute; top:6px; left:6px; background:rgba(0,0,0,.7); border-radius:4px; padding:0 6px; font-weight:800; font-size:12px; }
+  .tile .star { position:absolute; top:6px; right:6px; color:var(--yellow); font-size:13px; text-shadow:0 0 4px #000; }
+  .tile .cap { padding:7px 9px; }
+  .tile .cap b { display:block; font-size:13px; }
+  .tile .cap span { color:var(--mute); font-size:11.5px; display:block; }
+  .cutbtn { margin-top:8px; font-size:12px; padding:4px 8px; }
+  .beat.isCut .tiles { opacity:.35; }
+  .toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#222; border:1px solid var(--yellow); padding:8px 14px; border-radius:8px; display:none; z-index:9; }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } .beat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>ANGLE <b>BOARD</b></h1>
+    <button class="primary" id="play">▶ Play cut</button>
+    <button id="stop">■ Stop</button>
+    <button id="rec" title="the suggested calm path: still, composed holds, one motivated move per ~20 s">✦ Calm (suggested)</button>
+    <button id="lively" title="for hooks and fast Shorts only: a moving angle on most beats">⚡ Livelier</button>
+    <button id="stitch" title="joins the previews with the continuous audio: cut_draft.mp4">⧉ Stitch draft</button>
+    <button id="hq" title="re-renders every chosen shot from the 5.7K sphere at 1080p: cut_hq.mp4">★ Render HQ</button>
+    <span id="job" style="color:var(--mute)"></span>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<div class="stage">
+  <div class="player" id="player">
+    <video id="va" playsinline preload="auto"></video>
+    <video id="vb" playsinline preload="auto"></video>
+    <div class="now"><span class="tag" id="nowTag">READY</span><span class="txt" id="nowTxt">Pick angles below, then ▶ Play cut. While it plays, press 1-5 to switch the angle of the beat on screen.</span></div>
+  </div>
+  <div class="side">
+    <h3>LIVE KEYS</h3>
+    <div class="keys"><kbd>Space</kbd> play / pause · <kbd>1</kbd>-<kbd>5</kbd> switch the playing beat's angle · <kbd>←</kbd><kbd>→</kbd> previous / next beat · <kbd>X</kbd> cut / keep the beat · <kbd>R</kbd> calm suggested · <kbd>L</kbd> livelier</div>
+    <h3>ANGLES</h3>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+<div class="timeline" id="timeline"></div>
+<main id="beats"></main>
+<div class="toast" id="toast"></div>
+<script>
+const COLORS = {FULL:'var(--full)', FULL2:'var(--full)', WIDE:'var(--wide)', MEDIUM:'var(--medium)', VIEW:'var(--view)', PLANET:'var(--planet)'};
+const SIZE = a => ({FULL:'FULL',FULL2:'FULL2',PUSH:'FULL',WIDE:'WIDE',PULL:'WIDE',HERO:'WIDE',THIRDS:'WIDE',SWING:'WIDE',MEDIUM:'MEDIUM',PLANET:'PLANET'})[a] || 'VIEW';
+let plan, choice = {}, playing = -1, front, back, saveTimer;
+const $ = id => document.getElementById(id);
+const toast = m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2200); };
+
+async function load() {
+  plan = await (await fetch('plan.json?' + Date.now())).json();
+  try { choice = await (await fetch('choices.json?' + Date.now())).json(); } catch (e) { choice = {}; }
+  plan.beats.forEach(b => { if (!choice[b.id]) choice[b.id] = b.recommended; });
+  if (plan.aspect === '9:16') { $('player').classList.add('v916'); document.body.classList.add('v916'); }
+  const seen = {};
+  plan.beats.forEach(b => b.variants.forEach(v => seen[v.angle] = v));
+  $('legend').innerHTML = Object.values(seen).map(v => `<div><b style="color:${COLORS[SIZE(v.angle)]}">${v.angle}</b> ${v.label}: ${v.why}. <i>${v.rule}</i></div>`).join('');
+  render(); stats();
+  front = $('va'); back = $('vb');
+}
+
+function render() {
+  $('beats').innerHTML = plan.beats.map((b, i) => `
+    <section class="beat ${choice[b.id] === 'CUT' ? 'isCut' : ''}" id="row${i}">
+      <div class="meta">
+        <div class="id">${b.id} <span class="t">clip ${b.clip} @ ${b.a.toFixed(1)}s · ${b.dur}s</span></div>
+        <div class="say">“${b.text}”</div>
+        ${b.cues.map(c => `<span class="badge ${c}">${c}</span>`).join('')}
+        ${b.poi ? `<div class="t" style="margin-top:4px">POI: ${b.poi.name}</div>` : ''}
+        <button class="cutbtn" onclick="toggleCut(${i})">${choice[b.id] === 'CUT' ? '↺ keep beat' : '✂ cut beat'}</button>
+      </div>
+      <div class="tiles">${b.variants.map((v, k) => `
+        <div class="tile ${choice[b.id] === v.angle ? 'pick' : ''}" onclick="pick(${i}, '${v.angle}')" ondblclick="playFrom(${i})"
+             onmouseenter="this.querySelector('video').play()" onmouseleave="const x=this.querySelector('video'); x.pause(); x.currentTime=0">
+          <div class="media"><img src="${v.poster}" loading="lazy"><video src="${v.file}" muted loop playsinline preload="none"></video>
+            <span class="k">${k + 1}</span>${b.recommended === v.angle ? '<span class="star">★ suggested</span>' : ''}</div>
+          <div class="cap"><b style="color:${COLORS[SIZE(v.angle)]}">${v.angle} · ${v.label}</b><span>${v.why}</span></div>
+        </div>`).join('')}</div>
+    </section>`).join('');
+  timeline();
+}
+
+function timeline() {
+  const tot = plan.beats.reduce((s, b) => s + b.dur, 0);
+  $('timeline').innerHTML = plan.beats.map((b, i) => {
+    const a = choice[b.id]; const cut = a === 'CUT';
+    return `<div class="${cut ? 'cut' : ''} ${i === playing ? 'playing' : ''}" style="width:${100 * b.dur / tot}%;background:${cut ? '' : COLORS[SIZE(a)]}" onclick="playFrom(${i})" title="${b.id} ${a}: ${b.text}">${a}</div>`;
+  }).join('');
+}
+
+function pick(i, angle, live) {
+  const b = plan.beats[i]; choice[b.id] = angle;
+  const row = $('row' + i); row.classList.toggle('isCut', angle === 'CUT');
+  row.querySelectorAll('.tile').forEach((t, k) => t.classList.toggle('pick', b.variants[k].angle === angle));
+  timeline(); persist();
+  if (i === playing && angle !== 'CUT') swapLive(i);
+}
+function toggleCut(i) { const b = plan.beats[i]; pick(i, choice[b.id] === 'CUT' ? b.recommended : 'CUT'); render(); }
+function fileOf(i) { const b = plan.beats[i]; const v = b.variants.find(v => v.angle === choice[b.id]) || b.variants[0]; return v.file; }
+function nextKept(i) { for (let j = i; j < plan.beats.length; j++) if (choice[plan.beats[j].id] !== 'CUT') return j; return -1; }
+
+// ---- gapless-ish playback with two video elements; live swap keeps the time position
+function show(i) {
+  playing = i; const b = plan.beats[i];
+  $('nowTag').textContent = `${b.id} · ${choice[b.id]}`; $('nowTxt').textContent = b.text;
+  document.querySelectorAll('.beat').forEach((r, k) => r.classList.toggle('playing', k === i));
+  timeline(); $('row' + i).scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+function preload(i) { const j = nextKept(i); if (j >= 0) { back.src = fileOf(j); back.load(); back.dataset.beat = j; } else back.dataset.beat = -1; }
+function startAt(i) {
+  i = nextKept(i); if (i < 0) return stop();
+  front.src = fileOf(i); front.dataset.beat = i; front.currentTime = 0; front.classList.add('on'); back.classList.remove('on');
+  front.onended = advance; front.play(); show(i); preload(i + 1);
+}
+function advance() {
+  const j = +back.dataset.beat; if (j < 0 || isNaN(j)) return stop();
+  [front, back] = [back, front];
+  front.classList.add('on'); back.classList.remove('on'); back.pause();
+  front.onended = advance; back.onended = null; front.currentTime = 0; front.play(); show(j); preload(j + 1);
+}
+function swapLive(i) {
+  const t = front.currentTime, wasPaused = front.paused; front.src = fileOf(i); front.currentTime = t;
+  front.onloadeddata = () => { front.currentTime = t; if (!wasPaused) front.play(); front.onloadeddata = null; };
+  $('nowTag').textContent = `${plan.beats[i].id} · ${choice[plan.beats[i].id]}`; preload(i + 1);
+}
+function playFrom(i) { startAt(i); }
+function stop() { front.pause(); back.pause(); front.classList.remove('on'); playing = -1; timeline(); document.querySelectorAll('.beat').forEach(r => r.classList.remove('playing')); $('nowTag').textContent = 'STOPPED'; }
+
+// ---- presets
+function recommended() { plan.beats.forEach(b => choice[b.id] = b.recommended); render(); persist(); toast('Calm suggested path restored'); }
+function livelier() {
+  let prev = null;
+  plan.beats.forEach(b => {
+    if (choice[b.id] === 'CUT') return;
+    const opts = b.variants.map(v => v.angle).filter(a => !prev || (SIZE(a) !== SIZE(prev) && !(SIZE(prev) === 'VIEW' && SIZE(a) === 'VIEW')));
+    const moving = opts.filter(a => ['SWING','WHIP','PUSH','PULL','PLANET','LOOK','HERO'].includes(a));
+    const pool = moving.length ? moving : (opts.length ? opts : b.variants.map(v => v.angle));
+    choice[b.id] = pool[Math.floor(Math.random() * pool.length)]; prev = choice[b.id];
+  });
+  render(); persist(); toast('Livelier mix: moving angles, no repeats, never two views in a row');
+}
+
+// ---- save + stats + stitch
+function persist() { clearTimeout(saveTimer); saveTimer = setTimeout(async () => {
+  const r = await fetch('api/choices', {method: 'POST', body: JSON.stringify(choice)}); const d = await r.json(); showStats(d.stats);
+}, 250); }
+async function stats() { const r = await fetch('api/choices', {method: 'POST', body: JSON.stringify(choice)}); showStats((await r.json()).stats); }
+function showStats(s) { if (!s) return;
+  const calm = (plan.style || 'calm') === 'calm', cpm = s.angle_changes_per_min, hot = calm ? cpm > 9 : cpm > 16;
+  $('stats').innerHTML = `<span style="color:var(--yellow)"><b>${calm ? 'CALM' : 'LIVELY'}</b> target ${calm ? '4-9' : '10-16'} changes/min</span><span><b>${s.seconds}s</b> cut</span><span><b>${s.shots}</b> shots</span><span style="color:${hot ? 'var(--red)' : 'var(--mute)'}"><b>${cpm}</b> angle changes/min${hot ? ' (busy)' : ''}</span><span>avg <b>${s.avg_shot_s}s</b></span><span>longest <b>${s.longest_shot_s}s</b></span><span>Dan full-body <b>${Math.round(100 * s.full_share)}%</b></span><span style="color:${s.same_size_splices ? 'var(--red)' : 'var(--mute)'}"><b>${s.same_size_splices}</b> same-size splices</span>`; }
+async function stitch(hq) {
+  const r = await fetch('api/stitch' + (hq ? '?hq' : ''), {method: 'POST'}); const d = await r.json();
+  if (!d.ok) return toast(d.error || 'busy');
+  $('job').textContent = hq ? 'rendering HQ…' : 'stitching…'; poll();
+}
+async function poll() {
+  const s = await (await fetch('api/status')).json();
+  if (s.state === 'running') { setTimeout(poll, 1000); return; }
+  if (s.state === 'done') { const f = s.mode === 'hq' ? 'cut_hq.mp4' : 'cut_draft.mp4'; $('job').innerHTML = `✔ <a style="color:var(--yellow)" href="${f}?${Date.now()}" target="_blank">${f}</a>`; toast(f + ' ready'); }
+  else { $('job').textContent = '✖ ' + (s.log || '').slice(-200); }
+}
+
+$('play').onclick = () => startAt(playing >= 0 ? playing : 0);
+$('stop').onclick = stop; $('rec').onclick = recommended; $('lively').onclick = livelier;
+$('stitch').onclick = () => stitch(false); $('hq').onclick = () => stitch(true);
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); if (playing < 0) startAt(0); else front.paused ? front.play() : front.pause(); }
+  else if (/^[1-9]$/.test(e.key)) { const i = playing >= 0 ? playing : 0; const v = plan.beats[i].variants[+e.key - 1]; if (v) { pick(i, v.angle, true); toast(`${plan.beats[i].id} → ${v.angle}`); } }
+  else if (e.key === 'ArrowRight') startAt(Math.min(plan.beats.length - 1, (playing < 0 ? -1 : playing) + 1));
+  else if (e.key === 'ArrowLeft') startAt(Math.max(0, playing - 1));
+  else if (e.key === 'x' || e.key === 'X') { if (playing >= 0) toggleCut(playing); }
+  else if (e.key === 'r' || e.key === 'R') recommended();
+  else if (e.key === 'l' || e.key === 'L') livelier();
+});
+load();
+</script>
+</body>
+</html>

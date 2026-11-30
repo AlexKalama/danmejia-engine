@@ -1,0 +1,38 @@
+import { ActionError, approve, reject, requestFix, retryPublish, undo } from '@/lib/pieces';
+import type { ApproveBody, UndoToken } from '@/lib/types';
+
+export const dynamic = 'force-dynamic';
+const UUID = /^[0-9a-f-]{36}$/i;
+
+// POST /api/pieces/<id>  body: {action:'approve', ...ApproveBody} | {action:'reject', reason} |
+//                              {action:'fix', note} | {action:'undo', token} | {action:'retry'}
+export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
+  if (!UUID.test(id)) return Response.json({ error: 'bad id' }, { status: 400 });
+  const body = (await req.json().catch(() => ({}))) as { action?: string } & Record<string, unknown>;
+  try {
+    switch (body.action) {
+      case 'approve':
+        return Response.json({ ok: true, undo: await approve(id, body as unknown as ApproveBody) });
+      case 'reject':
+        return Response.json({ ok: true, undo: await reject(id, String(body.reason || '')) });
+      case 'fix':
+        return Response.json({ ok: true, undo: await requestFix(id, String(body.note || '')) });
+      case 'undo': {
+        const t = body.token as UndoToken;
+        if (!t || t.piece_id !== id) return Response.json({ error: 'bad undo token' }, { status: 400 });
+        await undo(t);
+        return Response.json({ ok: true });
+      }
+      case 'retry':
+        await retryPublish(id);
+        return Response.json({ ok: true });
+      default:
+        return Response.json({ error: 'unknown action' }, { status: 400 });
+    }
+  } catch (e) {
+    if (e instanceof ActionError) return Response.json({ error: e.message }, { status: e.status });
+    console.error('[action]', e);
+    return Response.json({ error: 'server error' }, { status: 500 });
+  }
+}

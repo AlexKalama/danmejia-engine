@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Dan text overlay</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+/* Dan Mejia text system v3 (monk / civilian). Every number: library/TEXT_BLUEPRINT.md, canvas 1080x1920 */
+@font-face { font-family: "YU Helvetica"; src: url("fonts/YUHelveticaBold.ttf"); font-weight: 700; }
+@font-face { font-family: "BodoniH"; src: url("fonts/BodoniHBoldItalic.ttf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSansItalic.otf"); font-weight: 400; font-style: italic; }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+.clip { position: absolute; inset: 0; }
+.w, .ch, .in { display: inline-block; }
+
+/* ---------- MONK ---------- */
+/* rail: Public Sans Italic 42 px, +0.02em, box 62% wide, line pitch 55 px, first baseline 80.1% (na3UVU-ZgKM 5.5 s) */
+.rail { position: absolute; left: 19%; right: 19%; top: 77.9%; text-align: center;
+  font-family: "Public Sans"; font-style: italic; font-weight: 400; font-size: 42px; line-height: 55px; letter-spacing: 0.02em;
+  color: #FFFBE6; text-shadow: 0 0 1.5px rgba(0,0,0,.9), 1px 2px 3px rgba(0,0,0,.8), 0 0 8px rgba(0,0,0,.35); }
+/* hook: YU-Helvetica Bold caps 60 px, -0.085em, pitch 68 px, top line cap at 23.5% (na3UVU-ZgKM 1.5 s) */
+.hook { position: absolute; left: 12.5%; right: 12.5%; top: 22.6%; text-align: center;
+  font-family: "YU Helvetica"; font-weight: 700; font-size: 60px; line-height: 68px; letter-spacing: -0.085em; text-transform: uppercase;
+  color: #FFFFFF; text-shadow: 2px 2px 0 rgba(0,0,0,.85), 4px 5px 2px rgba(0,0,0,.6); }
+.hook .y { color: #FCFC00; }
+/* big caps word: YU-Helvetica 150 px, -0.05em, behind the head in the upper band (21%), like SUFFERING / THE WILL */
+.big { position: absolute; left: 0; right: 0; top: 21%; transform: translateY(-50%); text-align: center;
+  font-family: "YU Helvetica"; font-weight: 700; font-size: 150px; line-height: 1; letter-spacing: -0.05em;
+  color: #FFFFFF; text-shadow: 0 0 18px rgba(255,255,255,.3), 6px 8px 8px rgba(0,0,0,.45); }
+.big.front { top: 58%; }
+.big .bigw { display: inline-block; transform-origin: 50% 60%; }
+.big .ch { display: inline-block; }
+
+/* ---------- CIVILIAN ---------- */
+/* phrase block centred at ~57% (UPZy2sPH9Vo median 57%); YU-Helvetica -0.11em, sizes 64-150 px */
+.ph { position: absolute; left: 7%; right: 7%; top: 57%; transform: translateY(-50%); text-align: center; }
+.ln { display: block; font-family: "YU Helvetica"; font-weight: 700; letter-spacing: -0.11em; line-height: 0.86;
+  color: #FFFFFF; text-shadow: 3px 3px 0 rgba(0,0,0,.55), 7px 8px 4px rgba(0,0,0,.45); white-space: nowrap; }
+.ln .w { margin: 0 0.07em; }
+.ln .y { color: #FCFC00; }
+.ln.lead { letter-spacing: -0.09em; }
+.ln.bod { font-family: "BodoniH"; font-style: italic; font-weight: 700; letter-spacing: -0.08em; line-height: 0.95; color: #FCFC00;
+  text-shadow: 3px 3px 0 rgba(0,0,0,.55), 7px 8px 4px rgba(0,0,0,.45); padding-right: 0.08em; }
+.mask { overflow: hidden; padding: 0.06em 0.04em 0.16em; margin: -0.06em -0.04em -0.16em; vertical-align: bottom; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR}}">
+{{CLIPS}}
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+{{TWEENS}}
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

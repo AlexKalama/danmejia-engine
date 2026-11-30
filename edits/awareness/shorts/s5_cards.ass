@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: K,BodoniH,150,&H0000FCFC&,&H0000FCFC&,&H00000000,&H00001C1C,0,1,0,0,100,100,-8,0,1,0,6,5,0,0,0,1
+Style: Y,YU-Helvetica,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,-8,0,1,0,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:24.08,0:00:26.80,Y,,0,0,0,,{\an5\pos(540,1130)\fs100\blur8\alpha&HFF&\fscx94\fscy94\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}May you be
+Dialogue: 1,0:00:24.18,0:00:26.80,K,,0,0,0,,{\an5\pos(540,1270)\fs170\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Well
+Dialogue: 1,0:00:26.84,0:00:29.30,Y,,0,0,0,,{\an5\pos(540,1130)\fs100\blur8\alpha&HFF&\fscx94\fscy94\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}May you be
+Dialogue: 1,0:00:26.94,0:00:29.30,K,,0,0,0,,{\an5\pos(540,1270)\fs170\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Happy
+Dialogue: 1,0:00:29.34,0:00:32.74,Y,,0,0,0,,{\an5\pos(540,1130)\fs100\blur8\alpha&HFF&\fscx94\fscy94\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}May you be
+Dialogue: 1,0:00:29.44,0:00:32.74,K,,0,0,0,,{\an5\pos(540,1270)\fs170\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}At peace

@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,56,&H00E6FBFF,&H00E6FBFF,&H00000000,&H50000000,0,-1,0,0,100,100,1,0,1,0.8,2.8,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.06,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}when you get to\Nthese higher stages
+Dialogue: 0,0:00:02.08,0:00:05.30,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that's one of the\Nmost notable things is
+Dialogue: 0,0:00:05.32,0:00:07.67,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you have this feeling\Nthat you just want
+Dialogue: 0,0:00:07.69,0:00:09.51,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to continue to meditate
+Dialogue: 0,0:00:09.94,0:00:10.80,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}at the end of\Nthe meditation
+Dialogue: 0,0:00:10.82,0:00:11.82,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you want to keep going
+Dialogue: 0,0:00:11.98,0:00:14.56,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and you're really\Nmotivated to keep meditating
+Dialogue: 0,0:00:14.58,0:00:17.69,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}like later that day\Nyour motivation just
+Dialogue: 0,0:00:17.71,0:00:19.73,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}massively jumps\Nup to meditate
+Dialogue: 0,0:00:20.19,0:00:22.77,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because once you\Nstart touching on the
+Dialogue: 0,0:00:22.79,0:00:25.21,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}inner {\c&H00E3FF&}bliss{\c&HE6FBFF&} and\N{\c&H00E3FF&}joy{\c&HE6FBFF&} of meditation
+Dialogue: 0,0:00:25.70,0:00:27.90,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}honestly everything\Nelse fades away in
+Dialogue: 0,0:00:27.92,0:00:28.68,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}comparison
+Dialogue: 0,0:00:29.02,0:00:30.38,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}whatever drug out there
+Dialogue: 0,0:00:30.40,0:00:31.62,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}whatever other\Nexperience out there
+Dialogue: 0,0:00:31.64,0:00:33.22,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it does not compare
+Dialogue: 0,0:00:33.84,0:00:35.66,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and this is just\Nthe early stages
+Dialogue: 0,0:00:35.68,0:00:37.50,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and there's many stages\Nbeyond what we've
+Dialogue: 0,0:00:37.52,0:00:38.46,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}just been talking about
+Dialogue: 0,0:00:39.26,0:00:41.02,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the Buddha said that\N{\c&H00E3FF&}nirvana{\c&HE6FBFF&} is the most
+Dialogue: 0,0:00:41.04,0:00:43.92,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}supreme {\c&H00E3FF&}bliss{\c&HE6FBFF&} or\Nsupreme {\c&H00E3FF&}happiness{\c&HE6FBFF&}
+Dialogue: 0,0:00:44.72,0:00:47.10,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that there's nothing\Nelse that can compare
+Dialogue: 0,0:00:47.12,0:00:49.18,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and so suddenly this\Nbecomes a reorientation
+Dialogue: 0,0:00:49.20,0:00:50.07,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}of your life
+Dialogue: 0,0:00:50.72,0:00:53.32,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but this is normally\Nonly for the monks
+Dialogue: 0,0:00:53.34,0:00:55.78,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}or what causes people\Nto become monks
+Dialogue: 0,0:00:55.96,0:00:57.80,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}certainly when I was\Non my first meditation
+Dialogue: 0,0:00:57.82,0:00:58.46,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}retreat{\c&HE6FBFF&}
+Dialogue: 0,0:00:58.78,0:01:00.32,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I was doing mindfulness\Nof breathing when
+Dialogue: 0,0:01:00.34,0:01:01.74,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I first came to Thailand
+Dialogue: 0,0:01:02.60,0:01:03.87,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and when I started\Nto taste this
+Dialogue: 0,0:01:03.89,0:01:05.25,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I was like I don't\Nwant to do anything
+Dialogue: 0,0:01:05.27,0:01:05.59,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}else
+Dialogue: 0,0:01:05.61,0:01:07.31,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I just want to\Nmeditate all day long
+Dialogue: 0,0:01:08.07,0:01:11.15,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and so that began my\Nprocess on this path
+Dialogue: 0,0:01:11.17,0:01:12.30,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}towards becoming a monk
+Dialogue: 0,0:01:12.32,0:01:14.10,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so it's very very\Npowerful once you start
+Dialogue: 0,0:01:14.12,0:01:15.27,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}accessing these states
+Dialogue: 0,0:01:15.53,0:01:17.42,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so if you want to learn\Nmore about meditation
+Dialogue: 0,0:01:17.48,0:01:20.48,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I have all other videos\Non my YouTube channel
+Dialogue: 0,0:01:20.86,0:01:22.13,S,,0,0,0,,{\an8\pos(540,1478)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and thanks for watching

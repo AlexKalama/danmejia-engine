@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: K,BodoniH,150,&H0000FCFC&,&H0000FCFC&,&H00000000,&H00001C1C,0,1,0,0,100,100,-8,0,1,0,6,5,0,0,0,1
+Style: Y,YU-Helvetica,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,-8,0,1,0,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:02:01.04,0:02:02.50,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Breathe in
+Dialogue: 1,0:02:02.60,0:02:06.03,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Hold
+Dialogue: 1,0:02:06.08,0:02:09.21,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Breathe out
+Dialogue: 1,0:02:11.12,0:02:14.50,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Breathe in
+Dialogue: 1,0:02:14.55,0:02:20.00,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Hold
+Dialogue: 1,0:02:20.05,0:02:26.85,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Breathe out
+Dialogue: 1,0:02:30.55,0:02:33.02,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Breathe in
+Dialogue: 1,0:02:33.07,0:02:37.66,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Hold
+Dialogue: 1,0:02:37.71,0:02:46.15,K,,0,0,0,,{\an5\pos(960,700)\fs150\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Breathe out
+Dialogue: 1,0:13:41.66,0:13:44.38,Y,,0,0,0,,{\an5\pos(960,700)\blur8\alpha&HFF&\fscx94\fscy94\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}May you be
+Dialogue: 1,0:13:41.76,0:13:44.38,K,,0,0,0,,{\an5\pos(960,828)\fs176\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Well
+Dialogue: 1,0:13:44.42,0:13:46.88,Y,,0,0,0,,{\an5\pos(960,700)\blur8\alpha&HFF&\fscx94\fscy94\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}May you be
+Dialogue: 1,0:13:44.52,0:13:46.88,K,,0,0,0,,{\an5\pos(960,828)\fs176\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}Happy
+Dialogue: 1,0:13:46.92,0:13:50.32,Y,,0,0,0,,{\an5\pos(960,700)\blur8\alpha&HFF&\fscx94\fscy94\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}May you be
+Dialogue: 1,0:13:47.02,0:13:50.32,K,,0,0,0,,{\an5\pos(960,828)\fs176\blur8\alpha&HFF&\fscx92\fscy92\t(0,130,\blur0\alpha&H00&\fscx100\fscy100)\fad(0,120)}At peace

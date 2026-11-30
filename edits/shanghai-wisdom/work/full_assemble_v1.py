@@ -1,0 +1,132 @@
+"""Final assembly, 4K 29.97: hook (dynamic words, sunset flashes) | welcome (muted) | title | body (grade, graphics, captions,
+vignette, grain; rendered in chunks cut where nothing is on screen) | THANKS FOR WATCHING 2, then the mix.
+usage: full_assemble.py [hook|welcome|title|body|end|join|all]"""
+import json, os, subprocess, sys, re
+import numpy as np
+FF = "/Users/aktorking/.local/bin/ffmpeg"; FP = "/Users/aktorking/.local/bin/ffprobe"; FPS = 30000 / 1001
+FD = "/Users/aktorking/Downloads/danmejia-engine/library/fonts"
+ESS = "/Users/aktorking/Documents/DAN FREE MIND HUB/DAN ESSENTIALS/"; TEX = "/Users/aktorking/Downloads/danmejia-engine/edits/lumpi-river/mg/tex/"
+A = "full/asm/"; os.makedirs(A, exist_ok=True)
+STAGE = sys.argv[1] if len(sys.argv) > 1 else "all"
+TLN = json.load(open("full/timeline.json")); NH, NW, NT, NB, NE = TLN["NH"], TLN["NW"], TLN["NT"], TLN["NB"], TLN["NE"]
+ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-profile:v", "high", "-level:v", "5.1", "-pix_fmt", "yuv420p", "-r", "30000/1001",
+       "-g", "60", "-bf", "3", "-refs", "4", "-rc-lookahead", "20", "-maxrate", "60M", "-bufsize", "120M", "-video_track_timescale", "30000", "-an"]
+GRADE = "eq=contrast=1.05:saturation=1.08:gamma=0.985,colorbalance=rh=0.015:bh=-0.015:rm=0.01:bm=-0.01,unsharp=5:5:0.35:5:5:0"
+FILM = "vignette=angle=0.32,noise=alls=4:allf=t"
+def run(*a): subprocess.run([FF, "-v", "error", "-y", *map(str, a)], check=True)
+def frames(p): return int(subprocess.run([FP, "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", p], capture_output=True, text=True).stdout.strip())
+HDR = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 2", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
+       "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+       "Style: S,Public Sans,47,&H00E6FBFF,&H00E6FBFF,&H00000000,&H64000000,0,-1,0,0,100,100,0.2,0,1,0,3,5,0,0,0,1",
+       "Style: H,YU-Helvetica,66,&H00F7F8FA,&H00F7F8FA,&H00000000,&H78000000,-1,0,0,0,100,100,-1.5,0,1,0,4,5,0,0,0,1",
+       "Style: HY,BodoniH,80,&H0000E3FF,&H0000E3FF,&H00000000,&H78000000,-1,-1,0,0,100,100,-1,0,1,0,4,5,0,0,0,1", "", "[Events]",
+       "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+def ts(t): t = max(t, 0); h = int(t // 3600); m = int(t % 3600 // 60); return f"{h}:{m:02d}:{t % 60:05.2f}"
+
+# ------------------------------------------------------------------ hook
+if STAGE in ("hook", "all"):
+    HK = json.load(open("full/hook.json")); HW = json.load(open("full/hook_words.json"))
+    open(A + "hook_list.txt", "w").write("".join(f"file '{os.path.abspath(s['file_out'])}'\n" for s in HK["shots"]))
+    run("-f", "concat", "-safe", "0", "-i", A + "hook_list.txt", "-c", "copy", A + "hook_base.mp4")
+    ev = []
+    for p in HW:                       # each word appears as spoken; positions are fixed, so the line never reflows
+        s0 = p["words"][0]["s"]; parts = []
+        for w in p["words"]:
+            dt = int(round((w["s"] - s0) * 1000))
+            tag = "{\\fnBodoniH\\i1\\b1\\fs88\\c&H00E3FF&}" if w["emph"] else "{\\fnYU-Helvetica\\i0\\b1\\fs68\\c&HFAF8F7&}"
+            parts.append(tag + "{\\alpha&HFF&\\blur8\\t(" + str(dt) + "," + str(dt + 140) + ",\\alpha&H00&\\blur0)}" + w["w"])
+        ev.append(f"Dialogue: 0,{ts(s0 - .03)},{ts(p['e'])},H,,0,0,0,,{{\\an5\\pos(960,800)\\q2\\fad(0,90)}}" + " ".join(parts))
+    open(A + "hook.ass", "w").write("\n".join(HDR + ev) + "\n")
+    flashes = HK["flashes"]
+    fc = f"[0:v]{GRADE}[g]"; inputs = ["-i", A + "hook_base.mp4"]; ii = 1; last = "g"
+    for k, t in enumerate(flashes):
+        inputs += ["-loop", "1", "-framerate", "30000/1001", "-t", "0.36", "-i", TEX + "sunset.png"]
+        fc += f";[{ii}:v]format=rgba,scale=3840:2160,fade=t=in:st=0:d=0.08:alpha=1,fade=t=out:st=0.1:d=0.25:alpha=1,setpts=PTS-STARTPTS+{t - .08:.3f}/TB[f{k}];[{last}][f{k}]overlay=0:0:eof_action=pass[h{k}]"
+        last = f"h{k}"; ii += 1
+    fc += f";[{last}]ass={A}hook.ass:fontsdir={FD},{FILM},fade=t=out:st={NH / FPS - .12:.3f}:d=0.12:color=white,format=yuv420p[v]"
+    run(*inputs, "-filter_complex", fc, "-map", "[v]", "-frames:v", NH, *ENC, A + "hook.mp4")
+    print("hook", frames(A + "hook.mp4"), "/", NH)
+
+# ------------------------------------------------------------------ welcome (muted) and end screen
+if STAGE in ("welcome", "all"):
+    run("-i", ESS + "DAN FREE MIND OUTSIDE WALK INTRO.mp4", "-loop", "1", "-t", "0.32", "-i", TEX + "sunset.png", "-filter_complex",
+        "[0:v]fps=30000/1001,scale=3840:2160:flags=lanczos,setsar=1,format=yuv420p[a];[1:v]format=rgba,scale=3840:2160,fade=t=out:st=0:d=0.3:alpha=1[s];[a][s]overlay=0:0:eof_action=pass,format=yuv420p[v]",
+        "-map", "[v]", "-frames:v", NW, *ENC, A + "welcome.mp4")
+    print("welcome", frames(A + "welcome.mp4"), "/", NW)
+if STAGE in ("end", "all"):
+    run("-i", ESS + "THANKS FOR WATCHING 2.mp4", "-vf", "fps=30000/1001,scale=3840:2160:flags=lanczos,setsar=1,fade=t=in:st=0:d=0.3:color=white,format=yuv420p",
+        "-frames:v", NE, *ENC, A + "end.mp4")
+    print("end", frames(A + "end.mp4"), "/", NE)
+
+# ------------------------------------------------------------------ title card
+if STAGE in ("title", "all"):
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    W_, H_ = 3840, 2160; img = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    def archivo(sz):
+        f = ImageFont.truetype(FD + "/Archivo.ttf", sz); f.set_variation_by_axes([900, 125]); return f
+    bod = ImageFont.truetype(FD + "/BodoniHBoldItalic.ttf", 130); f = archivo(300)
+    for t, y, font_, fill in (("everything has a", 560, bod, (250, 246, 235, 255)), ("CHECKOUT", 760, f, (255, 227, 0, 255)), ("DATE", 1110, f, (255, 227, 0, 255)),
+                              ("my last day in China", 1480, ImageFont.truetype(FD + "/BodoniHBoldItalic.ttf", 110), (250, 246, 235, 255))):
+        b = d.textbbox((0, 0), t, font=font_); d.text(((W_ - (b[2] - b[0])) / 2 - b[0], y - b[1]), t, font=font_, fill=fill)
+    sh = img.split()[3].filter(ImageFilter.GaussianBlur(30)).point(lambda v: v * .6); base = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); base.putalpha(sh)
+    dim = Image.new("RGBA", (W_, H_), (0, 0, 0, 70)); dim.alpha_composite(base); dim.alpha_composite(img); dim.save(A + "title.png")
+    M = {m["key"]: m for m in json.load(open("../broll/manifest.json"))}
+    run("-ss", "13.5", "-i", M["bund_morning_aerial_a"]["file"], "-loop", "1", "-framerate", "30000/1001", "-i", A + "title.png", "-filter_complex",
+        f"[0:v]fps=30000/1001,scale=3840:2160:flags=lanczos,setsar=1,{GRADE}[b];[1:v]format=rgba,fade=t=in:st=0.15:d=0.35:alpha=1[t];[b][t]overlay=0:0:shortest=1,{FILM},fade=t=in:st=0:d=0.14:color=white,format=yuv420p[v]",
+        "-map", "[v]", "-frames:v", NT, *ENC, A + "title.mp4")
+    print("title", frames(A + "title.mp4"), "/", NT)
+
+# ------------------------------------------------------------------ body, in chunks
+if STAGE in ("body", "all") or STAGE.startswith("chunk"):
+    shots = json.load(open("full/shots.json")); G = json.load(open("full/gfx.json")); EV = json.load(open("full/subs_body.json"))
+    bounds = [0]; T = 0
+    for sh in shots: T += sh["n"]; bounds.append(T)
+    def busy(f):
+        t = f / FPS
+        return any(g["t0"] - .1 <= t <= g["t1"] + .1 for g in G) or any(e["s"] - .05 <= t <= e["e"] + .05 for e in EV)
+    cuts = [0]; target = 45 * FPS
+    for b in bounds[1:-1]:
+        if b - cuts[-1] >= target and not busy(b): cuts.append(b)
+    cuts.append(bounds[-1])
+    chunks = list(zip(cuts[:-1], cuts[1:]))
+    json.dump(chunks, open(A + "chunks.json", "w")); print("chunks", len(chunks), [round((b - a) / FPS, 1) for a, b in chunks])
+    want = None
+    if STAGE.startswith("chunk"): want = [int(x) for x in STAGE[5:].split(",")]
+    for ci, (f0, f1) in enumerate(chunks):
+        if want is not None and ci not in want: continue
+        out = A + f"body_{ci:02d}.mp4"
+        if os.path.exists(out) and frames(out) == f1 - f0: continue
+        T0, T1 = f0 / FPS, f1 / FPS
+        lst = [s for s, (a, b) in zip(shots, zip(bounds[:-1], bounds[1:])) if a >= f0 and b <= f1]
+        open(A + f"list_{ci:02d}.txt", "w").write("".join(f"file '{os.path.abspath(s['file_out'])}'\n" for s in lst))
+        inputs = ["-f", "concat", "-safe", "0", "-i", A + f"list_{ci:02d}.txt"]; fc = f"[0:v]{GRADE}[g]"; last = "g"; ii = 1
+        for g in G:
+            if not (g["t0"] < T1 and g["t1"] > T0): continue
+            a, b = max(g["t0"], T0) - T0, min(g["t1"], T1) - T0; dur = b - a
+            inputs += ["-loop", "1", "-framerate", "30000/1001", "-t", f"{dur + .05:.3f}", "-i", g["png"]]
+            fi = f"fade=t=in:st=0:d={g['fin']}:alpha=1," if g["t0"] >= T0 else ""
+            fo = f"fade=t=out:st={max(dur - g['fout'], 0):.3f}:d={g['fout']}:alpha=1," if g["t1"] <= T1 else ""
+            fc += f";[{ii}:v]format=rgba,{fi}{fo}setpts=PTS-STARTPTS+{a:.4f}/TB[o{ii}]"
+            if "arc" in g:
+                r = g["arc"]; tp = r["tp"] - T0; u = f"min(1,max(0,(t-{tp:.3f})/{r['ft']}))"
+                x, y = f"'{r['x0']}+{r['dx']}*{u}'", f"'{r['y0']}-{r['hump']}*4*{u}*(1-{u})'"
+            else:
+                x = str(g["x"]); y = f"'{g['y']}+{g['rise']}*pow(max(0,1-(t-{a:.3f})/0.45),3)'" if g["rise"] and g["t0"] >= T0 else str(g["y"])
+            fc += f";[{last}][o{ii}]overlay=x={x}:y={y}:eof_action=pass:format=auto:eval=frame[v{ii}]"; last = f"v{ii}"; ii += 1
+        ev = [e for e in EV if e["s"] < T1 and e["e"] > T0]
+        lines = [f"Dialogue: 0,{ts(max(e['s'], T0) - T0)},{ts(min(e['e'], T1) - T0)},S,,0,0,0,,{{\\an5\\pos(960,928)\\blur1.2\\alpha&HFF&\\t(0,90,\\blur0\\alpha&H00&)\\fad(0,80)}}{e['text']}" for e in ev]
+        open(A + f"subs_{ci:02d}.ass", "w").write("\n".join(HDR + lines) + "\n")
+        endfade = f",fade=t=out:st={T1 - T0 - .5:.3f}:d=0.5" if ci == len(chunks) - 1 and False else ""
+        fc += f";[{last}]ass={A}subs_{ci:02d}.ass:fontsdir={FD},{FILM}{endfade},format=yuv420p[vout]"
+        run(*inputs, "-filter_complex", fc, "-map", "[vout]", "-frames:v", f1 - f0, *ENC, A + f"tmp_{ci:02d}.mp4")
+        n = frames(A + f"tmp_{ci:02d}.mp4"); assert n == f1 - f0, (ci, n, f1 - f0); os.replace(A + f"tmp_{ci:02d}.mp4", out); print("chunk", ci, n, flush=True)
+
+# ------------------------------------------------------------------ join + mux
+if STAGE in ("join", "all"):
+    chunks = json.load(open(A + "chunks.json"))
+    parts = [A + "hook.mp4", A + "welcome.mp4", A + "title.mp4"] + [A + f"body_{i:02d}.mp4" for i in range(len(chunks))] + [A + "end.mp4"]
+    open(A + "all.txt", "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    run("-f", "concat", "-safe", "0", "-i", A + "all.txt", "-c", "copy", A + "video.mp4")
+    N = NH + NW + NT + NB + NE; n = frames(A + "video.mp4"); print("video frames", n, "/", N); assert n == N
+    run("-i", A + "video.mp4", "-i", "full/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-shortest", "-movflags", "+faststart", A + "FINAL_4K.mp4")
+    print("final ok")

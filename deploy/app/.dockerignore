@@ -1,0 +1,9 @@
+node_modules
+.next
+.local
+scripts/*.log
+Dockerfile
+README.md
+POSTIZ_SETUP.md
+.env.local
+.next-local

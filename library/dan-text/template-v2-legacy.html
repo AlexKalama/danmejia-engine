@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Dan text overlay</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+/* Dan Mejia text system. Numbers: library/TEXT_BLUEPRINT.md (H = 1920) */
+@font-face { font-family: "Inter Tight"; src: url("fonts/InterTight.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairItalic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Fira Sans"; src: url("fonts/FiraSansItalic.ttf"); font-style: italic; font-weight: 400; }
+@font-face { font-family: "Fira Sans"; src: url("fonts/FiraSansMediumItalic.ttf"); font-style: italic; font-weight: 500; }
+html, body { margin: 0; background: transparent; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+.clip { position: absolute; inset: 0; }
+.w { display: inline-block; }
+/* A: continuous rail, light italic humanist sans, 1.9% H, centre 79.5% down */
+/* v2 (phone legibility): 2.6% H, weight 500, 72% down, heavier shadow; Dan's own is 1.9% / 79.5% */
+.A { position: absolute; left: 8%; right: 8%; top: 72%; transform: translateY(-50%);
+  font-family: "Fira Sans"; font-style: italic; font-weight: 500; font-size: 50px; line-height: 1.2;
+  color: #FFFBEA; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+/* B: punch phrase, Inter Tight 700, 5.0% H, tracking -0.075em, centre 64% down */
+.B { position: absolute; left: 12%; right: 12%; top: 64%; transform: translateY(-50%);
+  font-family: "Inter Tight"; font-weight: 700; font-size: 96px; line-height: 1.08; letter-spacing: -0.075em;
+  color: #FFFFFF; text-align: center; text-shadow: 5px 6px 5px rgba(0,0,0,.55); }
+.B .y { color: #FCFC00; }
+/* C: accent, Playfair Display 900 italic, 6.3% H, #FCFC00, white lead-in line above */
+.Cwrap { position: absolute; left: 6%; right: 6%; top: 60%; transform: translateY(-50%); text-align: center; }
+.Clead { font-family: "Inter Tight"; font-weight: 700; font-size: 62px; letter-spacing: -0.06em; color: #fff;
+  text-shadow: 4px 5px 4px rgba(0,0,0,.55); line-height: 1; margin-bottom: -6px; }
+.C { font-family: "Playfair Display"; font-style: italic; font-weight: 900; font-size: 128px; line-height: 1.05;
+  color: #FCFC00; -webkit-text-stroke: 3px #FCFC00; letter-spacing: -0.01em; text-shadow: 6px 7px 3px rgba(0,0,0,.5); }
+/* D: single-word slam, Inter Tight 800 caps, 7.6% H, centre 59% down, may sit behind the subject */
+.D { position: absolute; left: 0; right: 0; top: 59%; transform: translateY(-50%); text-align: center;
+  font-family: "Inter Tight"; font-weight: 800; font-size: 146px; letter-spacing: -0.07em; line-height: 1;
+  color: #FFFFFF; text-shadow: 6px 7px 6px rgba(0,0,0,.5); }
+.D.red { color: #E5322D; }
+/* D behind subject: higher (head height, ~30% down) and bigger, as FREE / MEDITATION in Dcip2UJxHZO 10-21 s */
+.behind .D { top: 30%; font-size: 176px; letter-spacing: -0.06em; text-shadow: 0 0 18px rgba(255,255,255,.35), 6px 8px 8px rgba(0,0,0,.45); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR}}">
+{{CLIPS}}
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+{{TWEENS}}
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

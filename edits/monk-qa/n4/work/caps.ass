@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Public Sans,56,&H00CEF0FD,&H00CEF0FD,&H00101010,&H8C000000,0,-1,0,0,100,100,0,0,1,2,2,2,192,192,292,1
+Style: G,Public Sans,56,&HFF000000,&HFF000000,&H8A000000,&HFF000000,0,-1,0,0,100,100,0,0,1,9,0,2,192,192,292,1
+Style: H1,YU-Helvetica,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H82000000,0,0,0,0,94,100,-3,0,1,5,3,8,150,150,0,1
+Style: H2,BodoniH,150,&H0000E3FF,&H0000E3FF,&H78000000,&H82000000,0,0,0,0,100,108,-6,0,1,5,4,8,150,150,0,1
+Style: B,YU-Helvetica,190,&H0000E3FF,&H0000E3FF,&H00000000,&H96000000,0,0,0,0,96,100,-6,0,1,0,6,8,150,150,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.57,C,,0,0,0,,{\fad(90,90)}Most of people
+Dialogue: 1,0:00:00.58,0:00:01.85,C,,0,0,0,,{\fad(90,90)}are living in illusions,
+Dialogue: 1,0:00:01.86,0:00:03.11,C,,0,0,0,,{\fad(90,90)}illusions of the mind.
+Dialogue: 1,0:00:03.12,0:00:05.73,C,,0,0,0,,{\fad(90,90)}So the Dhamma\Nteaches the truth,
+Dialogue: 1,0:00:05.74,0:00:07.49,C,,0,0,0,,{\fad(90,90)}the reality of things,
+Dialogue: 1,0:00:07.50,0:00:08.51,C,,0,0,0,,{\fad(90,90)}you know, like this,
+Dialogue: 1,0:00:08.52,0:00:09.89,C,,0,0,0,,{\fad(90,90)}we are living here,
+Dialogue: 1,0:00:09.90,0:00:11.18,C,,0,0,0,,{\fad(90,90)}not in your thoughts.
+Dialogue: 1,0:00:11.19,0:00:13.61,C,,0,0,0,,{\fad(90,90)}So of course,\Nlike if somebody
+Dialogue: 1,0:00:13.62,0:00:16.13,C,,0,0,0,,{\fad(90,90)}is going through like\Na lot of thoughts
+Dialogue: 1,0:00:16.14,0:00:17.63,C,,0,0,0,,{\fad(90,90)}or like a lot of rumination,
+Dialogue: 1,0:00:26.52,0:00:28.03,C,,0,0,0,,{\fad(90,90)}So if you take all your\Nthoughts as facts,
+Dialogue: 1,0:00:28.04,0:00:28.67,C,,0,0,0,,{\fad(90,90)}you're going to go crazy
+Dialogue: 1,0:00:28.68,0:00:29.63,C,,0,0,0,,{\fad(90,90)}because the mind,
+Dialogue: 1,0:00:29.64,0:00:31.37,C,,0,0,0,,{\fad(90,90)}the nature of the mind\Nis always talking.
+Dialogue: 1,0:00:31.38,0:00:33.16,C,,0,0,0,,{\fad(90,90)}And the thing is\Nthat the mind is,
+Dialogue: 1,0:00:33.17,0:00:34.91,C,,0,0,0,,{\fad(90,90)}you know, it wants\Nto protect you.
+Dialogue: 1,0:00:34.92,0:00:36.17,C,,0,0,0,,{\fad(90,90)}So most of the times
+Dialogue: 1,0:00:36.18,0:00:38.53,C,,0,0,0,,{\fad(90,90)}this rumination is negative
+Dialogue: 1,0:00:38.54,0:00:40.68,C,,0,0,0,,{\fad(90,90)}because it's like\Nself-limiting
+Dialogue: 1,0:00:41.04,0:00:42.17,C,,0,0,0,,{\fad(90,90)}because, of course,
+Dialogue: 1,0:00:42.18,0:00:42.91,C,,0,0,0,,{\fad(90,90)}it wants to protect you.
+Dialogue: 1,0:00:42.92,0:00:44.01,C,,0,0,0,,{\fad(90,90)}So you want to\Ndo something
+Dialogue: 1,0:00:44.02,0:00:44.69,C,,0,0,0,,{\fad(90,90)}and your mind is like,
+Dialogue: 1,0:00:44.70,0:00:45.59,C,,0,0,0,,{\fad(90,90)}no, no, no, don't do it.
+Dialogue: 1,0:00:45.60,0:00:46.67,C,,0,0,0,,{\fad(90,90)}This might hurt you.
+Dialogue: 1,0:00:46.68,0:00:48.61,C,,0,0,0,,{\fad(90,90)}So it's actually\Ntrying to protect you,
+Dialogue: 1,0:00:48.62,0:00:50.11,C,,0,0,0,,{\fad(90,90)}but it's like overprotecting.
+Dialogue: 1,0:00:50.12,0:00:51.88,C,,0,0,0,,{\fad(90,90)}So of course anybody
+Dialogue: 1,0:00:51.89,0:00:52.81,C,,0,0,0,,{\fad(90,90)}that wants to\Nstart meditating,
+Dialogue: 1,0:00:52.82,0:00:53.79,C,,0,0,0,,{\fad(90,90)}they should be meditating.
+Dialogue: 1,0:00:53.80,0:00:55.97,C,,0,0,0,,{\fad(90,90)}Like what we say\Nhere in the monastery
+Dialogue: 1,0:00:55.98,0:00:58.12,C,,0,0,0,,{\fad(90,90)}is like this, like\Ntaking a shower.
+Dialogue: 1,0:00:58.21,0:00:59.17,C,,0,0,0,,{\fad(90,90)}If you don't take a shower,
+Dialogue: 1,0:00:59.18,0:01:00.71,C,,0,0,0,,{\fad(90,90)}you're gonna be\Nstinky all day.
+Dialogue: 1,0:01:00.72,0:01:02.53,C,,0,0,0,,{\fad(90,90)}So it's the same\Nwith the attitude
+Dialogue: 1,0:01:02.54,0:01:03.23,C,,0,0,0,,{\fad(90,90)}that you're gonna have.
+Dialogue: 1,0:01:03.24,0:01:06.34,C,,0,0,0,,{\fad(90,90)}You're gonna have a bad\Nattitude every day
+Dialogue: 1,0:01:06.42,0:01:07.29,C,,0,0,0,,{\fad(90,90)}because you\Nhaven't showered,
+Dialogue: 1,0:01:07.30,0:01:09.45,C,,0,0,0,,{\fad(90,90)}your mind is\Nclouded, is dirty.

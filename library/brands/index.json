@@ -1,0 +1,84 @@
+{
+ "uber": {
+  "name": "Uber",
+  "file": "library/brands/uber.svg",
+  "source": "media-use (theSVG / avatar / favicon)",
+  "mono": false,
+  "ratio": 2.88
+ },
+ "didi": {
+  "name": "DiDi",
+  "file": null,
+  "source": "none: text chip"
+ },
+ "alipay": {
+  "name": "Alipay",
+  "file": "library/brands/alipay.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#1677FF",
+  "ratio": 1.0
+ },
+ "amap": {
+  "name": "Amap",
+  "file": "library/brands/amap.ico",
+  "source": "media-use (theSVG / avatar / favicon)",
+  "mono": false,
+  "ratio": 1.0
+ },
+ "meituan": {
+  "name": "Meituan",
+  "file": "library/brands/meituan.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#FFD100",
+  "ratio": 1.0
+ },
+ "google-maps": {
+  "name": "Google Maps",
+  "file": "library/brands/google-maps.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#4285F4",
+  "ratio": 1.0
+ },
+ "uber-eats": {
+  "name": "Uber Eats",
+  "file": "library/brands/uber-eats.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#06C167",
+  "ratio": 1.0
+ },
+ "wechat": {
+  "name": "WeChat",
+  "file": "library/brands/wechat.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#07C160",
+  "ratio": 1.0
+ },
+ "kfc": {
+  "name": "KFC",
+  "file": "library/brands/kfc.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#F40027",
+  "ratio": 1.0
+ },
+ "youtube": {
+  "name": "YouTube",
+  "file": "library/brands/youtube.svg",
+  "source": "Simple Icons (CC0)",
+  "mono": true,
+  "hex": "#FF0000",
+  "ratio": 1.0
+ },
+ "amazon": {
+  "name": "Amazon",
+  "file": "library/brands/amazon.svg",
+  "source": "media-use (theSVG / avatar / favicon)",
+  "mono": false,
+  "ratio": 1.0
+ }
+}

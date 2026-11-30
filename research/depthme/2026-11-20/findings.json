@@ -1,0 +1,1137 @@
+{
+ "run": "depthme/2026-11-20",
+ "creators": [
+  "_tristansword",
+  "annaengelschall",
+  "calm",
+  "elevate799",
+  "freeyourmiind_",
+  "gratitudejoural",
+  "hothighpriestess",
+  "innertune.affirmations",
+  "jayshetty",
+  "kiraku.library",
+  "risewithpurpose770",
+  "theholisticpsychologist",
+  "therapytothepoint",
+  "tori_journal"
+ ],
+ "videos": 94,
+ "winners": 61,
+ "rest": 33,
+ "mine": "depthme-none",
+ "mine_videos": 0,
+ "numeric": {
+  "duration_s": {
+   "winners": [
+    51.8,
+    61
+   ],
+   "rest": [
+    60.0,
+    33
+   ],
+   "all": [
+    56.3,
+    94
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "wpm": {
+   "winners": [
+    150.0,
+    58
+   ],
+   "rest": [
+    147.5,
+    32
+   ],
+   "all": [
+    150.0,
+    90
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "first_word_at": {
+   "winners": [
+    0.0,
+    58
+   ],
+   "rest": [
+    0.0,
+    32
+   ],
+   "all": [
+    0.0,
+    90
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "sent_len_median": {
+   "winners": [
+    8.0,
+    58
+   ],
+   "rest": [
+    9.75,
+    32
+   ],
+   "all": [
+    8.25,
+    90
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "pauses_per_min": {
+   "winners": [
+    12.45,
+    58
+   ],
+   "rest": [
+    10.1,
+    32
+   ],
+   "all": [
+    11.15,
+    90
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "you_per_100w": {
+   "winners": [
+    4.95,
+    58
+   ],
+   "rest": [
+    4.6,
+    32
+   ],
+   "all": [
+    4.8,
+    90
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "first_cut_s": {
+   "winners": [
+    4.27,
+    39
+   ],
+   "rest": [
+    5.44,
+    20
+   ],
+   "all": [
+    4.37,
+    59
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "cuts_in_hook": {
+   "winners": [
+    0,
+    55
+   ],
+   "rest": [
+    0,
+    29
+   ],
+   "all": [
+    0.0,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "face_pct": {
+   "winners": [
+    100,
+    55
+   ],
+   "rest": [
+    100,
+    29
+   ],
+   "all": [
+    100.0,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "cuts_per_10s": {
+   "winners": [
+    1.2,
+    55
+   ],
+   "rest": [
+    1.09,
+    29
+   ],
+   "all": [
+    1.11,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "median_shot_s": {
+   "winners": [
+    4.12,
+    55
+   ],
+   "rest": [
+    6.47,
+    29
+   ],
+   "all": [
+    4.94,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "zooms_per_min": {
+   "winners": [
+    0.0,
+    55
+   ],
+   "rest": [
+    0.0,
+    29
+   ],
+   "all": [
+    0.0,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "sfx_per_min": {
+   "winners": [
+    2.5,
+    55
+   ],
+   "rest": [
+    1.7,
+    29
+   ],
+   "all": [
+    2.25,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "music_level_db": {
+   "winners": [
+    -19.75,
+    18
+   ],
+   "rest": [
+    -17.35,
+    8
+   ],
+   "all": [
+    -18.8,
+    26
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "bpm": {
+   "winners": [
+    129.2,
+    40
+   ],
+   "rest": [
+    89.1,
+    23
+   ],
+   "all": [
+    123.0,
+    63
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "transitions_per_min": {
+   "winners": [
+    7.22,
+    55
+   ],
+   "rest": [
+    6.54,
+    29
+   ],
+   "all": [
+    6.69,
+    84
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "caption_size_pct": {
+   "winners": [
+    2.4,
+    39
+   ],
+   "rest": [
+    2.4,
+    19
+   ],
+   "all": [
+    2.4,
+    58
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "words_per_caption": {
+   "winners": [
+    4,
+    39
+   ],
+   "rest": [
+    4,
+    19
+   ],
+   "all": [
+    4.0,
+    58
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  },
+  "caption_y_pct": {
+   "winners": [
+    54.6,
+    39
+   ],
+   "rest": [
+    54.0,
+    19
+   ],
+   "all": [
+    54.45,
+    58
+   ],
+   "dan": [
+    null,
+    0
+   ]
+  }
+ },
+ "categorical": {
+  "music_tag": {
+   "winners": [
+    {
+     "beat": 0.44,
+     "ambient": 0.31,
+     "lofi": 0.21,
+     "cinematic": 0.03
+    },
+    61
+   ],
+   "rest": [
+    {
+     "lofi": 0.36,
+     "beat": 0.33,
+     "ambient": 0.3
+    },
+    33
+   ],
+   "dan": [
+    {},
+    0
+   ]
+  },
+  "has_music": {
+   "winners": [
+    {
+     "False": 0.63,
+     "True": 0.37
+    },
+    49
+   ],
+   "rest": [
+    {
+     "False": 0.62,
+     "True": 0.38
+    },
+    21
+   ],
+   "dan": [
+    {},
+    0
+   ]
+  },
+  "title_on_screen": {
+   "winners": [
+    {
+     "True": 0.7,
+     "False": 0.3
+    },
+    61
+   ],
+   "rest": [
+    {
+     "True": 0.64,
+     "False": 0.36
+    },
+    33
+   ],
+   "dan": [
+    {},
+    0
+   ]
+  },
+  "caption_case": {
+   "winners": [
+    {
+     "lower": 0.44,
+     "sentence": 0.44,
+     "upper": 0.13
+    },
+    39
+   ],
+   "rest": [
+    {
+     "lower": 0.58,
+     "sentence": 0.32,
+     "upper": 0.11
+    },
+    19
+   ],
+   "dan": [
+    {},
+    0
+   ]
+  },
+  "caption_present": {
+   "winners": [
+    {
+     "True": 0.71,
+     "False": 0.29
+    },
+    55
+   ],
+   "rest": [
+    {
+     "True": 0.66,
+     "False": 0.34
+    },
+    29
+   ],
+   "dan": [
+    {},
+    0
+   ]
+  },
+  "caption_entrance": {
+   "winners": [
+    {
+     "none": 0.79,
+     "pop": 0.21
+    },
+    34
+   ],
+   "rest": [
+    {
+     "none": 0.68,
+     "pop": 0.32
+    },
+    19
+   ],
+   "dan": [
+    {},
+    0
+   ]
+  }
+ },
+ "transitions": {
+  "winners": [
+   {
+    "hard": 0.409,
+    "jump": 0.266,
+    "match": 0.197,
+    "whip": 0.039,
+    "zoom": 0.031,
+    "mask": 0.024,
+    "dissolve": 0.018,
+    "flash-warm": 0.01,
+    "glitch": 0.004,
+    "cover-frame": 0.001,
+    "blur": 0.001
+   },
+   778
+  ],
+  "rest": [
+   {
+    "hard": 0.487,
+    "match": 0.207,
+    "jump": 0.2,
+    "mask": 0.032,
+    "whip": 0.025,
+    "zoom": 0.025,
+    "dissolve": 0.007,
+    "flash-warm": 0.007,
+    "glitch": 0.005,
+    "zoom-punch": 0.002,
+    "blur": 0.002
+   },
+   439
+  ],
+  "dan": [
+   {},
+   0
+  ]
+ },
+ "hooks": [
+  {
+   "handle": "elevate799",
+   "views": 2800000,
+   "vs_median": 57.97,
+   "line": "Don't worry about next week, next year. Just focus",
+   "first_cut_s": 5.7,
+   "url": "https://www.tiktok.com/@elevate799/video/7703652854543781142"
+  },
+  {
+   "handle": "annaengelschall",
+   "views": 4900000,
+   "vs_median": 56.0,
+   "line": "You're better than being bad with me, not true.",
+   "first_cut_s": 2.84,
+   "url": "https://www.youtube.com/shorts/HdkGzfCDuws"
+  },
+  {
+   "handle": "elevate799",
+   "views": 1500000,
+   "vs_median": 31.06,
+   "line": "Upgrade your life in silence. You don't have to tell anybody you're going",
+   "first_cut_s": 24.2,
+   "url": "https://www.tiktok.com/@elevate799/video/7703287825755589910"
+  },
+  {
+   "handle": "_tristansword",
+   "views": 13100000,
+   "vs_median": 31.02,
+   "line": "Nobody makes you feel anything. Nobody",
+   "first_cut_s": 20.53,
+   "url": "https://www.tiktok.com/@_tristansword/video/7658327393043582222"
+  },
+  {
+   "handle": "innertune.affirmations",
+   "views": 77800,
+   "vs_median": 29.19,
+   "line": "Tomorrow is Friday the 13th, but it's not",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@innertune.affirmations/video/7707318467900263712"
+  },
+  {
+   "handle": "innertune.affirmations",
+   "views": 77500,
+   "vs_median": 29.08,
+   "line": "You existed before your mother was even born.",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@innertune.affirmations/video/7704797330880433441"
+  },
+  {
+   "handle": "innertune.affirmations",
+   "views": 73000,
+   "vs_median": 27.39,
+   "line": "November 11th is exactly 11 days",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@innertune.affirmations/video/7703186230581677345"
+  },
+  {
+   "handle": "calm",
+   "views": 372100,
+   "vs_median": 22.62,
+   "line": "...",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@calm/video/7691420449397361972"
+  },
+  {
+   "handle": "hothighpriestess",
+   "views": 2500000,
+   "vs_median": 21.06,
+   "line": "What's the fastest way to manifest becoming a millionaire? Say these affirmations",
+   "first_cut_s": 21.9,
+   "url": "https://www.tiktok.com/@hothighpriestess/video/7691002621624061198"
+  },
+  {
+   "handle": "innertune.affirmations",
+   "views": 51400,
+   "vs_median": 19.28,
+   "line": "If you look younger than your age, this is",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@innertune.affirmations/video/7705144456885931297"
+  },
+  {
+   "handle": "jayshetty",
+   "views": 1900000,
+   "vs_median": 18.14,
+   "line": "What does it look like to be in a relationship with someone who's emotionally",
+   "first_cut_s": 4.47,
+   "url": "https://www.tiktok.com/@jayshetty/video/7708863510377188639"
+  },
+  {
+   "handle": "kiraku.library",
+   "views": 1700000,
+   "vs_median": 17.09,
+   "line": "Hello, November. Welcome back.",
+   "first_cut_s": 21.0,
+   "url": "https://www.tiktok.com/@kiraku.library/video/7702585672128924949"
+  },
+  {
+   "handle": "elevate799",
+   "views": 804900,
+   "vs_median": 16.66,
+   "line": "I'll never give up.",
+   "first_cut_s": 4.47,
+   "url": "https://www.tiktok.com/@elevate799/video/7690328058745605398"
+  },
+  {
+   "handle": "theholisticpsychologist",
+   "views": 1000000,
+   "vs_median": 16.52,
+   "line": "I'm not happy. What do you mean? I actually don't know what I",
+   "first_cut_s": 1.23,
+   "url": "https://www.tiktok.com/@theholisticpsychologist/video/7700689982754786591"
+  },
+  {
+   "handle": "kiraku.library",
+   "views": 1600000,
+   "vs_median": 16.09,
+   "line": "Goodbye, September. Thank",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@kiraku.library/video/7690715382667169025"
+  },
+  {
+   "handle": "annaengelschall",
+   "views": 1400000,
+   "vs_median": 16.0,
+   "line": "You and me too, too much labour. All",
+   "first_cut_s": 1.56,
+   "url": "https://www.youtube.com/shorts/9QDbWybwGUQ"
+  },
+  {
+   "handle": "_tristansword",
+   "views": 6600000,
+   "vs_median": 15.63,
+   "line": "Talk to yourself positive. I can do it. I can do it. I can do it. I can do it.",
+   "first_cut_s": 12.43,
+   "url": "https://www.tiktok.com/@_tristansword/video/7673959493348166925"
+  },
+  {
+   "handle": "kiraku.library",
+   "views": 1400000,
+   "vs_median": 14.08,
+   "line": "Good morning everyone. Drink your coffee.",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@kiraku.library/video/7686260477814443284"
+  },
+  {
+   "handle": "innertune.affirmations",
+   "views": 37300,
+   "vs_median": 13.99,
+   "line": "Tomorrow is 11, 11, 1, and",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@innertune.affirmations/video/7706568226745912608"
+  },
+  {
+   "handle": "_tristansword",
+   "views": 5400000,
+   "vs_median": 12.79,
+   "line": "You become what you think about. You become what you",
+   "first_cut_s": 1.7,
+   "url": "https://www.tiktok.com/@_tristansword/video/7659671669912374542"
+  },
+  {
+   "handle": "annaengelschall",
+   "views": 1100000,
+   "vs_median": 12.57,
+   "line": "Oh,",
+   "first_cut_s": 10.0,
+   "url": "https://www.youtube.com/shorts/bhQQS13j1ec"
+  },
+  {
+   "handle": "risewithpurpose770",
+   "views": 1500000,
+   "vs_median": 12.3,
+   "line": "...",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@risewithpurpose770/video/7628256031289740560"
+  },
+  {
+   "handle": "risewithpurpose770",
+   "views": 1500000,
+   "vs_median": 12.3,
+   "line": "...",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@risewithpurpose770/video/7627148973811240193"
+  },
+  {
+   "handle": "calm",
+   "views": 197400,
+   "vs_median": 12.0,
+   "line": "... ...",
+   "first_cut_s": null,
+   "url": "https://www.tiktok.com/@calm/video/7680983979729751317"
+  },
+  {
+   "handle": "hothighpriestess",
+   "views": 1400000,
+   "vs_median": 11.79,
+   "line": "You're gonna be rich. You're gonna be a multi -millionaire.",
+   "first_cut_s": 22.8,
+   "url": "https://www.tiktok.com/@hothighpriestess/video/7707834709337705741"
+  }
+ ],
+ "soundtracks": [
+  {
+   "videos": 8,
+   "winners": 5,
+   "creators": [
+    "innertune.affirmations"
+   ],
+   "best_views": 77800,
+   "tag": "ambient",
+   "song": "original sound - Innertune Affirmations"
+  },
+  {
+   "videos": 7,
+   "winners": 4,
+   "creators": [
+    "therapytothepoint"
+   ],
+   "best_views": 1100000,
+   "tag": "beat",
+   "song": "original sound - TherapyToThePoint"
+  },
+  {
+   "videos": 6,
+   "winners": 4,
+   "creators": [
+    "elevate799"
+   ],
+   "best_views": 2800000,
+   "tag": "ambient",
+   "song": "original sound - Elevate"
+  },
+  {
+   "videos": 6,
+   "winners": 4,
+   "creators": [
+    "kiraku.library"
+   ],
+   "best_views": 1700000,
+   "tag": "lofi",
+   "song": "original sound - Zea_Father - Zea_Father"
+  },
+  {
+   "videos": 6,
+   "winners": 4,
+   "creators": [
+    "risewithpurpose770"
+   ],
+   "best_views": 1500000,
+   "tag": "lofi",
+   "song": "original sound - Ameer Hamza - Ameer Hamza"
+  },
+  {
+   "videos": 5,
+   "winners": 4,
+   "creators": [
+    "freeyourmiind_"
+   ],
+   "best_views": 4500000,
+   "tag": "beat",
+   "song": "Dreams Come True - \u00d8neheart"
+  },
+  {
+   "videos": 4,
+   "winners": 4,
+   "creators": [
+    "jayshetty"
+   ],
+   "best_views": 1900000,
+   "tag": "beat",
+   "song": "original sound - Jay Shetty"
+  },
+  {
+   "videos": 4,
+   "winners": 3,
+   "creators": [
+    "calm"
+   ],
+   "best_views": 259200,
+   "tag": "beat",
+   "song": "original sound - Calm"
+  },
+  {
+   "videos": 4,
+   "winners": 2,
+   "creators": [
+    "theholisticpsychologist"
+   ],
+   "best_views": 1000000,
+   "tag": "lofi",
+   "song": "original sound - Dr. Nicole LePera"
+  },
+  {
+   "videos": 2,
+   "winners": 2,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 4500000,
+   "tag": "ambient",
+   "song": "original sound - ToriJournal"
+  },
+  {
+   "videos": 2,
+   "winners": 1,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 3200000,
+   "tag": "beat",
+   "song": "som original - AV music"
+  },
+  {
+   "videos": 2,
+   "winners": 1,
+   "creators": [
+    "calm"
+   ],
+   "best_views": 372100,
+   "tag": "lofi",
+   "song": "original sound - Calm - Calm"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 13100000,
+   "tag": "lofi",
+   "song": "in the bleak midwinter (Super Slowed) - .diedlonely"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 6600000,
+   "tag": "beat",
+   "song": "this feeling - \u00d8neheart"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 5400000,
+   "tag": "lofi",
+   "song": "original sound - sango - King Sango"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 2800000,
+   "tag": "beat",
+   "song": "Smalltown Boy (Remaster) - Bronski Beat"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 2500000,
+   "tag": "ambient",
+   "song": "original sound - billionsdielit"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 2500000,
+   "tag": "ambient",
+   "song": "original sound - Identify Funky"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 2300000,
+   "tag": "ambient",
+   "song": "ominous (slowed + reverb) - insensible"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 2200000,
+   "tag": "lofi",
+   "song": "ADDICTED - JISOO"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "gratitudejoural"
+   ],
+   "best_views": 1600000,
+   "tag": "ambient",
+   "song": "original sound - Meow"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 1500000,
+   "tag": "lofi",
+   "song": "original sound - LAIKA Studios"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 1400000,
+   "tag": "ambient",
+   "song": "Exploration - Bruno Coulais, Mathilde Pellegrini, Laurent Petitgirard, Hungrarian Symphony Orchestra Budapest, Helene Breschand"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 1400000,
+   "tag": "beat",
+   "song": "son original - \ud83c\udfa7J\u039eTM\ud83c\udfb6 - DaisyD\u00e9malplac\u00e9"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 1100000,
+   "tag": "lofi",
+   "song": "Green To Blue(Explicit) - LearlAtt"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 820200,
+   "tag": "ambient",
+   "song": "Midnight City by M83 SLOWED - avdloss"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "gratitudejoural"
+   ],
+   "best_views": 663100,
+   "tag": "lofi",
+   "song": "sonido original - GABRIEL"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 659600,
+   "tag": "ambient",
+   "song": "The Sound Of Myself - shmeegle"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "theholisticpsychologist"
+   ],
+   "best_views": 484200,
+   "tag": "beat",
+   "song": "Funny - Gold-Tiger"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "therapytothepoint"
+   ],
+   "best_views": 447900,
+   "tag": "ambient",
+   "song": "Sad and lonely - MoppySound"
+  },
+  {
+   "videos": 1,
+   "winners": 1,
+   "creators": [
+    "theholisticpsychologist"
+   ],
+   "best_views": 388600,
+   "tag": "beat",
+   "song": "Spooky, quiet, scary atmosphere piano songs - Skittlegirl Sound"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 390000,
+   "tag": "lofi",
+   "song": "Everything in Its Right Place - Clavier"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "_tristansword"
+   ],
+   "best_views": 383800,
+   "tag": "lofi",
+   "song": "Originalton - the_phonkface"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 267400,
+   "tag": "ambient",
+   "song": "In Love With Myself - Petite Meller, Kalman Chodakiewitz, Eli Shiffman"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 265200,
+   "tag": "beat",
+   "song": "Stop The Wedding! - Ashe"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "tori_journal"
+   ],
+   "best_views": 243100,
+   "tag": "ambient",
+   "song": "What Went Wrong - Helluva Boss, Barrett Wilbert Weed, Bryce Pinkham"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 127700,
+   "tag": "ambient",
+   "song": "original sound - \ud83d\udc3d"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "jayshetty"
+   ],
+   "best_views": 110900,
+   "tag": "lofi",
+   "song": "\u03c0\u03c1\u03c9\u03c4\u03cc\u03c4\u03c5\u03c0\u03bf\u03c2 \u03ae\u03c7\u03bf\u03c2 - \u039c\ud835\udd86\ud835\udd97\ud835\udd90\ud835\udd94\ud835\udd98"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 109700,
+   "tag": "beat",
+   "song": "\u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0432\u0443\u043a - \u043c\u0430\u0441\u044f\u043d\u0435\u0447\u043a\u0430\ud83d\udc34\u270c\ufe0f"
+  },
+  {
+   "videos": 1,
+   "winners": 0,
+   "creators": [
+    "hothighpriestess"
+   ],
+   "best_views": 108600,
+   "tag": "ambient",
+   "song": "original sound - hothighpriestess \ud83e\uddff\ud83e\udd0d"
+  }
+ ]
+}

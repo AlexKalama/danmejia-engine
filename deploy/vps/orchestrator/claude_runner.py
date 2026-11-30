@@ -1,0 +1,191 @@
+"""Runs `plan` and `refix` jobs: Claude Code headless in the slim engine folder with the
+dan-autopilot skill. MOCK_CLAUDE=1 swaps Claude for a scripted planner that drives the same
+helper commands (for local tests without a key)."""
+from __future__ import annotations
+
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ENGINE = os.environ.get("ENGINE_DIR", "/engine")
+WORK = os.environ.get("WORK_DIR", "/work")
+HELPER_REL = ".claude/skills/dan-autopilot/scripts/autopilot.py"
+
+# Explicit tool list: file tools, skills, subagents, and the shell commands the Dan skills use.
+# No web tools, no git, no docker, no package installs.
+DEFAULT_TOOLS = ",".join([
+    "Read", "Write", "Edit", "Glob", "Grep", "Skill", "Agent", "TodoWrite",
+    "Bash(python3:*)", "Bash(python:*)", "Bash(bash:*)", "Bash(ffprobe:*)", "Bash(ffmpeg:*)",
+    "Bash(node:*)", "Bash(npx hyperframes:*)", "Bash(ls:*)", "Bash(mkdir:*)", "Bash(cp:*)",
+    "Bash(mv:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(jq:*)",
+    "Bash(tar:*)", "Bash(sed:*)", "Bash(awk:*)", "Bash(sort:*)", "Bash(grep:*)", "Bash(find:*)",
+    "Bash(chmod:*)", "Bash(echo:*)",
+])
+DISALLOWED = "WebFetch,WebSearch,Bash(curl:*),Bash(wget:*),Bash(git:*),Bash(docker:*),Bash(rm -rf:*),Bash(pip:*),Bash(npm:*)"
+
+
+def prompt_for(job: dict) -> str:
+    if job["kind"] == "plan":
+        return (f"Use the dan-autopilot skill. MODE=plan JOB_ID={job['id']} SOURCE_ID={job['source_id']}. "
+                "Plan the full slate for this source, write every piece and submit one render bundle per "
+                "piece with the skill's helper, then end with the single JSON line the skill asks for.")
+    return (f"Use the dan-autopilot skill. MODE=refix JOB_ID={job['id']} PIECE_ID={job['piece_id']} "
+            f"SOURCE_ID={job['source_id']} REASON={job['payload'].get('reason', 'fix')}. "
+            "Read the piece (fix_note or QA failures), fix the edit, submit one new render bundle, "
+            "then end with the single JSON line the skill asks for.")
+
+
+def auth_problem() -> str | None:
+    """Claude runs on Dan's Claude account (the CLI login), never on API credits, unless
+    CLAUDE_AUTH=api is set on purpose. Returns why a job cannot start, or None."""
+    if os.environ.get("CLAUDE_AUTH", "subscription") == "api":
+        return None if os.environ.get("ANTHROPIC_API_KEY") else "CLAUDE_AUTH=api but ANTHROPIC_API_KEY is empty"
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return None   # long-lived token from `claude setup-token`
+    if Path(os.environ.get("HOME", "/home/dan"), ".claude", ".credentials.json").is_file():
+        return None   # `claude` -> /login done inside the container (kept in the claude-home volume)
+    return ("Claude CLI is not logged in to your Claude account: run `claude setup-token` and put "
+            "CLAUDE_CODE_OAUTH_TOKEN in deploy/.env, or `docker compose exec -it orchestrator claude` and /login")
+
+
+def job_env(job: dict, work_dir: Path) -> dict:
+    e = dict(os.environ)
+    if os.environ.get("CLAUDE_AUTH", "subscription") != "api":
+        # an API key in the env would win over the account login and bill API credits
+        for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+            e.pop(k, None)
+    e.update({
+        "DAN_MODE": job["kind"], "DAN_JOB_ID": str(job["id"]),
+        "DAN_SOURCE_ID": str(job["source_id"] or ""), "DAN_PIECE_ID": str(job["piece_id"] or ""),
+        "DAN_WORK_DIR": str(work_dir), "DAN_ORCH_DIR": os.path.dirname(os.path.abspath(__file__)),
+        "DAN_HELPER": str(Path(ENGINE, HELPER_REL)),
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    })
+    return e
+
+
+def run(job: dict) -> dict:
+    """Blocking. Returns {"ok", "result", "cost_usd", "seconds", "log_tail"}; never raises."""
+    t0 = time.time()
+    work_dir = Path(WORK, str(job["id"]))
+    work_dir.mkdir(parents=True, exist_ok=True)
+    env = job_env(job, work_dir)
+    if os.environ.get("MOCK_CLAUDE") == "1":
+        return _mock(job, env, t0)
+    problem = auth_problem()
+    if problem:
+        return {"ok": False, "error": problem, "seconds": 0}
+    cmd = ["claude", "-p", prompt_for(job), "--output-format", "json",
+           "--model", os.environ.get("CLAUDE_MODEL", "claude-opus-5-5"),
+           "--max-turns", os.environ.get("CLAUDE_MAX_TURNS", "400"),
+           "--allowedTools", os.environ.get("CLAUDE_ALLOWED_TOOLS", DEFAULT_TOOLS),
+           "--disallowedTools", DISALLOWED,
+           "--add-dir", str(work_dir)]
+    timeout = int(os.environ.get("CLAUDE_TIMEOUT_S", "5400"))
+    log_path = work_dir / "claude.json"
+    try:
+        with open(log_path, "w") as fh, open(work_dir / "claude.stderr", "w") as eh:
+            p = subprocess.Popen(cmd, cwd=ENGINE, env=env, stdout=fh, stderr=eh,
+                                 stdin=subprocess.DEVNULL, start_new_session=True)
+            try:
+                p.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                os.killpg(p.pid, signal.SIGKILL)
+                return {"ok": False, "error": f"claude timed out after {timeout}s",
+                        "seconds": round(time.time() - t0)}
+        raw = log_path.read_text()
+        try:
+            res = json.loads(raw)
+        except json.JSONDecodeError:
+            tail = (work_dir / "claude.stderr").read_text()[-1500:]
+            return {"ok": False, "error": "claude printed no JSON", "log_tail": (raw[-800:] + tail)[-2000:],
+                    "seconds": round(time.time() - t0)}
+        final = _last_json_line(res.get("result") or "")
+        return {"ok": p.returncode == 0 and not res.get("is_error") and bool(final.get("ok", True)),
+                "result": final, "text": (res.get("result") or "")[-1500:],
+                "cost_usd": res.get("total_cost_usd"), "turns": res.get("num_turns"),
+                "session_id": res.get("session_id"), "seconds": round(time.time() - t0)}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"{type(e).__name__}: {e}", "seconds": round(time.time() - t0)}
+
+
+def _last_json_line(text: str) -> dict:
+    for line in reversed(text.strip().splitlines()):
+        line = line.strip().strip("`")
+        if line.startswith("{") and line.endswith("}"):
+            try:
+                return json.loads(line)
+            except json.JSONDecodeError:
+                continue
+    return {}
+
+
+# ---------------------------------------------------------------- mock planner (tests)
+def _helper(env: dict, *args: str) -> dict:
+    r = subprocess.run([sys.executable, env["DAN_HELPER"], *args], env=env, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"helper {args[0]} failed: {r.stdout[-500:]} {r.stderr[-800:]}")
+    return json.loads(r.stdout)
+
+
+def _bundle_dir(base: Path, name: str) -> Path:
+    d = base / name
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "render.sh").write_text("#!/bin/bash\nset -e\nmkdir -p out\n"
+                                 "ffmpeg -i in/original.mp4 $(python3 /assets/tools/venc.py args final) out/video.mp4\n")
+    return d
+
+
+def _mock(job: dict, env: dict, t0: float) -> dict:
+    try:
+        base = Path(env["DAN_WORK_DIR"])
+        if job["kind"] == "plan":
+            ctx = _helper(env, "context")
+            assert ctx["transcript_path"], "transcript missing"
+            _helper(env, "set-kind", "--kind", "talk")
+            slate = [
+                {"format": "9x16", "recipe": "dan-shorts-chop", "title": "The guest house",
+                 "hook": "Your mind is a guest house", "caption": "Every morning, a new arrival.",
+                 "hashtags": ["#mindfulness", "meditation"], "duration_s": 72},
+                {"format": "9x16", "recipe": "dan-shorts-chop", "title": "New arrival",
+                 "hook": "Who knocked this morning?", "caption": "Welcome them all.",
+                 "hashtags": ["mind"], "duration_s": 81},
+                {"format": "4x5", "recipe": "dan-carousel", "title": "5 signs of a busy mind",
+                 "hook": "5 signs your mind is a crowded guest house", "caption": "Save this for later.",
+                 "hashtags": ["mindfulness"], "slides": {"storyline": "list", "slides": [
+                     {"text": "5 signs your mind is a crowded guest house", "layout": "cover"},
+                     {"text": "1. You replay old conversations", "layout": "point"},
+                     {"text": "Follow for more", "layout": "cta"}]}},
+                {"format": "16x9", "recipe": "dan-cinematic-edit", "title": "The Guest House (full talk)",
+                 "hook": "The mind is a guest house", "caption": "Full talk.", "hashtags": [],
+                 "duration_s": 900},
+            ]
+            (base / "slate.json").write_text(json.dumps(slate))
+            pieces = _helper(env, "slate", "--file", str(base / "slate.json"))["pieces"]
+            bundles = 0
+            for p in pieces:
+                if p["format"] == "4x5":
+                    continue  # carousels: no bundle, the swipe app renders them from pieces.slides
+                _helper(env, "submit-bundle", "--piece", p["piece_id"],
+                        "--dir", str(_bundle_dir(base, p["piece_id"])))
+                bundles += 1
+            final = {"ok": True, "pieces": len(pieces), "render_jobs": bundles, "kind": "talk"}
+        else:
+            piece = _helper(env, "piece")["piece"]
+            if piece["format"] == "4x5":
+                slides = [dict(sl, text=sl["text"] + " (fixed)") for sl in piece["slides"]["slides"]]
+                (base / "slides.json").write_text(json.dumps({"storyline": piece["slides"].get("storyline"),
+                                                              "slides": slides}))
+                _helper(env, "set-slides", "--file", str(base / "slides.json"), "--caption", "Save this. (fixed)")
+                final = {"ok": True, "pieces": 1, "render_jobs": 0}
+            else:
+                _helper(env, "submit-bundle", "--piece", str(piece["id"]), "--dir", str(_bundle_dir(base, "refix")))
+                final = {"ok": True, "pieces": 1, "render_jobs": 1}
+        return {"ok": True, "result": final, "cost_usd": 0, "seconds": round(time.time() - t0)}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"mock planner: {e}", "seconds": round(time.time() - t0)}

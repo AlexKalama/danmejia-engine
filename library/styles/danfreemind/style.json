@@ -1,0 +1,856 @@
+{
+  "handle": "danfreemind",
+  "videos": 101,
+  "aspect": "9:16",
+  "pace": {
+    "wpm": 172,
+    "max_pause_s": 0.62,
+    "cuts_per_10s": 2.06,
+    "median_shot_s": 4.17,
+    "cut_kinds": {
+      "hard": 42,
+      "zoom-punch": 25,
+      "whip": 19,
+      "jump": 7,
+      "match": 4,
+      "dissolve": 1,
+      "mask": 1
+    }
+  },
+  "zoom": {
+    "per_min": 5.1,
+    "kind": "punch",
+    "scale": 2.0,
+    "duration_s": 0.0,
+    "on": "every_cut",
+    "ease": "none"
+  },
+  "camera": {
+    "pan_per_min": 5.8,
+    "shake_pct": 3,
+    "push_per_min": 0.8
+  },
+  "transitions": [
+    "push"
+  ],
+  "captions": {
+    "present": true,
+    "words_per_caption": 7,
+    "lines": 1,
+    "y_pct": 80.9,
+    "x_pct": 49.9,
+    "size_pct": 1.92,
+    "case": "lower",
+    "color": "#FFFFFF",
+    "stroke": false,
+    "stroke_color": "#6F320A",
+    "box": false,
+    "box_color": null,
+    "highlight_color": null,
+    "entrance": "none",
+    "ease_s": 0.0,
+    "animation": "none",
+    "shadow": false,
+    "weight": 500,
+    "word_effect": "none",
+    "timing_err_s": 0.0,
+    "effect": "none",
+    "source": {
+      "numbers": "ocr",
+      "font": "gemini-3.1-flash-lite"
+    },
+    "font_match": "Montserrat"
+  },
+  "face": {
+    "present_pct": 86,
+    "x_pct": 47.1,
+    "y_pct": 41.0,
+    "height_pct": 14.5,
+    "framing": "medium"
+  },
+  "graphics": {
+    "share_pct": 33,
+    "per_min": 5.6,
+    "hold_s": 2.67,
+    "ease_in_s": 0.1,
+    "palette": [
+      {
+        "hex": "#000000",
+        "pct": 39
+      },
+      {
+        "hex": "#FFFFFF",
+        "pct": 1
+      },
+      {
+        "hex": "#F88517",
+        "pct": 1
+      },
+      {
+        "hex": "#8E6851",
+        "pct": 0
+      },
+      {
+        "hex": "#8D6851",
+        "pct": 0
+      },
+      {
+        "hex": "#CDCCC6",
+        "pct": 0
+      }
+    ],
+    "kinds": {
+      "text card": 71,
+      "b-roll": 17,
+      "chart": 5,
+      "real screenshot": 4,
+      "UI recording": 2,
+      "photo": 1,
+      "logo": 1
+    },
+    "kinds_source": "model",
+    "measured": 284,
+    "per_min_measured": 2.2,
+    "share_pct_measured": 12,
+    "hold_s_measured": 3.0,
+    "layout": {
+      "zones_pct": {
+        "top": 45,
+        "middle": 8,
+        "bottom": 14,
+        "full": 33
+      },
+      "median_box": [
+        0.0,
+        15.0,
+        100.0,
+        28.4
+      ],
+      "area_pct": 26.9,
+      "covers_face_pct": 47,
+      "heatmap": "graphics/heatmap.png",
+      "grid": [
+        [
+          48,
+          48,
+          48,
+          46,
+          48,
+          48,
+          48,
+          48,
+          48
+        ],
+        [
+          53,
+          55,
+          55,
+          52,
+          55,
+          54,
+          54,
+          54,
+          54
+        ],
+        [
+          71,
+          87,
+          88,
+          88,
+          89,
+          88,
+          89,
+          87,
+          74
+        ],
+        [
+          79,
+          97,
+          98,
+          99,
+          99,
+          99,
+          100,
+          98,
+          81
+        ],
+        [
+          72,
+          81,
+          81,
+          82,
+          83,
+          83,
+          82,
+          82,
+          74
+        ],
+        [
+          65,
+          65,
+          64,
+          64,
+          64,
+          64,
+          65,
+          65,
+          64
+        ],
+        [
+          64,
+          64,
+          62,
+          62,
+          62,
+          62,
+          63,
+          63,
+          63
+        ],
+        [
+          63,
+          63,
+          62,
+          62,
+          62,
+          62,
+          63,
+          63,
+          63
+        ],
+        [
+          60,
+          61,
+          60,
+          60,
+          60,
+          60,
+          60,
+          59,
+          59
+        ],
+        [
+          57,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          57,
+          57
+        ],
+        [
+          57,
+          57,
+          59,
+          59,
+          59,
+          59,
+          59,
+          57,
+          57
+        ],
+        [
+          53,
+          53,
+          55,
+          55,
+          55,
+          55,
+          54,
+          53,
+          53
+        ],
+        [
+          42,
+          42,
+          44,
+          44,
+          44,
+          44,
+          44,
+          42,
+          42
+        ],
+        [
+          11,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        [
+          11,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        [
+          10,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      ]
+    },
+    "entrances": [
+      {
+        "kind": "cut",
+        "ease": "none",
+        "share_pct": 43,
+        "n": 120,
+        "duration_s": 0.0,
+        "overshoot": 0.0,
+        "fade": false
+      },
+      {
+        "kind": "fade",
+        "ease": "none",
+        "share_pct": 10,
+        "n": 28,
+        "duration_s": 0.85,
+        "overshoot": 0.003,
+        "fade": true
+      },
+      {
+        "kind": "slide",
+        "ease": "back.out(3.5)",
+        "share_pct": 6,
+        "n": 16,
+        "duration_s": 0.216,
+        "overshoot": 0.6,
+        "fade": false,
+        "from": "bottom",
+        "distance_pct": 15.3
+      },
+      {
+        "kind": "cut",
+        "ease": "back.out(3.5)",
+        "share_pct": 5,
+        "n": 15,
+        "duration_s": 0.35,
+        "overshoot": 0.6,
+        "fade": false
+      },
+      {
+        "kind": "fade",
+        "ease": "power1.out",
+        "share_pct": 4,
+        "n": 10,
+        "duration_s": 1.2,
+        "overshoot": 0.0,
+        "fade": true
+      }
+    ],
+    "exits": [
+      {
+        "kind": "cut",
+        "ease": "none",
+        "share_pct": 53,
+        "n": 96,
+        "duration_s": 0.0,
+        "overshoot": 0.0,
+        "fade": false
+      },
+      {
+        "kind": "slide",
+        "ease": "back.in(3.5)",
+        "share_pct": 8,
+        "n": 15,
+        "duration_s": 0.283,
+        "overshoot": 0.6,
+        "fade": false,
+        "to": "bottom",
+        "distance_pct": 14.7
+      },
+      {
+        "kind": "slide",
+        "ease": "back.in(3.5)",
+        "share_pct": 5,
+        "n": 10,
+        "duration_s": 0.425,
+        "overshoot": 0.6,
+        "fade": false,
+        "to": "top",
+        "distance_pct": 3.1
+      },
+      {
+        "kind": "slide",
+        "ease": "expo.in",
+        "share_pct": 3,
+        "n": 6,
+        "duration_s": 0.166,
+        "overshoot": 0.0,
+        "fade": false,
+        "to": "bottom",
+        "distance_pct": 10.1
+      },
+      {
+        "kind": "fade",
+        "ease": "none",
+        "share_pct": 3,
+        "n": 5,
+        "duration_s": 0.533,
+        "overshoot": 0.055,
+        "fade": true
+      }
+    ],
+    "secondary_motion": {
+      "still": 68,
+      "video": 25,
+      "push": 7
+    },
+    "blur_behind_pct": 13,
+    "crop_palette": [
+      {
+        "hex": "#000000",
+        "pct": 45
+      },
+      {
+        "hex": "#353332",
+        "pct": 16
+      },
+      {
+        "hex": "#DBDEDC",
+        "pct": 14
+      },
+      {
+        "hex": "#5F6A74",
+        "pct": 11
+      },
+      {
+        "hex": "#9BA7AF",
+        "pct": 10
+      },
+      {
+        "hex": "#C49029",
+        "pct": 4
+      }
+    ]
+  },
+  "motion": {
+    "cuts_per_min": 12.4,
+    "ease_in_s": 0.1,
+    "hold_s": 2.67,
+    "caption_ease_s": 0.0,
+    "zoom_punch_per_min": 5.1,
+    "personality": "punchy"
+  },
+  "look": {
+    "source": "gemini-3.1-flash-lite",
+    "videos": 9,
+    "font_class": "geometric sans",
+    "closest_google_font": "Montserrat",
+    "weight_class": "bold",
+    "caption_case": "upper",
+    "caption_animation": "none",
+    "motion_personality": "smooth",
+    "graphics_style": [
+      "stock footage",
+      "3D"
+    ],
+    "transitions": [
+      "hard cut"
+    ],
+    "broll_types": [
+      "stock video",
+      "animation"
+    ],
+    "not_generic": [
+      "yellow text highlights for emphasis",
+      "faded yellow circular pulse animation on screen",
+      "intercut stock footage of people in nature",
+      "minimalist centered caption placement",
+      "Captions are centered in the middle of the screen",
+      "Captions are yellow text on a blurred background"
+    ],
+    "font_votes": 8,
+    "font_confident": true
+  },
+  "sound": {
+    "sfx_per_min": 3.4,
+    "sfx_per_min_by_video": [
+      0.7,
+      2.8,
+      4.0,
+      1.5,
+      0.0,
+      1.6,
+      2.1,
+      1.7,
+      1.9,
+      2.1,
+      2.3,
+      2.2,
+      2.6,
+      3.4,
+      3.1,
+      3.1,
+      5.4,
+      2.0,
+      2.1,
+      3.7,
+      0.9,
+      0.7,
+      2.0,
+      2.9,
+      2.8,
+      1.2,
+      2.0,
+      4.7,
+      2.7,
+      1.7,
+      0.0,
+      3.4,
+      25.0,
+      1.1,
+      5.5,
+      3.0,
+      1.3,
+      3.5,
+      2.7,
+      3.6,
+      2.3,
+      2.6,
+      2.5,
+      1.7,
+      1.4,
+      0.7,
+      2.8,
+      3.1,
+      4.0,
+      1.9,
+      0.8,
+      9.3,
+      1.8,
+      8.0,
+      3.3,
+      1.5,
+      1.0,
+      2.8,
+      8.0,
+      0.6,
+      2.7,
+      3.4,
+      4.6,
+      1.4,
+      4.8,
+      2.0,
+      9.3,
+      2.3,
+      2.1,
+      0.7,
+      3.3,
+      9.9,
+      4.1,
+      2.3,
+      1.9,
+      3.6,
+      1.4,
+      3.3,
+      3.0,
+      0.7,
+      7.6,
+      3.5,
+      10.0,
+      5.4,
+      0.7,
+      2.7,
+      3.6,
+      5.4,
+      4.1,
+      22.8,
+      6.2,
+      1.5,
+      9.4,
+      9.7,
+      0.7,
+      3.2,
+      0.0,
+      0.8,
+      7.8,
+      1.4,
+      0.7
+    ],
+    "kinds": {
+      "impact": 79,
+      "pop": 11,
+      "other": 7,
+      "riser": 3,
+      "ding": 1,
+      "whoosh": 0
+    },
+    "on_cut_pct": 5,
+    "on_graphic_pct": 4,
+    "in_voice_pct": 41,
+    "music": {
+      "present_pct": 78,
+      "level_db": -12.6
+    },
+    "measured": 101,
+    "source": "code"
+  },
+  "hook": {
+    "winner": {
+      "first_cut_s": 3.88,
+      "first_graphic_s": 26.0,
+      "first_text_s": 0.0,
+      "first_caption_s": 0.5,
+      "first_word_s": 0.0,
+      "face_pct": 100.0
+    },
+    "control": {
+      "first_cut_s": 2.94,
+      "first_graphic_s": 14.8,
+      "first_text_s": 0.33,
+      "first_caption_s": 0.33,
+      "first_word_s": 0.0,
+      "face_pct": 100.0
+    },
+    "title_on_screen_pct": 91
+  },
+  "winners": {
+    "n_winners": 30,
+    "n_control": 52,
+    "differs": [
+      "median shot (s): winners 4.31 (n=30), control 3.67 (n=52), higher for winners; the groups overlap.",
+      "zooms a minute: winners 2.75 (n=30), control 5.3 (n=52), lower for winners; the groups overlap.",
+      "graphics a minute: winners 1.5 (n=29), control 2.0 (n=48), lower for winners; the groups overlap.",
+      "animated entrances (%): winners 50 (n=27), control 67.0 (n=40), lower for winners; the groups overlap.",
+      "first graphic (s): winners 26.0 (n=27), control 14.8 (n=40), higher for winners; the groups overlap.",
+      "first cut (s): winners 3.88 (n=30), control 2.94 (n=52), higher for winners; the groups overlap."
+    ]
+  },
+  "ai_tells": {
+    "ran": true,
+    "found": [
+      {
+        "level": "BAN",
+        "tell": "default-grotesk-display",
+        "where": "look 'creator': Montserrat",
+        "fix": "a serif or the creator's own measured display face; grotesks only for small UI labels"
+      },
+      {
+        "level": "WARN",
+        "tell": "default-grotesk-body",
+        "where": "look 'creator': Montserrat",
+        "fix": "fine for UI labels; for anything read as a heading use the creator's face or a serif"
+      },
+      {
+        "level": "BAN",
+        "tell": "neon-on-black",
+        "where": "look 'creator': #000000 + #F88517",
+        "fix": "a real dark UI (terminal, app) if the subject has one; otherwise white card, near-black ink"
+      },
+      {
+        "level": "WARN",
+        "tell": "default-grotesk-body",
+        "where": "captions: Montserrat (fine if measured from the creator)",
+        "fix": "fine for UI labels; for anything read as a heading use the creator's face or a serif"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/2BUBRdP28tg_0.jpg (quote about training your mind)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/2BUBRdP28tg_4.jpg (quote about distractions and a happy mind)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/2BUBRdP28tg_8.jpg (text fragment): 55% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/2BUBRdP28tg_12.jpg (text about reacting to thoughts)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/2BUBRdP28tg_13.jpg (text about meditation and reaction)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/7buFd6eQHAo_2.jpg (quote about criticism)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/7zjFCcakros_7.jpg (text about phone usage): 95% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/AlBJ1KG84eM_8.jpg (quote about death)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "purple-blue",
+        "where": "graphics/B2e6OPGj2Ng_8.jpg (text overlay about rewiring mind): blue-purple gradient over 53% of the card",
+        "fix": "colour comes from the real content (logos, captures); no indigo/violet accents or gradients"
+      },
+      {
+        "level": "BAN",
+        "tell": "purple-blue",
+        "where": "graphics/B2e6OPGj2Ng_10.jpg (text overlay about working on): blue-purple gradient over 47% of the card",
+        "fix": "colour comes from the real content (logos, captures); no indigo/violet accents or gradients"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/GZ56PyMfOCk_0.jpg (text about constant stimulation)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "flat-saturated-ground",
+        "where": "graphics/HMEzBAtfgUs_2.jpg (text overlay on a mask image): a flat saturated ground over 81% of the card",
+        "fix": "the real thing on the footage, or the creator's measured palette; no poster grounds"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/HMEzBAtfgUs_5.jpg (text overlay on a sunset background): 74% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/IbYOstgcpHM_1.jpg (text overlay on earth background): 51% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/NJbIaBh2iiI_5.jpg (quote about judging others)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/NQPMaojZVHo_7.jpg (a text overlay about cleaning): 57% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "neon-on-black",
+        "where": "graphics/NQPMaojZVHo_10.jpg (brain graphic with text): near-black panel (84%) lit by one bright colour (hue 195 deg)",
+        "fix": "a real dark UI (terminal, app) if the subject has one; otherwise white card, near-black ink"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/NQPMaojZVHo_10.jpg (brain graphic with text): 74% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/PWZGux9TU8A_0.jpg (text overlay about body center)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/PWZGux9TU8A_10.jpg (text overlay on dark background): 49% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/PWZGux9TU8A_11.jpg (label for base 5 top of throat): 40% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/PWZGux9TU8A_15.jpg (text label Base 5: Top of Throat): 41% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/RS5d6feEAuk_8.jpg (text overlay about negative thoughts)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/RS5d6feEAuk_17.jpg (text overlay about operating)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/VvirszqTaMI_6.jpg (text about sleeping for 25 years): 36% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "BAN",
+        "tell": "neon-on-black",
+        "where": "graphics/bVgAqppU_jE_14.jpg (blue cursive text): near-black panel (53%) lit by one bright colour (hue 195 deg)",
+        "fix": "a real dark UI (terminal, app) if the subject has one; otherwise white card, near-black ink"
+      },
+      {
+        "level": "BAN",
+        "tell": "heading-subline-rule",
+        "where": "graphics/dlkWq7so0CE_6.jpg (text card about negative thinking): a big centred heading with a small line under it and a short accent bar",
+        "fix": "one line in the speaker's words, or a real capture; no kicker/subline/accent bar stack"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/hsQ8PvwQNCM_4.jpg (YouTube channel subscription call to action)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "BAN",
+        "tell": "glow-halo",
+        "where": "graphics/i6aHYn0qg0A_5.jpg (a quote about having too much): 49% of the ring round bright shapes is halo",
+        "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/kbdQOHsEB_8_2.jpg (text overlay asking about staying calm)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      },
+      {
+        "level": "WARN",
+        "tell": "dead-centre",
+        "where": "graphics/u1RUYJZub6k_8.jpg (YouTube channel subscription call to action)",
+        "fix": "align to an edge or to the subject (head, the object); not every block on the centre line"
+      }
+    ],
+    "bans": 19,
+    "warns": 16
+  }
+}

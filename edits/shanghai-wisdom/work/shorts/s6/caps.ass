@@ -1,0 +1,186 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,YU-Helvetica,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,94,100,-5,0,1,0,0,8,0,0,0,1
+Style: Y,BodoniH,138,&H0000FCFC,&H0000FCFC,&H00000000,&H2E001C1E,-1,-1,0,0,100,112,-8,0,1,0,0,8,0,0,0,1
+Style: B,Bodoni 72,110,&H0000FCFC,&H0000FCFC,&H00000000,&H00000000,0,-1,0,0,100,108,-3,0,1,0,0,8,0,0,0,1
+Style: D,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.00,0:00:01.11,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}So yeah
+Dialogue: 2,0:00:01.13,0:00:01.53,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}if you have
+Dialogue: 3,0:00:01.55,0:00:01.95,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}24 hours
+Dialogue: 4,0:00:01.55,0:00:02.21,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}24 hours
+Dialogue: 2,0:00:02.23,0:00:03.19,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}in {\c&H00FCFC&}Shanghai{\c&HFFFFFF&}
+Dialogue: 3,0:00:03.21,0:00:03.61,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}highly
+Dialogue: 4,0:00:03.21,0:00:03.83,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}highly
+Dialogue: 3,0:00:03.29,0:00:03.69,B,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}recommend
+Dialogue: 4,0:00:03.29,0:00:03.83,B,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}recommend
+Dialogue: 2,0:00:03.85,0:00:04.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(760,1000,\blur12\alpha&HFF&)}doing this
+Dialogue: 5,0:00:04.87,0:00:05.37,D,,0,0,0,,{\an7\pos(342,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(342,0,342,1920)\t(0,260,\clip(342,0,738,1920))\t(280,480,\1a&HFF&)}m 0 0 l 396 0 l 396 94 l 0 94 {\p0}
+Dialogue: 6,0:00:04.87,0:00:05.59,D,,0,0,0,,{\an7\pos(342,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(338,0,338,1920)\t(0,260,\clip(338,0,742,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 376 0 l 396 0 l 396 3 l 376 3 m 393 0 l 396 0 l 396 20 l 393 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 376 91 l 396 91 l 396 94 l 376 94 m 393 74 l 396 74 l 396 94 l 393 94 {\p0}
+Dialogue: 2,0:00:04.87,0:00:05.59,W,,0,0,0,,{\an8\pos(540,1215)\clip(342,0,342,1920)\t(0,260,\clip(342,0,738,1920))\fad(90,0)}This is like
+Dialogue: 2,0:00:05.61,0:00:06.75,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}a
+Dialogue: 4,0:00:05.73,0:00:06.75,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(158,0,158,1920)\t(0,405,\clip(158,0,922,1920))\fad(0,60)}boardwalk
+Dialogue: 6,0:00:05.73,0:00:06.44,D,,0,0,0,,{\an7\pos(174,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(174,1282,906,1282,0,405)\t(485,525,\1a&HFF&)\t(605,645,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:06.77,0:00:07.91,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}all the
+Dialogue: 2,0:00:07.49,0:00:07.91,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}way across
+Dialogue: 2,0:00:07.93,0:00:08.67,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to see
+Dialogue: 0,0:00:08.69,0:00:10.43,D,,0,0,0,,{\an7\pos(281,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 517 0 l 517 150 l 0 150 {\p0}
+Dialogue: 2,0:00:08.69,0:00:10.43,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}the
+Dialogue: 3,0:00:09.11,0:00:09.51,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}skyline
+Dialogue: 4,0:00:09.11,0:00:10.43,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}skyline
+Dialogue: 0,0:00:10.45,0:00:11.91,D,,0,0,0,,{\an7\pos(281,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 519 0 l 519 150 l 0 150 {\p0}
+Dialogue: 5,0:00:10.45,0:00:10.95,D,,0,0,0,,{\an7\pos(277,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(277,0,277,1920)\t(0,260,\clip(277,0,803,1920))\t(280,480,\1a&HFF&)}m 0 0 l 527 0 l 527 94 l 0 94 {\p0}
+Dialogue: 6,0:00:10.45,0:00:11.40,D,,0,0,0,,{\an7\pos(277,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(273,0,273,1920)\t(0,260,\clip(273,0,807,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 507 0 l 527 0 l 527 3 l 507 3 m 524 0 l 527 0 l 527 20 l 524 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 507 91 l 527 91 l 527 94 l 507 94 m 524 74 l 527 74 l 527 94 l 524 94 {\p0}
+Dialogue: 2,0:00:10.45,0:00:11.91,W,,0,0,0,,{\an8\pos(540,1215)\clip(277,0,277,1920)\t(0,260,\clip(277,0,803,1920))\fad(90,0)}really amazing
+Dialogue: 3,0:00:11.25,0:00:11.65,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}skyline
+Dialogue: 4,0:00:11.25,0:00:11.91,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}skyline
+Dialogue: 5,0:00:11.37,0:00:11.91,D,,0,0,0,,{\an7\pos(279,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(275,0,805,1920))\blur.6\fad(0,90)}m 0 0 l 521 0 l 521 3 l 0 3 m 0 146 l 521 146 l 521 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 518 0 l 521 0 l 521 149 l 518 149 {\p0}
+Dialogue: 0,0:00:11.93,0:00:12.41,D,,0,0,0,,{\an7\pos(303,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 474 0 l 474 80 l 0 80 {\p0}
+Dialogue: 2,0:00:11.93,0:00:12.41,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}It looks really
+Dialogue: 0,0:00:12.43,0:00:13.27,D,,0,0,0,,{\an7\pos(216,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 647 0 l 647 150 l 0 150 {\p0}
+Dialogue: 3,0:00:12.43,0:00:12.83,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}futuristic
+Dialogue: 4,0:00:12.43,0:00:13.27,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}futuristic
+Dialogue: 0,0:00:13.29,0:00:14.49,D,,0,0,0,,{\an7\pos(252,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 575 0 l 575 80 l 0 80 {\p0}
+Dialogue: 2,0:00:13.29,0:00:14.49,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}So right now I'm
+Dialogue: 2,0:00:14.51,0:00:14.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}walking
+Dialogue: 5,0:00:14.87,0:00:15.37,D,,0,0,0,,{\an7\pos(453,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(453,0,453,1920)\t(0,260,\clip(453,0,627,1920))\t(280,480,\1a&HFF&)}m 0 0 l 173 0 l 173 94 l 0 94 {\p0}
+Dialogue: 6,0:00:14.87,0:00:15.82,D,,0,0,0,,{\an7\pos(453,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(449,0,449,1920)\t(0,260,\clip(449,0,631,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 153 0 l 173 0 l 173 3 l 153 3 m 170 0 l 173 0 l 173 20 l 170 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 153 91 l 173 91 l 173 94 l 153 94 m 170 74 l 173 74 l 173 94 l 170 94 {\p0}
+Dialogue: 2,0:00:14.87,0:00:16.71,W,,0,0,0,,{\an8\pos(540,1215)\clip(453,0,453,1920)\t(0,260,\clip(453,0,627,1920))\fad(90,0)}to a
+Dialogue: 3,0:00:16.35,0:00:16.71,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}tunnel
+Dialogue: 4,0:00:16.35,0:00:16.71,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}tunnel
+Dialogue: 2,0:00:16.73,0:00:17.65,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}that is
+Dialogue: 1,0:00:17.31,0:00:17.65,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}gonna take
+Dialogue: 2,0:00:17.31,0:00:17.65,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}gonna take
+Dialogue: 2,0:00:17.67,0:00:17.81,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}me
+Dialogue: 2,0:00:17.83,0:00:18.83,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to the
+Dialogue: 3,0:00:18.11,0:00:18.51,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}other side
+Dialogue: 4,0:00:18.11,0:00:18.83,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}other side
+Dialogue: 2,0:00:18.85,0:00:19.55,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}So I think it's
+Dialogue: 2,0:00:19.57,0:00:20.97,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}called the
+Dialogue: 2,0:00:19.87,0:00:20.97,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}{\c&H00FCFC&}Shanghai{\c&HFFFFFF&} or
+Dialogue: 3,0:00:20.99,0:00:21.39,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Pudong
+Dialogue: 4,0:00:20.99,0:00:21.53,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Pudong
+Dialogue: 5,0:00:21.11,0:00:21.53,D,,0,0,0,,{\an7\pos(250,1211)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(246,0,834,1920))\blur.6\fad(0,90)}m 0 0 l 580 0 l 580 3 l 0 3 m 0 146 l 580 146 l 580 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 577 0 l 580 0 l 580 149 l 577 149 {\p0}
+Dialogue: 3,0:00:21.55,0:00:21.95,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Sightseeing
+Dialogue: 4,0:00:21.55,0:00:23.25,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Sightseeing
+Dialogue: 3,0:00:21.63,0:00:22.03,B,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Tunnel
+Dialogue: 4,0:00:21.63,0:00:23.25,B,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Tunnel
+Dialogue: 2,0:00:23.27,0:00:23.75,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}then this
+Dialogue: 2,0:00:23.77,0:00:26.03,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}is the entrance, the
+Dialogue: 3,0:00:24.71,0:00:25.11,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Bund Sightseeing
+Dialogue: 4,0:00:24.71,0:00:26.03,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Bund Sightseeing
+Dialogue: 3,0:00:24.79,0:00:25.19,B,,0,0,0,,{\an8\move(540,1396,540,1366,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Tunnel
+Dialogue: 4,0:00:24.79,0:00:26.03,B,,0,0,0,,{\an8\move(540,1396,540,1366,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Tunnel
+Dialogue: 5,0:00:26.05,0:00:26.55,D,,0,0,0,,{\an7\pos(314,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(314,0,314,1920)\t(0,260,\clip(314,0,766,1920))\t(280,480,\1a&HFF&)}m 0 0 l 452 0 l 452 94 l 0 94 {\p0}
+Dialogue: 6,0:00:26.05,0:00:27.00,D,,0,0,0,,{\an7\pos(314,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(310,0,310,1920)\t(0,260,\clip(310,0,770,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 432 0 l 452 0 l 452 3 l 432 3 m 449 0 l 452 0 l 452 20 l 449 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 432 91 l 452 91 l 452 94 l 432 94 m 449 74 l 452 74 l 452 94 l 449 94 {\p0}
+Dialogue: 2,0:00:26.05,0:00:27.77,W,,0,0,0,,{\an8\pos(540,1215)\clip(314,0,314,1920)\t(0,260,\clip(314,0,766,1920))\fad(90,0)}So, we got it
+Dialogue: 2,0:00:27.79,0:00:28.97,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}It's only {\c&H00FCFC&}51{\c&HFFFFFF&}
+Dialogue: 2,0:00:28.99,0:00:31.05,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}to go
+Dialogue: 3,0:00:30.33,0:00:30.73,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Seven
+Dialogue: 4,0:00:30.33,0:00:31.05,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Seven
+Dialogue: 3,0:00:30.41,0:00:30.81,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}dollars
+Dialogue: 4,0:00:30.41,0:00:31.05,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}dollars
+Dialogue: 2,0:00:31.07,0:00:31.87,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to go in one
+Dialogue: 2,0:00:31.89,0:00:32.98,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}way
+Dialogue: 5,0:00:33.15,0:00:33.65,D,,0,0,0,,{\an7\pos(342,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(342,0,342,1920)\t(0,260,\clip(342,0,738,1920))\t(280,480,\1a&HFF&)}m 0 0 l 396 0 l 396 94 l 0 94 {\p0}
+Dialogue: 6,0:00:33.15,0:00:33.97,D,,0,0,0,,{\an7\pos(342,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(338,0,338,1920)\t(0,260,\clip(338,0,742,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 376 0 l 396 0 l 396 3 l 376 3 m 393 0 l 396 0 l 396 20 l 393 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 376 91 l 396 91 l 396 94 l 376 94 m 393 74 l 396 74 l 396 94 l 393 94 {\p0}
+Dialogue: 2,0:00:33.15,0:00:33.97,W,,0,0,0,,{\an8\pos(540,1215)\clip(342,0,342,1920)\t(0,260,\clip(342,0,738,1920))\fad(90,0)}This is like
+Dialogue: 2,0:00:33.99,0:00:35.57,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}an
+Dialogue: 3,0:00:34.13,0:00:34.53,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}underwater
+Dialogue: 4,0:00:34.13,0:00:35.57,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}underwater
+Dialogue: 3,0:00:34.21,0:00:34.61,B,,0,0,0,,{\an8\move(540,1396,540,1366,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}tunnel
+Dialogue: 4,0:00:34.21,0:00:35.57,B,,0,0,0,,{\an8\move(540,1396,540,1366,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}tunnel
+Dialogue: 2,0:00:35.59,0:00:39.35,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}that goes
+Dialogue: 1,0:00:37.13,0:00:39.35,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}from the
+Dialogue: 2,0:00:37.13,0:00:39.35,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}from the
+Dialogue: 2,0:00:39.37,0:00:40.29,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}main part
+Dialogue: 2,0:00:39.77,0:00:40.29,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}of {\c&H00FCFC&}Shanghai{\c&HFFFFFF&}
+Dialogue: 2,0:00:40.31,0:00:42.19,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to
+Dialogue: 4,0:00:40.91,0:00:42.19,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(250,0,250,1920)\t(0,300,\clip(250,0,830,1920))\fad(0,60)\t(1160,1280,\alpha&HFF&)}Pudong
+Dialogue: 6,0:00:40.91,0:00:41.51,D,,0,0,0,,{\an7\pos(266,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(266,1282,814,1282,0,300)\t(380,420,\1a&HFF&)\t(500,540,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 7,0:00:41.87,0:00:42.19,D,,0,0,0,,{\an7\pos(250,1274)\bord0\shad0\p1\1c&H00E3FF&\clip(250,0,250,1920)\t(0,180,\clip(250,0,830,1920))\t(200,320,\1a&HFF&)}m 0 0 l 580 0 l 580 141 l 0 141 {\p0}
+Dialogue: 8,0:00:41.87,0:00:42.19,Y,,0,0,0,,{\an8\pos(540,1264)\1c&H101010&\bord0\shad0\clip(250,0,250,1920)\t(0,180,\clip(250,0,830,1920))\t(200,320,\alpha&HFF&)}Pudong
+Dialogue: 2,0:00:42.21,0:00:43.19,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}so right
+Dialogue: 1,0:00:42.87,0:00:43.19,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}now we're
+Dialogue: 2,0:00:42.87,0:00:43.19,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}now we're
+Dialogue: 2,0:00:43.21,0:00:43.84,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}crossing underwater
+Dialogue: 2,0:00:43.86,0:00:45.57,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}to the
+Dialogue: 3,0:00:45.09,0:00:45.49,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}other side
+Dialogue: 4,0:00:45.09,0:00:45.57,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}other side
+Dialogue: 2,0:00:45.59,0:00:46.95,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}of the city
+Dialogue: 2,0:00:46.97,0:00:47.67,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}We just crossed
+Dialogue: 5,0:00:47.69,0:00:48.19,D,,0,0,0,,{\an7\pos(462,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(462,0,462,1920)\t(0,260,\clip(462,0,618,1920))\t(280,480,\1a&HFF&)}m 0 0 l 156 0 l 156 94 l 0 94 {\p0}
+Dialogue: 6,0:00:47.69,0:00:48.64,D,,0,0,0,,{\an7\pos(462,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(458,0,458,1920)\t(0,260,\clip(458,0,622,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 136 0 l 156 0 l 156 3 l 136 3 m 153 0 l 156 0 l 156 20 l 153 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 136 91 l 156 91 l 156 94 l 136 94 m 153 74 l 156 74 l 156 94 l 153 94 {\p0}
+Dialogue: 2,0:00:47.69,0:00:48.83,W,,0,0,0,,{\an8\pos(540,1215)\clip(462,0,462,1920)\t(0,260,\clip(462,0,618,1920))\fad(90,0)\t(900,1140,\blur12\alpha&HFF&)}the
+Dialogue: 3,0:00:47.89,0:00:48.29,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}tunnel
+Dialogue: 4,0:00:47.89,0:00:48.83,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(700,940,\blur12\alpha&HFF&)}tunnel
+Dialogue: 5,0:00:48.01,0:00:48.83,D,,0,0,0,,{\an7\pos(300,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(296,0,784,1920))\blur.6\fad(0,90)\t(700,940,\blur12\alpha&HFF&)}m 0 0 l 480 0 l 480 3 l 0 3 m 0 146 l 480 146 l 480 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 478 0 l 480 0 l 480 149 l 478 149 {\p0}
+Dialogue: 2,0:00:48.85,0:00:49.77,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}we're here on
+Dialogue: 2,0:00:49.79,0:00:49.96,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}the
+Dialogue: 3,0:00:49.97,0:00:49.96,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}other side
+Dialogue: 4,0:00:49.97,0:00:49.96,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}other side
+Dialogue: 2,0:00:49.98,0:00:51.39,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}about to go up
+Dialogue: 2,0:00:51.41,0:00:52.17,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to
+Dialogue: 3,0:00:51.61,0:00:52.01,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}the tower
+Dialogue: 4,0:00:51.61,0:00:52.17,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}the tower
+Dialogue: 5,0:00:52.19,0:00:52.69,D,,0,0,0,,{\an7\pos(295,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(295,0,295,1920)\t(0,260,\clip(295,0,785,1920))\t(280,480,\1a&HFF&)}m 0 0 l 489 0 l 489 94 l 0 94 {\p0}
+Dialogue: 6,0:00:52.19,0:00:52.99,D,,0,0,0,,{\an7\pos(295,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(291,0,291,1920)\t(0,260,\clip(291,0,789,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 469 0 l 489 0 l 489 3 l 469 3 m 486 0 l 489 0 l 489 20 l 486 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 469 91 l 489 91 l 489 94 l 469 94 m 486 74 l 489 74 l 489 94 l 486 94 {\p0}
+Dialogue: 2,0:00:52.19,0:00:52.99,W,,0,0,0,,{\an8\pos(540,1215)\clip(295,0,295,1920)\t(0,260,\clip(295,0,785,1920))\fad(90,0)}like I said just
+Dialogue: 2,0:00:53.01,0:00:53.47,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}coming here
+Dialogue: 2,0:00:53.49,0:00:54.23,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}to
+Dialogue: 3,0:00:53.63,0:00:54.03,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}the tower
+Dialogue: 4,0:00:53.63,0:00:54.23,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}the tower
+Dialogue: 5,0:00:53.75,0:00:54.23,D,,0,0,0,,{\an7\pos(213,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(209,0,871,1920))\blur.6\fad(0,90)}m 0 0 l 653 0 l 653 3 l 0 3 m 0 146 l 653 146 l 653 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 650 0 l 653 0 l 653 149 l 650 149 {\p0}
+Dialogue: 2,0:00:54.25,0:00:54.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}going
+Dialogue: 2,0:00:54.87,0:00:56.33,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to the
+Dialogue: 3,0:00:55.19,0:00:55.59,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}skyline
+Dialogue: 4,0:00:55.19,0:00:56.33,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}skyline
+Dialogue: 5,0:00:56.35,0:00:56.85,D,,0,0,0,,{\an7\pos(355,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(355,0,355,1920)\t(0,260,\clip(355,0,725,1920))\t(280,480,\1a&HFF&)}m 0 0 l 369 0 l 369 94 l 0 94 {\p0}
+Dialogue: 6,0:00:56.35,0:00:57.30,D,,0,0,0,,{\an7\pos(355,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(351,0,351,1920)\t(0,260,\clip(351,0,729,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 349 0 l 369 0 l 369 3 l 349 3 m 366 0 l 369 0 l 369 20 l 366 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 349 91 l 369 91 l 369 94 l 349 94 m 366 74 l 369 74 l 369 94 l 366 94 {\p0}
+Dialogue: 2,0:00:56.35,0:00:57.45,W,,0,0,0,,{\an8\pos(540,1215)\clip(355,0,355,1920)\t(0,260,\clip(355,0,725,1920))\fad(90,0)}{\c&H00FCFC&}Shanghai{\c&HFFFFFF&}
+Dialogue: 4,0:00:56.81,0:00:57.45,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(279,0,279,1920)\t(0,315,\clip(279,0,801,1920))\fad(0,60)}skyline
+Dialogue: 6,0:00:56.81,0:00:57.42,D,,0,0,0,,{\an7\pos(295,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(295,1282,785,1282,0,315)\t(395,435,\1a&HFF&)\t(515,555,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:57.47,0:00:58.89,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and then going
+Dialogue: 2,0:00:58.91,0:00:59.57,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to the
+Dialogue: 3,0:00:59.15,0:00:59.55,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}garden
+Dialogue: 4,0:00:59.15,0:00:59.57,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}garden
+Dialogue: 2,0:00:59.59,0:01:01.13,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}you can
+Dialogue: 2,0:01:00.73,0:01:01.13,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}pretty much
+Dialogue: 2,0:01:01.15,0:01:01.31,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}do
+Dialogue: 5,0:01:01.33,0:01:01.83,D,,0,0,0,,{\an7\pos(413,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(413,0,413,1920)\t(0,260,\clip(413,0,667,1920))\t(280,480,\1a&HFF&)}m 0 0 l 254 0 l 254 94 l 0 94 {\p0}
+Dialogue: 6,0:01:01.33,0:01:02.28,D,,0,0,0,,{\an7\pos(413,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(409,0,409,1920)\t(0,260,\clip(409,0,671,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 234 0 l 254 0 l 254 3 l 234 3 m 251 0 l 254 0 l 254 20 l 251 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 234 91 l 254 91 l 254 94 l 234 94 m 251 74 l 254 74 l 254 94 l 251 94 {\p0}
+Dialogue: 2,0:01:01.33,0:01:02.61,W,,0,0,0,,{\an8\pos(540,1215)\clip(413,0,413,1920)\t(0,260,\clip(413,0,667,1920))\fad(90,0)\t(1040,1280,\blur12\alpha&HFF&)}that in
+Dialogue: 3,0:01:01.67,0:01:02.07,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}one day
+Dialogue: 4,0:01:01.67,0:01:02.61,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(700,940,\blur12\alpha&HFF&)}one day
+Dialogue: 5,0:01:01.79,0:01:02.61,D,,0,0,0,,{\an7\pos(256,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(252,0,828,1920))\blur.6\fad(0,90)\t(700,940,\blur12\alpha&HFF&)}m 0 0 l 568 0 l 568 3 l 0 3 m 0 146 l 568 146 l 568 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 565 0 l 568 0 l 568 149 l 565 149 {\p0}
+Dialogue: 2,0:01:02.63,0:01:03.81,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}just look at this
+Dialogue: 3,0:01:03.83,0:01:04.23,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}so
+Dialogue: 4,0:01:03.83,0:01:06.00,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}so
+Dialogue: 3,0:01:03.91,0:01:04.31,Y,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}beautiful
+Dialogue: 4,0:01:03.91,0:01:06.00,Y,,0,0,0,,{\an8\move(540,1332,540,1302,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}beautiful
+Dialogue: 3,0:01:06.45,0:01:06.85,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}so insane
+Dialogue: 4,0:01:06.45,0:01:07.61,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(920,1160,\blur12\alpha&HFF&)}so insane
+Dialogue: 2,0:01:07.63,0:01:08.53,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}like these
+Dialogue: 1,0:01:07.99,0:01:08.53,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}people is
+Dialogue: 2,0:01:07.99,0:01:08.53,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}people is
+Dialogue: 2,0:01:08.55,0:01:09.73,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}like really
+Dialogue: 2,0:01:09.13,0:01:09.73,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}good always
+Dialogue: 2,0:01:09.75,0:01:10.51,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}with the
+Dialogue: 3,0:01:10.09,0:01:10.49,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}lights
+Dialogue: 4,0:01:10.09,0:01:10.51,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}lights
+Dialogue: 2,0:01:10.53,0:01:11.67,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}like the
+Dialogue: 3,0:01:11.37,0:01:11.67,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}lights
+Dialogue: 4,0:01:11.37,0:01:11.67,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}lights
+Dialogue: 2,0:01:11.69,0:01:12.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}are always
+Dialogue: 4,0:01:12.31,0:01:12.85,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(248,0,248,1920)\t(0,360,\clip(248,0,832,1920))\fad(0,60)}on point
+Dialogue: 6,0:01:12.31,0:01:12.97,D,,0,0,0,,{\an7\pos(264,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(264,1282,816,1282,0,360)\t(440,480,\1a&HFF&)\t(560,600,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:01:12.87,0:01:14.18,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(1070,1310,\blur12\alpha&HFF&)}here in {\c&H00FCFC&}China{\c&HFFFFFF&}

@@ -1,0 +1,448 @@
+<title>Dan Autopilot Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: dark-first control-room page in Dan's black/yellow; a sticky section rail, one wide column for diagrams, cards only where they separate real objects */
+:root{
+  --bg:#0e0e0c; --panel:#171714; --panel2:#1f1f1b; --fg:#f3f1e7; --muted:#a6a394;
+  --line:#2c2b25; --line2:#4a483e; --accent:#ffd21f; --accent-ink:#121210; --ok:#5fc583; --warn:#f0a35e;
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f7f5ec; --panel:#ffffff; --panel2:#efecdf; --fg:#15140f; --muted:#5f5c50;
+  --line:#e2dfd0; --line2:#bdb9a6; --accent:#f2bf00; --accent-ink:#15140f; --ok:#1f8a4c; --warn:#b4530d; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f7f5ec; --panel:#ffffff; --panel2:#efecdf; --fg:#15140f; --muted:#5f5c50;
+  --line:#e2dfd0; --line2:#bdb9a6; --accent:#f2bf00; --accent-ink:#15140f; --ok:#1f8a4c; --warn:#b4530d; color-scheme:light}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{padding-block:56px 40px;display:grid;gap:22px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{margin:0;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(38px,8vw,92px);line-height:.92;letter-spacing:-.02em;text-wrap:balance}
+.hero h1 span{color:var(--accent)}
+.hero p{margin:0;max-width:62ch;font-size:18px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+.stat{background:var(--panel);padding:16px 18px;display:grid;gap:2px}
+.stat b{font-family:var(--display);font-stretch:115%;font-weight:800;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.statusbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pill{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.pill.ok{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+.pill.warn{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+.pill.run{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* section rail */
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.rail .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.rail a{flex:none;text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+nav.rail a:hover,nav.rail a:focus-visible{color:var(--fg);border-color:var(--line2);outline:none}
+
+section{padding-block:56px 8px;display:grid;gap:18px;scroll-margin-top:60px}
+h2{margin:0;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(24px,3.6vw,36px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2 small{display:block;font-family:var(--mono);font-stretch:100%;font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h3{margin:0;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:17px}
+p{margin:0}
+.lede{max-width:68ch;color:var(--muted);font-size:16px}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;word-break:break-word}
+
+/* diagrams */
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.scroll{overflow-x:auto;padding:18px}
+figure svg{display:block;width:100%;min-width:760px;height:auto;color:var(--fg)}
+figcaption{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.d-box{fill:var(--panel2);stroke:var(--line2);stroke-width:1.2}
+.d-zone{fill:none;stroke:var(--line2);stroke-dasharray:4 4;stroke-width:1}
+.d-hot{fill:var(--accent);stroke:var(--accent)}
+.d-t{fill:var(--fg);font-family:var(--display);font-stretch:110%;font-weight:800;font-size:13px}
+.d-s{fill:var(--muted);font-family:var(--body);font-size:11px}
+.d-hot-t{fill:var(--accent-ink);font-family:var(--display);font-stretch:110%;font-weight:800;font-size:13px}
+.d-hot-s{fill:var(--accent-ink);font-family:var(--body);font-size:11px;opacity:.8}
+.d-l{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.d-a{stroke:var(--line2);stroke-width:1.4;fill:none}
+.d-dash{stroke:var(--accent);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.d-chip{fill:var(--bg);stroke:var(--line2)}
+.d-bar{fill:var(--line2)}
+.d-bar-hot{fill:var(--accent)}
+.d-grid{stroke:var(--line);stroke-width:1}
+.d-head{fill:var(--line2)}
+.d-head-hot{fill:var(--accent)}
+
+/* cards & lists */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card p,.card li{color:var(--muted);font-size:14px}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.lane{display:grid;grid-template-columns:52px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.lane .tag{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:26px;width:52px;height:52px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--accent-ink)}
+.lane > div{min-width:0;display:grid;gap:8px}
+.lane .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lane .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lane ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14px}
+.lanes{display:grid;gap:12px}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.imp div{background:var(--panel);padding:14px 16px;display:grid;gap:4px;min-width:0}
+.imp b{font-size:14px}
+.imp span{font-size:13px;color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.hi{color:var(--accent);font-weight:600}
+
+/* checklist */
+.progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress b{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:8px}
+.check{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;align-items:start}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.check input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.check > div{display:grid;gap:4px;min-width:0}
+.check .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.check label{font-weight:600;cursor:pointer}
+.check .when{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.check p{font-size:14px;color:var(--muted)}
+.check.done{opacity:.55}
+.check.done label{text-decoration:line-through}
+
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 12px;max-width:80ch}
+.note.warn{border-color:var(--warn)}
+footer{padding-block:56px 72px;color:var(--muted);font-size:13px;display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (max-width:560px){.lane{grid-template-columns:1fr}.hero{padding-block:36px 28px}}
+</style>
+
+<header class="wrap hero">
+  <div class="eyebrow">Dan Mejia · DepthMe · content system</div>
+  <h1>Drop it in Drive.<br><span>Swipe</span> to post.</h1>
+  <p>One raw video becomes 20-30 finished pieces: planned by Claude with Dan's skills, rendered on RTX 5090s, checked, and waiting on your phone. Nothing goes live until you swipe right.</p>
+  <div class="stats">
+    <div class="stat"><b>20-30</b><span>pieces per Dan video</span></div>
+    <div class="stat"><b>10/day</b><span>DepthMe target</span></div>
+    <div class="stat"><b>≤10</b><span>5090 workers at once</span></div>
+    <div class="stat"><b>~35 min</b><span>drop to swipeable (target)</span></div>
+    <div class="stat"><b>2 × 3</b><span>brands × platforms</span></div>
+  </div>
+  <div class="statusbar"><span class="pill ok">Built</span><span>All four parts, tested together on this Mac against stand-ins for Drive, RunPod and Postiz.</span></div>
+  <div class="statusbar"><span class="pill run">Running</span><span>DepthMe top-creator research for the 10-a-day plan.</span></div>
+  <div class="statusbar"><span class="pill warn">Next</span><span>Connect the accounts below, then the first real batch on a 5090.</span></div>
+</header>
+
+<nav class="rail" aria-label="Sections"><div class="wrap">
+  <a href="#system">System</a><a href="#lifecycle">Piece lifecycle</a><a href="#scale">Speed &amp; scale</a><a href="#capabilities">Capabilities</a><a href="#lanes">What each lane built</a><a href="#improved">What we improved</a><a href="#connect">Connect checklist</a><a href="#depthme">DepthMe research</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="system">
+  <h2><small>Architecture</small>How a video moves through the system</h2>
+  <p class="lede">Top row thinks and renders, middle row stores, bottom row is where you decide. The VPS never renders and the GPUs never decide.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1090 430" role="img" aria-label="Drive inboxes feed a watcher that stores raw files in R2 and rows in Postgres; the job loop sends work to RunPod 5090 workers and to Claude Code; finished videos land in R2; the swipe app shows them on your phone and sends approved pieces to Postiz, which posts to YouTube, Instagram and TikTok.">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker>
+        <marker id="a1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head-hot"/></marker>
+      </defs>
+      <!-- row labels -->
+      <text x="20" y="40" class="d-l">THINK + RENDER</text>
+      <text x="20" y="180" class="d-l">STORE</text>
+      <text x="20" y="340" class="d-l">DECIDE + POST</text>
+      <!-- top row -->
+      <rect x="20" y="50" width="160" height="60" rx="8" class="d-box"/><text x="100" y="76" text-anchor="middle" class="d-t">Drive inboxes</text><text x="100" y="94" text-anchor="middle" class="d-s">Dan · DepthMe</text>
+      <rect x="240" y="50" width="160" height="60" rx="8" class="d-box"/><text x="320" y="76" text-anchor="middle" class="d-t">Drive watcher</text><text x="320" y="94" text-anchor="middle" class="d-s">checks every 60 s</text>
+      <rect x="460" y="50" width="160" height="60" rx="8" class="d-box"/><text x="540" y="76" text-anchor="middle" class="d-t">Job loop</text><text x="540" y="94" text-anchor="middle" class="d-s">orchestrator</text>
+      <rect x="680" y="50" width="380" height="60" rx="8" class="d-box"/><text x="696" y="68" class="d-t">RunPod · RTX 5090</text>
+      <rect x="696" y="78" width="104" height="24" rx="5" class="d-chip"/><text x="748" y="94" text-anchor="middle" class="d-s">transcribe</text>
+      <rect x="810" y="78" width="110" height="24" rx="5" class="d-chip"/><text x="865" y="94" text-anchor="middle" class="d-s">render × N</text>
+      <rect x="930" y="78" width="114" height="24" rx="5" class="d-chip"/><text x="987" y="94" text-anchor="middle" class="d-s">QA</text>
+      <!-- middle row -->
+      <rect x="20" y="190" width="160" height="64" rx="8" class="d-box"/><text x="100" y="218" text-anchor="middle" class="d-t">Hermes alerts</text><text x="100" y="236" text-anchor="middle" class="d-s">WhatsApp · Telegram</text>
+      <rect x="240" y="190" width="160" height="64" rx="8" class="d-box"/><text x="320" y="218" text-anchor="middle" class="d-t">Postgres</text><text x="320" y="236" text-anchor="middle" class="d-s">sources · pieces · jobs</text>
+      <rect x="460" y="190" width="160" height="64" rx="8" class="d-box"/><text x="540" y="218" text-anchor="middle" class="d-t">Claude Code</text><text x="540" y="236" text-anchor="middle" class="d-s">Dan + DepthMe skills</text>
+      <rect x="900" y="190" width="160" height="64" rx="8" class="d-box"/><text x="980" y="218" text-anchor="middle" class="d-t">Cloudflare R2</text><text x="980" y="236" text-anchor="middle" class="d-s">raw · bundles · finals</text>
+      <!-- bottom row -->
+      <rect x="20" y="350" width="160" height="60" rx="8" class="d-box"/><text x="100" y="376" text-anchor="middle" class="d-t">Platforms</text><text x="100" y="394" text-anchor="middle" class="d-s">YouTube · IG · TikTok</text>
+      <rect x="240" y="350" width="160" height="60" rx="8" class="d-box"/><text x="320" y="376" text-anchor="middle" class="d-t">Postiz</text><text x="320" y="394" text-anchor="middle" class="d-s">slots · rate limit</text>
+      <rect x="460" y="350" width="160" height="60" rx="8" class="d-box"/><text x="540" y="376" text-anchor="middle" class="d-t">Swipe app</text><text x="540" y="394" text-anchor="middle" class="d-s">feeds · carousels</text>
+      <rect x="680" y="350" width="160" height="60" rx="8" class="d-hot"/><text x="760" y="376" text-anchor="middle" class="d-hot-t">You</text><text x="760" y="394" text-anchor="middle" class="d-hot-s">swipe · record · upload</text>
+      <!-- arrows -->
+      <line x1="182" y1="80" x2="238" y2="80" class="d-a" marker-end="url(#a1)"/><text x="210" y="72" text-anchor="middle" class="d-l">new file</text>
+      <path d="M320 50V30H1074V222H1063" class="d-a" marker-end="url(#a1)"/><text x="600" y="24" text-anchor="middle" class="d-l">raw file copied to R2</text>
+      <line x1="320" y1="112" x2="320" y2="188" class="d-a" marker-end="url(#a1)"/><text x="312" y="154" text-anchor="end" class="d-l">row: uploaded</text>
+      <line x1="398" y1="188" x2="478" y2="113" class="d-a" marker-end="url(#a1)"/><text x="446" y="160" class="d-l">claims jobs</text>
+      <line x1="560" y1="112" x2="560" y2="188" class="d-a" marker-end="url(#a1)"/><text x="568" y="154" class="d-l">claude -p · plan / refix</text>
+      <line x1="458" y1="222" x2="403" y2="222" class="d-a" marker-end="url(#a1)"/><text x="430" y="214" text-anchor="middle" class="d-l">writes</text>
+      <line x1="622" y1="80" x2="678" y2="80" class="d-dash" marker-end="url(#a1h)"/><text x="650" y="72" text-anchor="middle" class="d-l">≤10 jobs</text>
+      <line x1="980" y1="112" x2="980" y2="188" class="d-a" marker-end="url(#a1)"/><text x="972" y="154" text-anchor="end" class="d-l">video · thumb · qa</text>
+      <line x1="238" y1="222" x2="183" y2="222" class="d-a" marker-end="url(#a1)"/><text x="211" y="214" text-anchor="middle" class="d-l">reads</text>
+      <line x1="372" y1="256" x2="496" y2="347" class="d-a" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="410" y="312" text-anchor="end" class="d-l">feed · swipes</text>
+      <path d="M980 256V322H580V347" class="d-a" marker-end="url(#a1)"/><text x="790" y="316" text-anchor="middle" class="d-l">stream · direct uploads</text>
+      <line x1="623" y1="380" x2="677" y2="380" class="d-a" marker-start="url(#a1)" marker-end="url(#a1)"/><text x="650" y="372" text-anchor="middle" class="d-l">swipe</text>
+      <line x1="458" y1="380" x2="403" y2="380" class="d-a" marker-end="url(#a1)"/><text x="431" y="372" text-anchor="middle" class="d-l">approve</text>
+      <line x1="238" y1="380" x2="183" y2="380" class="d-a" marker-end="url(#a1)"/><text x="211" y="372" text-anchor="middle" class="d-l">posts</text>
+    </svg>
+    </div>
+    <figcaption>Everything left of RunPod runs in one Docker stack on the Hostinger VPS. Only the yellow dashed hop costs GPU money. You are the only step that can publish.</figcaption>
+  </figure>
+</section>
+
+<section id="lifecycle">
+  <h2><small>State machine</small>The life of one piece</h2>
+  <p class="lede">Every Short, long-form and carousel is a row in <code>pieces</code> that moves through these states. The swipe app and the job loop only ever move it along these arrows.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1040 330" role="img" aria-label="A piece goes planned, rendering, ready, approved, scheduled, posted. Failed QA retries up to twice. Swipe left rejects; swipe up sends a fix note back to Claude, which re-plans it. Carousels skip the GPU and are drawn by the app.">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker>
+        <marker id="a2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head-hot"/></marker>
+      </defs>
+      <rect x="20" y="160" width="130" height="44" rx="22" class="d-box"/><text x="85" y="187" text-anchor="middle" class="d-t">planned</text>
+      <rect x="194" y="160" width="130" height="44" rx="22" class="d-box"/><text x="259" y="187" text-anchor="middle" class="d-t">rendering</text>
+      <rect x="368" y="160" width="130" height="44" rx="22" class="d-hot"/><text x="433" y="187" text-anchor="middle" class="d-hot-t">ready</text>
+      <rect x="542" y="160" width="130" height="44" rx="22" class="d-box"/><text x="607" y="187" text-anchor="middle" class="d-t">approved</text>
+      <rect x="716" y="160" width="130" height="44" rx="22" class="d-box"/><text x="781" y="187" text-anchor="middle" class="d-t">scheduled</text>
+      <rect x="890" y="160" width="130" height="44" rx="22" class="d-box"/><text x="955" y="187" text-anchor="middle" class="d-t">posted</text>
+      <rect x="194" y="60" width="130" height="44" rx="22" class="d-box"/><text x="259" y="80" text-anchor="middle" class="d-t">qa_failed</text><text x="259" y="95" text-anchor="middle" class="d-s">parked after 2</text>
+      <rect x="194" y="262" width="130" height="44" rx="22" class="d-box"/><text x="259" y="289" text-anchor="middle" class="d-t">fix_requested</text>
+      <rect x="542" y="262" width="130" height="44" rx="22" class="d-box"/><text x="607" y="289" text-anchor="middle" class="d-t">rejected</text>
+      <line x1="152" y1="182" x2="192" y2="182" class="d-a" marker-end="url(#a2)"/><text x="172" y="174" text-anchor="middle" class="d-l">GPU</text>
+      <line x1="326" y1="182" x2="366" y2="182" class="d-a" marker-end="url(#a2)"/><text x="346" y="174" text-anchor="middle" class="d-l">pass</text>
+      <line x1="500" y1="182" x2="540" y2="182" class="d-a" marker-end="url(#a2)"/><text x="520" y="174" text-anchor="middle" class="d-l">→</text>
+      <line x1="674" y1="182" x2="714" y2="182" class="d-a" marker-end="url(#a2)"/><text x="694" y="174" text-anchor="middle" class="d-l">slot</text>
+      <line x1="848" y1="182" x2="888" y2="182" class="d-a" marker-end="url(#a2)"/><text x="868" y="174" text-anchor="middle" class="d-l">live</text>
+      <line x1="244" y1="158" x2="244" y2="106" class="d-a" marker-end="url(#a2)"/><text x="238" y="136" text-anchor="end" class="d-l">QA fails</text>
+      <line x1="274" y1="106" x2="274" y2="158" class="d-a" marker-end="url(#a2)"/><text x="280" y="136" class="d-l">retry ≤2</text>
+      <line x1="410" y1="206" x2="322" y2="261" class="d-a" marker-end="url(#a2)"/><text x="384" y="244" class="d-l">swipe ↑ note</text>
+      <line x1="470" y1="206" x2="560" y2="260" class="d-a" marker-end="url(#a2)"/><text x="530" y="228" class="d-l">swipe ←</text>
+      <path d="M192 284H85V206" class="d-a" marker-end="url(#a2)"/><text x="138" y="304" text-anchor="middle" class="d-l">Claude re-edits</text>
+      <path d="M85 158V32H433V158" class="d-dash" marker-end="url(#a2h)"/><text x="259" y="24" text-anchor="middle" class="d-l">4x5 carousel: the app draws it, no GPU</text>
+    </svg>
+    </div>
+    <figcaption>"Ready" is the only state you see in the feed. Swipe right moves it on to Postiz; swipe up loops it back through Claude with your note; swipe left records the reason so the next batch learns.</figcaption>
+  </figure>
+</section>
+
+<section id="scale">
+  <h2><small>Speed &amp; scale</small>One drop, thirty pieces, about half an hour</h2>
+  <p class="lede">The slow part on this Mac is encoding on the CPU. On 5090s, encoding drops to seconds, so the batch is limited by how many workers run at once and by Claude's planning time.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Timeline of one 30-piece batch: download and transcribe 0 to 5 minutes on one GPU, Claude plans 5 to 15, three render waves of 10 GPUs from 15 to 34, pieces reach the feed by about 38 minutes.">
+      <line x1="150" y1="20" x2="150" y2="262" class="d-grid"/><line x1="350" y1="20" x2="350" y2="262" class="d-grid"/><line x1="550" y1="20" x2="550" y2="262" class="d-grid"/><line x1="750" y1="20" x2="750" y2="262" class="d-grid"/><line x1="950" y1="20" x2="950" y2="262" class="d-grid"/>
+      <text x="140" y="49" text-anchor="end" class="d-s">Download + transcribe</text><rect x="150" y="32" width="100" height="26" rx="4" class="d-bar-hot"/><text x="258" y="49" class="d-l">1 GPU</text>
+      <text x="140" y="89" text-anchor="end" class="d-s">Claude plans the slate</text><rect x="250" y="72" width="200" height="26" rx="4" class="d-bar"/><text x="458" y="89" class="d-l">subagents in parallel</text>
+      <text x="140" y="129" text-anchor="end" class="d-s">Render wave 1</text><rect x="450" y="112" width="140" height="26" rx="4" class="d-bar-hot"/><text x="598" y="129" class="d-l">10 GPUs</text>
+      <text x="140" y="169" text-anchor="end" class="d-s">Render wave 2</text><rect x="570" y="152" width="140" height="26" rx="4" class="d-bar-hot"/><text x="718" y="169" class="d-l">10 GPUs</text>
+      <text x="140" y="209" text-anchor="end" class="d-s">Render wave 3</text><rect x="690" y="192" width="140" height="26" rx="4" class="d-bar-hot"/><text x="838" y="209" class="d-l">10 GPUs</text>
+      <text x="140" y="249" text-anchor="end" class="d-s">Arriving in your feed</text><rect x="590" y="232" width="320" height="26" rx="4" class="d-bar"/><text x="918" y="249" class="d-l">done ~38</text>
+      <line x1="150" y1="266" x2="950" y2="266" class="d-a"/>
+      <text x="150" y="284" text-anchor="middle" class="d-l">0 min</text><text x="350" y="284" text-anchor="middle" class="d-l">10</text><text x="550" y="284" text-anchor="middle" class="d-l">20</text><text x="750" y="284" text-anchor="middle" class="d-l">30</text><text x="950" y="284" text-anchor="middle" class="d-l">40</text>
+    </svg>
+    </div>
+    <figcaption>Targets, drawn to scale, until the first 5090 benchmark replaces them. Pieces land in the feed as each finishes, so you can start swiping around minute 22.</figcaption>
+  </figure>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Step</th><th>This Mac (M1 Pro)</th><th>One RTX 5090</th></tr></thead>
+    <tbody>
+      <tr><td>Transcribe 1 h of speech</td><td class="n">20-40 min</td><td class="n hi">1-2 min</td></tr>
+      <tr><td>Cut-out Dan for the giant word, 60 s of 4K</td><td class="n">10-20 min</td><td class="n hi">~1 min</td></tr>
+      <tr><td>360 reframe, 10 min of .insv to 4K</td><td class="n">30-60 min</td><td class="n hi">3-6 min</td></tr>
+      <tr><td>Encode one 90 s Short</td><td class="n">1-2 min</td><td class="n hi">5-10 s</td></tr>
+      <tr><td>Encode a 15 min 4K long-form</td><td class="n">45-90 min</td><td class="n hi">3-5 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Levers to scale further</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Lever</th><th>Now</th><th>Turn it up when</th><th>Cost of turning it</th></tr></thead>
+    <tbody>
+      <tr><td>RunPod max workers</td><td class="n">10</td><td>30 lets a whole batch render in one wave (~7 min)</td><td>Same GPU-minutes, just in parallel; raise the endpoint's worker cap</td></tr>
+      <tr><td>Claude plans at once (<code>MAX_CLAUDE</code>)</td><td class="n">1</td><td>Several videos dropped the same hour</td><td>Uses your plan's limits faster (Max plan)</td></tr>
+      <tr><td>Postiz posts per hour (<code>API_LIMIT</code>)</td><td class="n">30</td><td>Both brands posting 20+ a day</td><td>Free on self-hosted; platforms still cap per account</td></tr>
+      <tr><td>Brands</td><td class="n">2</td><td>A third channel family (e.g. a book account)</td><td>One schema value, one Drive inbox, one Postiz client</td></tr>
+      <tr><td>Formats</td><td class="n">3</td><td>New shape (e.g. 1:1, podcasts)</td><td>One recipe skill plus one format value</td></tr>
+      <tr><td>Learning loop</td><td>reject reasons + fix notes</td><td>Post metrics have a few weeks of data</td><td>Planner reads <code>post_metrics</code> and conversions to pick hooks</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">RunPod 5090: about $0.69-0.99/h as a pod, about $1.58/h serverless (per second, idle is free). Ten workers for twenty minutes is roughly $5 a batch. The VPS stays one KVM 4 plan because it never renders.</p>
+</section>
+
+<section id="capabilities">
+  <h2><small>Capabilities</small>What the system can do today</h2>
+  <div class="grid">
+    <div class="card"><h3>Every Dan format</h3><p>360 vlogs, interviews and monk talks, guided meditations, the book documentary, and 60-90 s Shorts chopped from any of them, each by its approved recipe.</p></div>
+    <div class="card"><h3>Two brands</h3><p>Dan and DepthMe in one pipeline, with their own Drive inbox, channels and voice. Filter Dan, DepthMe or All anywhere in the app.</p></div>
+    <div class="card"><h3>Carousels</h3><p>4:5 Instagram and TikTok slides from 13 storyline templates, Storyblocks backgrounds, Dan's type, and a quality check on every slide.</p></div>
+    <div class="card"><h3>Record or upload</h3><p>Shoot on the phone or pick a file; it uploads straight to R2 and enters the same pipeline as Drive.</p></div>
+    <div class="card"><h3>Swipe review</h3><p>A TikTok-style 9:16 feed and a YouTube 16:9 feed. Right approves, left rejects, up sends a fix note. 5 s undo.</p></div>
+    <div class="card"><h3>Calendar and slots</h3><p>Approved pieces spread into Postiz time slots under the hourly limit. The app's calendar mirrors what is scheduled.</p></div>
+    <div class="card"><h3>Insights</h3><p>Views and growth per post and per account, plus DepthMe installs, trials and paid from a signed webhook.</p></div>
+    <div class="card"><h3>Alerts and chat</h3><p>Hermes tells you when a batch is ready or something fails, on WhatsApp or Telegram, and answers "status".</p></div>
+  </div>
+</section>
+
+<section id="lanes">
+  <h2><small>The build</small>What each lane built</h2>
+  <p class="lede">Four sessions built in parallel against one shared contract (<code>deploy/CONTRACTS.md</code>, <code>schema.sql</code>, <code>.env.example</code>), each owning its own folders.</p>
+  <div class="lanes">
+    <div class="lane"><div class="tag">A</div><div>
+      <h3>Format skills</h3>
+      <div class="cols">
+        <div><span class="k">Built</span><ul>
+          <li><code>dan-shorts-chop</code>: 20-30 Shorts per source, from the Shanghai, Great Wall and night-interview recipes</li>
+          <li><code>dan-guided-meditation</code>: the Phangan format</li>
+          <li><code>dan-book-doc</code>: the faceless documentary pipeline</li>
+          <li>A "server mode" in each that writes pieces and render bundles</li>
+        </ul></div>
+        <div><span class="k">Added on your asks</span><ul>
+          <li><code>dan-brand-callouts</code>: real-logo chips when Dan names an app</li>
+          <li>Social safe zones: top 288 px and right 192 px kept clear</li>
+          <li><code>dan-niche-research</code>: top creators in Dan's niche</li>
+        </ul></div>
+      </div>
+    </div></div>
+    <div class="lane"><div class="tag">B</div><div>
+      <h3>GPU rendering</h3>
+      <div class="cols">
+        <div><span class="k">Built</span><ul>
+          <li><code>tools/venc.py</code>: one switch, libx264 on the Mac, NVENC on the 5090</li>
+          <li>RunPod worker image and handler, run locally too</li>
+          <li>Built-in transcription job and a 5090 benchmark</li>
+          <li><code>runpod-render</code> skill and setup guide</li>
+        </ul></div>
+        <div><span class="k">Added on your asks</span><ul>
+          <li><code>dan-360-angles</code>: the Angle Studio for picking 360 camera angles live</li>
+          <li>Click-free audio across angle switches</li>
+        </ul></div>
+      </div>
+    </div></div>
+    <div class="lane"><div class="tag">C</div><div>
+      <h3>VPS stack</h3>
+      <div class="cols">
+        <div><span class="k">Built</span><ul>
+          <li>One Docker Compose stack: Caddy, Postgres, Postiz, watcher, job loop, Hermes, app</li>
+          <li>Drive watcher for two inboxes, signed in as you</li>
+          <li>Job loop: GPU jobs, QA retries, Claude plans and fixes</li>
+          <li><code>dan-autopilot</code> and <code>drive-intake</code> skills</li>
+          <li>End-to-end test with stand-ins</li>
+        </ul></div>
+        <div><span class="k">Added on your asks</span><ul>
+          <li>WhatsApp alerts (Evolution API) and Telegram groups</li>
+          <li>Claude runs on your subscription, no API bill</li>
+          <li>Engine sync script that ships your memories to the server</li>
+        </ul></div>
+      </div>
+    </div></div>
+    <div class="lane"><div class="tag">D</div><div>
+      <h3>Swipe app and publishing</h3>
+      <div class="cols">
+        <div><span class="k">Built</span><ul>
+          <li>Phone app: Shorts, YouTube, Reels, Create, Record, Calendar, Queue, Profile, Assistant</li>
+          <li>Swipe gestures with undo, editable captions</li>
+          <li>Postiz publisher with time slots and retries</li>
+          <li><code>content-db</code> and <code>postiz-publish</code> skills, full Postiz setup guide</li>
+        </ul></div>
+        <div><span class="k">Added on your asks</span><ul>
+          <li>Carousel Studio and <code>dan-carousel</code></li>
+          <li>Record and upload straight to R2</li>
+          <li>Dan / DepthMe brands, calendar, insights, conversions</li>
+        </ul></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="improved">
+  <h2><small>Decisions</small>What we improved along the way</h2>
+  <div class="imp">
+    <div><b>Contract first</b><span>Shared schema and file ownership written before any code, so four builders never collided.</span></div>
+    <div><b>One way in</b><span>Drive and phone uploads both end as an "uploaded" row; only the job loop creates transcribe jobs.</span></div>
+    <div><b>Mac stays identical</b><span>The GPU switch leaves every Mac command byte-for-byte unchanged; a test proves it.</span></div>
+    <div><b>Carousels skip the GPU</b><span>The app draws slides with the same renderer as its preview, so what you swipe is what posts.</span></div>
+    <div><b>QA gates</b><span>Videos retry twice then park. Slides are checked for safe area, 4.5:1 contrast and word limits.</span></div>
+    <div><b>No surprise bills</b><span>Claude on the server uses your subscription; Storyblocks images are licensed once and cached.</span></div>
+    <div><b>Your own Google login</b><span>The watcher reads Drive as you, so nothing is shared with a robot account.</span></div>
+    <div><b>Fast phone uploads</b><span>Straight to R2 in 8 MB parts, with automatic fallback through the server.</span></div>
+    <div><b>Safe publishing</b><span>Approvals spread across Postiz slots under the hourly limit; TikTok stays private until its audit.</span></div>
+    <div><b>Signed events only</b><span>The conversions webhook rejects anything without a valid signature.</span></div>
+    <div><b>Fixed in the integration test</b><span>A schema line that needed a Postgres add-on, and an app startup crash in dev mode.</span></div>
+    <div><b>Graphics clear of the UI</b><span>Text and logos stay out of the TikTok, Reels and Shorts buttons.</span></div>
+  </div>
+</section>
+
+<section id="connect">
+  <h2><small>Before deploy</small>Connect checklist</h2>
+  <p class="lede">Every account the system talks to, in the order to set them up. Keys go into <code>deploy/.env</code> on the server from your own terminal, never into a chat. Ticks are saved in this browser only.</p>
+  <div class="progress"><div class="bar"><i id="barfill"></i></div><b id="count">0 / 15 connected</b></div>
+  <div class="checks" id="checks">
+    <div class="check"><input type="checkbox" id="ck-vps"><div><div class="top"><label for="ck-vps">Hostinger VPS and domain</label><span class="when">Start here</span></div><p>KVM 4 (4 vCPU, 16 GB), Ubuntu, SSH access. Point <code>app.</code> and <code>post.</code> at it. Guide: <code>deploy/vps/README.md</code> §1-2.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-claude"><div><div class="top"><label for="ck-claude">Claude subscription token</label><span class="when">Brain</span></div><p>Run <code>claude setup-token</code> on the Mac, then set <code>CLAUDE_CODE_OAUTH_TOKEN</code>. Max plan recommended for 20-30 pieces per drop.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-r2"><div><div class="top"><label for="ck-r2">Cloudflare R2</label><span class="when">Storage</span></div><p>Bucket <code>dan-content</code>, an API token (<code>R2_ACCOUNT_ID</code>, <code>R2_ACCESS_KEY_ID</code>, <code>R2_SECRET_ACCESS_KEY</code>), and the CORS rule from <code>deploy/app/README.md</code>.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-registry"><div><div class="top"><label for="ck-registry">Docker Hub or GitHub registry</label><span class="when">GPU image</span></div><p>Somewhere to push the worker image so RunPod can pull it.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-runpod"><div><div class="top"><label for="ck-runpod">RunPod</label><span class="when">Render</span></div><p>API key and a serverless 5090 endpoint, max 10 workers (<code>RUNPOD_API_KEY</code>, <code>RUNPOD_ENDPOINT_ID</code>). Run the benchmark first. Guide: <code>deploy/runpod/README.md</code>.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-drive"><div><div class="top"><label for="ck-drive">Google Drive</label><span class="when">Intake</span></div><p>A Google Cloud project with the Drive API and a desktop OAuth client; sign in once with <code>drive_login.py</code>. Folder ids for the Dan inbox, the DepthMe inbox and the output folder.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-postiz"><div><div class="top"><label for="ck-postiz">Postiz</label><span class="when">Publishing</span></div><p>Admin account on <code>post.</code>, registration closed, API key into <code>POSTIZ_API_KEY</code>. Guide: <code>deploy/app/POSTIZ_SETUP.md</code>.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-youtube"><div><div class="top"><label for="ck-youtube">YouTube (Dan)</label><span class="when">Channel</span></div><p>Google Cloud OAuth web app with the YouTube Data API (<code>YOUTUBE_CLIENT_ID</code> and secret), then connect @danfreemind in Postiz.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-instagram"><div><div class="top"><label for="ck-instagram">Instagram (Dan and DepthMe)</label><span class="when">Channel</span></div><p>A Meta developer app (<code>FACEBOOK_APP_ID</code> and secret). Both accounts must be Business or Creator, linked to a Facebook Page.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-tiktok"><div><div class="top"><label for="ck-tiktok">TikTok (Dan)</label><span class="when">Channel</span></div><p>A TikTok developer app with Content Posting (<code>TIKTOK_CLIENT_ID</code> and secret). Posts stay private until TikTok audits the app.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-storyblocks"><div><div class="top"><label for="ck-storyblocks">Storyblocks API</label><span class="when">Carousels</span></div><p>Four keys: public, private, user id, project id.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-telegram"><div><div class="top"><label for="ck-telegram">Telegram bot</label><span class="when">Alerts</span></div><p>A bot from BotFather (<code>TELEGRAM_BOT_TOKEN</code>) and your chat id; optionally a group.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-whatsapp"><div><div class="top"><label for="ck-whatsapp">WhatsApp (optional)</label><span class="when">Alerts</span></div><p>Pair the Evolution API once by QR, then pick the alert groups (<code>WA_ALERT_JIDS</code>).</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-app"><div><div class="top"><label for="ck-app">Swipe app password</label><span class="when">Login</span></div><p>Run <code>npm run hash-password</code> on the server and set <code>APP_PASSWORD_HASH</code>. No <code>.env</code> file next to the app.</p></div></div>
+    <div class="check"><input type="checkbox" id="ck-conv"><div><div class="top"><label for="ck-conv">DepthMe conversions (optional)</label><span class="when">Insights</span></div><p>Set <code>CONVERSION_WEBHOOK_SECRET</code>; DepthMe's backend sends signed install, trial and paid events.</p></div></div>
+  </div>
+</section>
+
+<section id="depthme">
+  <h2><small>In progress</small>DepthMe: learn from the winners, then post 10 a day</h2>
+  <p class="lede">A research session is studying the top creators around DepthMe's world: affirmations, mental fitness, journaling, shadow work, manifestation, meditation apps and faceless quote pages. It measures their breakout posts against their average posts, so every rule comes with real views behind it.</p>
+  <div class="grid">
+    <div class="card"><h3>What it measures</h3><ul><li>The hook and first 3 seconds</li><li>Length, pace, cuts and captions</li><li>Fonts, colours and graphic devices</li><li>Sound and trending audio</li><li>Carousel slide structure and CTAs</li></ul></div>
+    <div class="card"><h3>The psychology</h3><ul><li>Identity and "this is me" moments</li><li>Curiosity gaps and pattern breaks</li><li>Validation and relatability</li><li>The promise of a change</li><li>Proof from the comments</li></ul></div>
+    <div class="card"><h3>What we get</h3><ul><li>A report with views behind every claim</li><li>A hook bank and psychology playbook</li><li><code>depthme-daily-10</code>: the 10-a-day slate</li><li>3-5 DepthMe graphic templates with samples</li></ul></div>
+  </div>
+  <p class="note">It copies structure and psychology, never other creators' words or footage, and DepthMe speaks as DepthMe. Nothing posts without your swipe.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <span>Files: <code>deploy/CONTRACTS.md</code> · <code>deploy/schema.sql</code> · <code>deploy/.env.example</code> · <code>deploy/vps/</code> · <code>deploy/runpod/</code> · <code>deploy/app/</code></span>
+  <span>Sources: <a href="https://docs.postiz.com/public-api/introduction">Postiz public API</a> · <a href="https://hermes-agent.nousresearch.com/docs/">Hermes Agent docs</a> · <a href="https://www.runpod.io/pricing">RunPod pricing</a></span>
+</footer>
+
+<script>
+(function(){
+  var KEY='autopilot-connect-v1', saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+  var boxes=[].slice.call(document.querySelectorAll('#checks input[type=checkbox]'));
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){b.closest('.check').classList.toggle('done',b.checked);if(b.checked)n++;});
+    document.getElementById('count').textContent=n+' / '+boxes.length+' connected';
+    document.getElementById('barfill').style.width=(boxes.length?n/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.id];
+    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}paint();});
+  });
+  paint();
+})();
+</script>

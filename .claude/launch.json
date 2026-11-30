@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "monkqa-gfx",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "/Users/aktorking/Downloads/danmejia-engine/edits/monk-qa/gfx"],
+      "port": 8765
+    }
+  ]
+}

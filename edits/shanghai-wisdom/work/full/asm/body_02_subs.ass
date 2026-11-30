@@ -1,0 +1,161 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,47,&H00E6FBFF,&H00E6FBFF,&H00000000,&H64000000,0,-1,0,0,100,100,0.2,0,1,0,3,5,0,0,0,1
+Style: H,YU-Helvetica,66,&H00F7F8FA,&H00F7F8FA,&H00000000,&H78000000,-1,0,0,0,100,100,-1.5,0,1,0,4,5,0,0,0,1
+Style: HY,BodoniH,80,&H0000E3FF,&H0000E3FF,&H00000000,&H78000000,-1,-1,0,0,100,100,-1,0,1,0,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.54,0:00:03.18,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you know I always think
+Dialogue: 0,0:00:03.20,0:00:04.54,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}about this like how they
+Dialogue: 0,0:00:04.56,0:00:06.34,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}did it before like a hundred
+Dialogue: 0,0:00:06.36,0:00:08.02,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}years ago go how people
+Dialogue: 0,0:00:08.04,0:00:08.92,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}will come just here and
+Dialogue: 0,0:00:08.94,0:00:11.20,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}explore freely not get lost
+Dialogue: 0,0:00:11.22,0:00:12.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I mean getting lost is
+Dialogue: 0,0:00:12.90,0:00:14.90,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}part of the adventure but
+Dialogue: 0,0:00:14.92,0:00:15.92,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}everything is way more
+Dialogue: 0,0:00:15.94,0:00:17.36,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}convenient because you know
+Dialogue: 0,0:00:17.38,0:00:18.08,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I was speaking with my
+Dialogue: 0,0:00:18.10,0:00:19.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}friends and he was kind of
+Dialogue: 0,0:00:19.76,0:00:20.80,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}complaining you know it's
+Dialogue: 0,0:00:20.82,0:00:22.96,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}12 hours in a plane just
+Dialogue: 0,0:00:22.98,0:00:24.06,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}complaining just all this
+Dialogue: 0,0:00:24.08,0:00:25.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}rumination all this noise
+Dialogue: 0,0:00:25.94,0:00:28.23,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}about 12 hours because I'm going from
+Dialogue: 0,0:00:28.25,0:00:31.87,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}Shanghai to Dallas, and it's 12 hours
+Dialogue: 0,0:00:32.03,0:00:35.59,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}So he's like, yeah, that sucks
+Dialogue: 0,0:00:35.73,0:00:36.89,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}And I'm like, it sucks, bro
+Dialogue: 0,0:00:37.09,0:00:38.05,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}What do you mean it sucks
+Dialogue: 0,0:00:38.07,0:00:39.71,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}Like, this is unbelievable
+Dialogue: 0,0:00:39.73,0:00:41.87,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that you can even do this
+Dialogue: 0,0:00:42.13,0:00:43.79,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}It is unbelievable that you can
+Dialogue: 0,0:00:43.81,0:00:46.39,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}just take 12 hours, probably I will
+Dialogue: 0,0:00:46.41,0:00:47.99,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}be sleeping, and then I just wake
+Dialogue: 0,0:00:48.01,0:00:49.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}up in a totally different city
+Dialogue: 0,0:00:50.27,0:00:51.31,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}Imagine if a hundred years
+Dialogue: 0,0:00:51.33,0:00:52.47,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you will tell your {\c&H00E3FF&}ancestors{\c&HE6FBFF&}
+Dialogue: 0,0:00:52.99,0:00:53.97,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that, you know
+Dialogue: 0,0:00:53.99,0:00:55.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that in 12 hours, you're
+Dialogue: 0,0:00:55.47,0:00:55.97,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}gonna be in the other
+Dialogue: 0,0:00:55.99,0:00:56.53,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}side of the {\c&H00E3FF&}planet{\c&HE6FBFF&}
+Dialogue: 0,0:00:56.55,0:00:58.39,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}They will say oh this is
+Dialogue: 0,0:00:58.41,0:01:01.13,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}witchcraft{\c&HE6FBFF&} this is this is not
+Dialogue: 0,0:01:01.15,0:01:03.41,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}real this is probably the
+Dialogue: 0,0:01:03.43,0:01:05.43,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}gods taking you they will find
+Dialogue: 0,0:01:05.45,0:01:07.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}something superstitious in
+Dialogue: 0,0:01:07.85,0:01:11.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}order to just make sense of what
+Dialogue: 0,0:01:11.67,0:01:13.51,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this what's happening that you're
+Dialogue: 0,0:01:13.53,0:01:15.33,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}taking an airplane crossing
+Dialogue: 0,0:01:15.61,0:01:18.21,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}continents just to be
+Dialogue: 0,0:01:18.23,0:01:20.43,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}somewhere else so for me every
+Dialogue: 0,0:01:20.45,0:01:23.73,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}time I see that my mind is
+Dialogue: 0,0:01:23.75,0:01:25.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}complaining I always try
+Dialogue: 0,0:01:25.47,0:01:26.65,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}to see the root of things
+Dialogue: 0,0:01:26.67,0:01:27.92,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}like I said complaining
+Dialogue: 0,0:01:27.94,0:01:30.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}about the weather is raining
+Dialogue: 0,0:01:30.14,0:01:31.70,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}bro I cannot do anything
+Dialogue: 0,0:01:31.72,0:01:33.54,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}about the rain complaining
+Dialogue: 0,0:01:33.56,0:01:35.50,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that I have 12 hours in
+Dialogue: 0,0:01:35.52,0:01:37.44,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}airplane bro it's a {\c&H00E3FF&}magical{\c&HE6FBFF&}
+Dialogue: 0,0:01:37.46,0:01:38.78,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}thing that I get to do
+Dialogue: 0,0:01:38.80,0:01:40.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}these things because that's
+Dialogue: 0,0:01:40.02,0:01:40.68,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}one of the things that you
+Dialogue: 0,0:01:40.70,0:01:42.16,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}gotta {\c&H00E3FF&}reframe{\c&HE6FBFF&} you don't
+Dialogue: 0,0:01:42.18,0:01:43.79,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}have to do things you get to
+Dialogue: 0,0:01:43.81,0:01:45.42,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}do things and that's the
+Dialogue: 0,0:01:45.44,0:01:47.48,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}amazing part about being {\c&H00E3FF&}alive{\c&HE6FBFF&}
+Dialogue: 0,0:01:47.50,0:01:49.62,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you know you get to do so
+Dialogue: 0,0:01:49.64,0:01:51.12,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}many things but nowadays
+Dialogue: 0,0:01:51.14,0:01:52.52,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}it's like oh I have to do
+Dialogue: 0,0:01:52.54,0:01:54.02,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this I have to do that my
+Dialogue: 0,0:01:54.04,0:01:54.84,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}brother you don't have to
+Dialogue: 0,0:01:54.86,0:01:55.66,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}do anything you can just
+Dialogue: 0,0:01:55.68,0:01:56.72,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}sit and do nothing and just
+Dialogue: 0,0:01:56.74,0:01:58.66,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}run but you get to do these
+Dialogue: 0,0:01:58.68,0:01:59.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}things you get to use your
+Dialogue: 0,0:01:59.76,0:02:01.44,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}body you get to explore
+Dialogue: 0,0:02:01.46,0:02:03.02,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}you get to see you know
+Dialogue: 0,0:02:03.04,0:02:04.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so you got to {\c&H00E3FF&}reframe{\c&HE6FBFF&} this
+Dialogue: 0,0:02:04.76,0:02:06.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}as a positive thing and yeah
+Dialogue: 0,0:02:06.90,0:02:10.54,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I get to see Shanghai so
+Dialogue: 0,0:02:10.56,0:02:11.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}this is the situation here
+Dialogue: 0,0:02:11.62,0:02:12.50,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a lot of people has been
+Dialogue: 0,0:02:12.52,0:02:13.40,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}asking me about the deal with
+Dialogue: 0,0:02:13.42,0:02:14.66,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the payment I'm just gonna
+Dialogue: 0,0:02:14.68,0:02:15.64,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}get me something to drink
+Dialogue: 0,0:02:15.66,0:02:16.68,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}because I'm really thirsty
+Dialogue: 0,0:02:16.70,0:02:18.56,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}electrolyte you have
+Dialogue: 0,0:02:18.58,0:02:22.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}electrolyte too hot salt soda
+Dialogue: 0,0:02:22.76,0:02:25.18,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}water that's amazing okay
+Dialogue: 0,0:02:25.20,0:02:27.32,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so how much my bro five
+Dialogue: 0,0:02:27.34,0:02:30.24,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}five so this is the situation
+Dialogue: 0,0:02:30.26,0:02:32.58,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}here you get to {\c&H00E3FF&}Alipay{\c&HE6FBFF&}
+Dialogue: 0,0:02:32.60,0:02:35.36,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then you just scan this
+Dialogue: 0,0:02:35.38,0:02:37.00,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}QR code and then he say
+Dialogue: 0,0:02:37.02,0:02:40.04,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}five you put five pay and
+Dialogue: 0,0:02:40.06,0:02:40.94,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then that's it you put your
+Dialogue: 0,0:02:40.96,0:02:43.76,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}code, security code and
+Dialogue: 0,0:02:43.78,0:02:44.60,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then that's it thank you
+Dialogue: 0,0:02:44.62,0:02:46.24,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}xièxie so that's it and the
+Dialogue: 0,0:02:46.26,0:02:46.94,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}only thing you have to do
+Dialogue: 0,0:02:46.96,0:02:48.74,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is put your American or
+Dialogue: 0,0:02:48.76,0:02:50.14,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your foreigner credit card
+Dialogue: 0,0:02:50.16,0:02:53.44,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}into {\c&H00E3FF&}Alipay{\c&HE6FBFF&} and then you do
+Dialogue: 0,0:02:53.46,0:02:54.82,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a two-step verification so
+Dialogue: 0,0:02:54.84,0:02:56.35,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}they send you a code you
+Dialogue: 0,0:02:56.37,0:02:57.89,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and I think you also got to
+Dialogue: 0,0:02:57.91,0:02:59.73,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}put your ID send a copy of
+Dialogue: 0,0:02:59.75,0:03:00.73,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your ID or like a picture
+Dialogue: 0,0:03:00.75,0:03:02.25,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}of your ID of you and then
+Dialogue: 0,0:03:02.27,0:03:03.46,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that's it you can use your
+Dialogue: 0,0:03:03.48,0:03:06.58,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}U.S. credit card in here
+Dialogue: 0,0:03:06.60,0:03:08.88,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}in China or your foreigner
+Dialogue: 0,0:03:09.62,0:03:12.01,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}credit card in China they usually try
+Dialogue: 0,0:03:12.03,0:03:14.81,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}charge three percent which is not that
+Dialogue: 0,0:03:14.83,0:03:16.73,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}bad I mean you're somewhere else that
+Dialogue: 0,0:03:16.75,0:03:19.31,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}is pretty rigid about the payments
+Dialogue: 0,0:03:19.93,0:03:21.25,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}so yeah you can just use
+Dialogue: 0,0:03:21.27,0:03:22.95,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}your credit card here really
+Dialogue: 0,0:03:22.97,0:03:24.87,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}easy no problem if we're
+Dialogue: 0,0:03:24.89,0:03:25.59,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}coming here and I'm like
+Dialogue: 0,0:03:25.61,0:03:26.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}oh you gotta use WeChat you
+Dialogue: 0,0:03:26.71,0:03:27.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}gotta use this application
+Dialogue: 0,0:03:27.39,0:03:28.37,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I'm not gonna be able to
+Dialogue: 0,0:03:28.39,0:03:29.69,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}use my credit card always
+Dialogue: 0,0:03:29.71,0:03:30.83,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}illusions{\c&HE6FBFF&} of the mind the
+Dialogue: 0,0:03:30.85,0:03:31.87,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}only thing the only {\c&H00E3FF&}tip{\c&HE6FBFF&}
+Dialogue: 0,0:03:31.89,0:03:32.81,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}that I can give you is that
+Dialogue: 0,0:03:32.83,0:03:35.31,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}anything below 200 yuan I
+Dialogue: 0,0:03:35.33,0:03:36.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}don't think they charge you
+Dialogue: 0,0:03:36.11,0:03:37.09,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}a fee but anything above
+Dialogue: 0,0:03:37.11,0:03:38.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}200 yuan they charge you a
+Dialogue: 0,0:03:38.47,0:03:39.63,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}fee so you can tell these
+Dialogue: 0,0:03:39.65,0:03:40.79,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}people hey can you {\c&H00E3FF&}split{\c&HE6FBFF&}
+Dialogue: 0,0:03:40.81,0:03:42.53,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the payments you know 50 100
+Dialogue: 0,0:03:42.55,0:03:44.25,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and then you don't have to
+Dialogue: 0,0:03:44.27,0:03:45.79,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}pay the fee so this is the
+Dialogue: 0,0:03:45.81,0:03:47.07,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}{\c&H00E3FF&}tip{\c&HE6FBFF&} of the day wisdom of
+Dialogue: 0,0:03:47.09,0:03:48.87,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the day let me see this is
+Dialogue: 0,0:03:48.89,0:03:50.29,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}amazing you see all this
+Dialogue: 0,0:03:50.31,0:03:52.27,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}architecture from the French
+Dialogue: 0,0:03:52.29,0:03:54.51,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}from the British so crazy
+Dialogue: 0,0:03:54.53,0:03:56.21,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}and you're in China so I'm
+Dialogue: 0,0:03:56.23,0:03:57.71,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}walking to this {\c&H00E3FF&}tunnel{\c&HE6FBFF&} and
+Dialogue: 0,0:03:57.73,0:03:59.49,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}let's see how it goes so
+Dialogue: 0,0:03:59.51,0:04:01.51,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}we finally arrived it's
+Dialogue: 0,0:04:01.53,0:04:03.31,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}right next to the KFC and
+Dialogue: 0,0:04:03.33,0:04:04.45,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}then this is the entrance
+Dialogue: 0,0:04:04.55,0:04:06.33,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}the Bund Sightseeing {\c&H00E3FF&}Tunnel{\c&HE6FBFF&}
+Dialogue: 0,0:04:06.69,0:04:08.29,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I didn't know you can do this
+Dialogue: 0,0:04:08.31,0:04:09.33,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}I thought it was only ferry
+Dialogue: 0,0:04:09.43,0:04:11.57,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}but we are here
+Dialogue: 0,0:04:11.69,0:04:13.15,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}So let's see what is the
+Dialogue: 0,0:04:13.17,0:04:14.11,S,,0,0,0,,{\an5\pos(960,928)\blur1.2\alpha&HFF&\t(0,90,\blur0\alpha&H00&)\fad(0,80)}deal with this {\c&H00E3FF&}tunnel{\c&HE6FBFF&}

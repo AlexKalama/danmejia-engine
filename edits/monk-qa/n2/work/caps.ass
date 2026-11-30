@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Public Sans,56,&H00CEF0FD,&H00CEF0FD,&H00101010,&H8C000000,0,-1,0,0,100,100,0,0,1,2,2,2,192,192,292,1
+Style: G,Public Sans,56,&HFF000000,&HFF000000,&H8A000000,&HFF000000,0,-1,0,0,100,100,0,0,1,9,0,2,192,192,292,1
+Style: H1,YU-Helvetica,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H82000000,0,0,0,0,94,100,-3,0,1,5,3,8,150,150,0,1
+Style: H2,BodoniH,150,&H0000E3FF,&H0000E3FF,&H78000000,&H82000000,0,0,0,0,100,108,-6,0,1,5,4,8,150,150,0,1
+Style: B,YU-Helvetica,190,&H0000E3FF,&H0000E3FF,&H00000000,&H96000000,0,0,0,0,96,100,-6,0,1,0,6,8,150,150,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:01.27,C,,0,0,0,,{\fad(90,90)}As we learn the journey,
+Dialogue: 1,0:00:01.28,0:00:02.27,C,,0,0,0,,{\fad(90,90)}the monk life journey,
+Dialogue: 1,0:00:02.28,0:00:04.41,C,,0,0,0,,{\fad(90,90)}through meditation,\Nthrough Dhamma,
+Dialogue: 1,0:00:04.42,0:00:05.73,C,,0,0,0,,{\fad(90,90)}through brotherhood,
+Dialogue: 1,0:00:05.74,0:00:09.82,C,,0,0,0,,{\fad(90,90)}through just living in\Nnature for 30 days.
+Dialogue: 1,0:00:10.86,0:00:12.19,C,,0,0,0,,{\fad(90,90)}The first 10 days, like I said,
+Dialogue: 1,0:00:12.20,0:00:13.15,C,,0,0,0,,{\fad(90,90)}it was pretty hard.
+Dialogue: 1,0:00:13.16,0:00:13.69,C,,0,0,0,,{\fad(90,90)}But like I said,
+Dialogue: 1,0:00:13.70,0:00:15.80,C,,0,0,0,,{\fad(90,90)}we start learning\Nabout Dhamma.
+Dialogue: 1,0:00:22.50,0:00:24.99,C,,0,0,0,,{\fad(90,90)}So, all these\NDhamma concepts
+Dialogue: 1,0:00:25.00,0:00:27.57,C,,0,0,0,,{\fad(90,90)}start to impact my mind.
+Dialogue: 1,0:00:27.58,0:00:29.45,C,,0,0,0,,{\fad(90,90)}It's like, as soon as I see
+Dialogue: 1,0:00:29.46,0:00:30.29,C,,0,0,0,,{\fad(90,90)}that I was complaining,
+Dialogue: 1,0:00:30.30,0:00:31.41,C,,0,0,0,,{\fad(90,90)}I was like, yeah,
+Dialogue: 1,0:00:31.42,0:00:33.12,C,,0,0,0,,{\fad(90,90)}the Buddha was right.
+Dialogue: 1,0:00:33.34,0:00:33.99,C,,0,0,0,,{\fad(90,90)}Life is suffering,
+Dialogue: 1,0:00:34.00,0:00:35.55,C,,0,0,0,,{\fad(90,90)}and I'm suffering\Nfor no reason.
+Dialogue: 1,0:00:35.56,0:00:37.26,C,,0,0,0,,{\fad(90,90)}Like, why am I suffering?
+Dialogue: 1,0:00:37.77,0:00:40.84,C,,0,0,0,,{\fad(90,90)}So, after maybe,\Nyeah, the 12 day,
+Dialogue: 1,0:00:40.85,0:00:42.91,C,,0,0,0,,{\fad(90,90)}after like so many\Nhours of meditation,
+Dialogue: 1,0:00:42.92,0:00:44.45,C,,0,0,0,,{\fad(90,90)}after so many hours
+Dialogue: 1,0:00:44.46,0:00:45.81,C,,0,0,0,,{\fad(90,90)}just observing my mind,
+Dialogue: 1,0:00:45.82,0:00:46.89,C,,0,0,0,,{\fad(90,90)}observing these thoughts,
+Dialogue: 1,0:00:46.90,0:00:48.70,C,,0,0,0,,{\fad(90,90)}observing this rumination,
+Dialogue: 1,0:00:49.10,0:00:51.00,C,,0,0,0,,{\fad(90,90)}learning about\Nthe Dhamma.
+Dialogue: 1,0:00:52.53,0:00:53.82,C,,0,0,0,,{\fad(90,90)}At some point,
+Dialogue: 1,0:00:54.04,0:00:56.88,C,,0,0,0,,{\fad(90,90)}I woke up in my tent,
+Dialogue: 1,0:00:57.24,0:00:58.86,C,,0,0,0,,{\fad(90,90)}and then I opened my eyes,
+Dialogue: 1,0:00:59.26,0:01:01.27,C,,0,0,0,,{\fad(90,90)}and then my\Nmind was quiet.
+Dialogue: 1,0:01:01.28,0:01:03.24,C,,0,0,0,,{\fad(90,90)}I was like, okay,
+Dialogue: 1,0:01:03.25,0:01:03.95,C,,0,0,0,,{\fad(90,90)}where's this guy?
+Dialogue: 1,0:01:03.96,0:01:04.77,C,,0,0,0,,{\fad(90,90)}Where you at, critic?
+Dialogue: 1,0:01:04.78,0:01:08.29,C,,0,0,0,,{\fad(90,90)}Like, and then\Ninstead of focusing
+Dialogue: 1,0:01:08.30,0:01:10.09,C,,0,0,0,,{\fad(90,90)}on the inner critic,
+Dialogue: 1,0:01:10.10,0:01:10.91,C,,0,0,0,,{\fad(90,90)}I remember, like,
+Dialogue: 1,0:01:10.92,0:01:11.95,C,,0,0,0,,{\fad(90,90)}bring your mind back.
+Dialogue: 1,0:01:11.96,0:01:12.92,C,,0,0,0,,{\fad(90,90)}Be here.

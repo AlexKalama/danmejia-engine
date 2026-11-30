@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Public Sans,56,&H00CEF0FD,&H00CEF0FD,&H00101010,&H8C000000,0,-1,0,0,100,100,0,0,1,2,2,2,192,192,292,1
+Style: G,Public Sans,56,&HFF000000,&HFF000000,&H8A000000,&HFF000000,0,-1,0,0,100,100,0,0,1,9,0,2,192,192,292,1
+Style: H1,YU-Helvetica,74,&H00FFFFFF,&H00FFFFFF,&H64000000,&H82000000,0,0,0,0,94,100,-3,0,1,5,3,8,150,150,0,1
+Style: H2,BodoniH,150,&H0000E3FF,&H0000E3FF,&H78000000,&H82000000,0,0,0,0,100,108,-6,0,1,5,4,8,150,150,0,1
+Style: B,YU-Helvetica,190,&H0000E3FF,&H0000E3FF,&H00000000,&H96000000,0,0,0,0,96,100,-6,0,1,0,6,8,150,150,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.14,0:00:02.42,C,,0,0,0,,{\fad(90,90)}My goal in life is\Nto enjoy existence.
+Dialogue: 1,0:00:02.55,0:00:03.29,C,,0,0,0,,{\fad(90,90)}And the only way
+Dialogue: 1,0:00:03.30,0:00:04.39,C,,0,0,0,,{\fad(90,90)}you can enjoy existence
+Dialogue: 1,0:00:04.40,0:00:07.17,C,,0,0,0,,{\fad(90,90)}is if you don't have\Nsuffering in your mind.
+Dialogue: 1,0:00:07.18,0:00:08.29,C,,0,0,0,,{\fad(90,90)}If you don't have
+Dialogue: 1,0:00:15.98,0:00:17.31,C,,0,0,0,,{\fad(90,90)}So that's my goal.
+Dialogue: 1,0:00:17.32,0:00:18.69,C,,0,0,0,,{\fad(90,90)}And then furthermore,
+Dialogue: 1,0:00:18.70,0:00:20.71,C,,0,0,0,,{\fad(90,90)}helping other people\Nenjoy existence,
+Dialogue: 1,0:00:20.72,0:00:22.70,C,,0,0,0,,{\fad(90,90)}because as human beings,
+Dialogue: 1,0:00:22.71,0:00:24.48,C,,0,0,0,,{\fad(90,90)}what else do\Nwe have to do?
+Dialogue: 1,0:00:24.49,0:00:25.43,C,,0,0,0,,{\fad(90,90)}Enjoy the time,
+Dialogue: 1,0:00:25.44,0:00:27.42,C,,0,0,0,,{\fad(90,90)}the short time\Nwe have here,
+Dialogue: 1,0:00:27.43,0:00:28.39,C,,0,0,0,,{\fad(90,90)}because it's really short,
+Dialogue: 1,0:00:28.40,0:00:29.35,C,,0,0,0,,{\fad(90,90)}the time we have here.
+Dialogue: 1,0:00:29.36,0:00:31.24,C,,0,0,0,,{\fad(90,90)}Like in one of the\Nreflections,
+Dialogue: 1,0:00:31.25,0:00:31.90,C,,0,0,0,,{\fad(90,90)}you know, they say like,
+Dialogue: 1,0:00:43.62,0:00:45.77,C,,0,0,0,,{\fad(90,90)}So if I don't enjoy\Nthose 30 years,
+Dialogue: 1,0:00:45.78,0:00:46.65,C,,0,0,0,,{\fad(90,90)}20 years, whatever,
+Dialogue: 1,0:00:46.66,0:00:48.49,C,,0,0,0,,{\fad(90,90)}hopefully I can live till 75,
+Dialogue: 1,0:00:48.50,0:00:49.56,C,,0,0,0,,{\fad(90,90)}who knows.
+Dialogue: 1,0:00:49.57,0:00:50.27,C,,0,0,0,,{\fad(90,90)}What's my purpose here?
+Dialogue: 1,0:00:50.28,0:00:51.23,C,,0,0,0,,{\fad(90,90)}Like I'm not going to enjoy,
+Dialogue: 1,0:00:51.24,0:00:52.14,C,,0,0,0,,{\fad(90,90)}I'm just going\Nto be suffering.
+Dialogue: 1,0:00:52.15,0:00:55.69,C,,0,0,0,,{\fad(90,90)}So yeah, Buddhism,\Nmonk life
+Dialogue: 1,0:00:55.70,0:00:56.79,C,,0,0,0,,{\fad(90,90)}and just being here
+Dialogue: 1,0:00:56.80,0:00:57.87,C,,0,0,0,,{\fad(90,90)}helped me to understand
+Dialogue: 1,0:00:57.88,0:00:59.75,C,,0,0,0,,{\fad(90,90)}this important thing.

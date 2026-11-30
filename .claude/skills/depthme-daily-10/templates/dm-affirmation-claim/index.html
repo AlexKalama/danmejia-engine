@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  DepthMe template: dm-affirmation-claim  ("Say it with me": one affirmation per beat, a silent beat for the
+  viewer to repeat it, a ripple from the orb each time, then "Comment 'I claim it'").
+  Device: the measured affirmation winners (viewers type the lines back and "claim" them in the comments;
+  REPORT.md). Lines and their voice start times come in as variables; set root data-duration = last line end + 4.5 s.
+-->
+<html lang="en" data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"tag","type":"string","label":"Mono tag","default":"SAY IT WITH ME"},
+    {"id":"hook","type":"string","label":"Frame-0 hook","default":"Read these slowly. Your nervous system is listening."},
+    {"id":"lines","type":"string","label":"Affirmations, separated by |","default":"I am allowed to rest without earning it.|I am learning to speak to myself kindly.|My past is a chapter, not my name.|I am becoming someone I trust.|Today I chose me, and that is enough."},
+    {"id":"lineStarts","type":"string","label":"Voice start of each line (s), comma separated","default":"0.4,4.63,9.38,14.19,18.54"},
+    {"id":"voiceEnd","type":"number","label":"Voice ends at (s)","default":23.2,"min":3,"max":180,"step":0.1},
+    {"id":"art","type":"string","label":"Background art","default":"assets/art/splash-first-page-sunset-moon.jpg"},
+    {"id":"voice","type":"string","label":"Voice-over","default":"assets/audio/sample-voice.wav"},
+    {"id":"music","type":"string","label":"Music bed","default":"assets/audio/sample-bed.wav"},
+    {"id":"claim","type":"string","label":"Comment ask","default":"Comment “I claim it”"},
+    {"id":"cta","type":"string","label":"Product line","default":"Hear these in your own voice · depthme.app"}
+  ]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Variable.ttf") format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Serif"; src: url("assets/fonts/SerifItalic-standin.ttf") format("truetype"); font-style: italic; }
+  :root { --bg:#050814; --ivory:#F5F5F7; --gold:#F2CC66; --violet:#8B6BFF; --lav:#CBC3FF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Outfit",sans-serif; color:var(--ivory); }
+  .layer { position:absolute; inset:0; }
+  #artwrap { position:absolute; inset:-30px; }
+  #art { width:100%; height:100%; object-fit:cover; object-position:50% 70%; display:block; }
+  #shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,8,20,.55) 0%, rgba(5,8,20,.15) 30%, rgba(5,8,20,.35) 55%, rgba(5,8,20,.7) 100%); }
+  #grain { position:absolute; inset:-200px; background:url("assets/art/grain.png"); opacity:.08; mix-blend-mode:screen; }
+  /* ripple rings centred on the orb in the art (x 540, y ~1640) */
+  .rip { position:absolute; left:540px; top:1640px; width:120px; height:30px; margin-left:-60px; margin-top:-15px; border-radius:50%; border:2px solid rgba(242,204,102,.7); opacity:0; }
+
+  #top { position:absolute; left:120px; right:192px; top:320px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #tag { font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.22em; color:var(--gold); }
+  #count { position:relative; height:40px; width:300px; margin-top:14px; font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.18em; color:var(--lav); }
+  .cnt { position:absolute; left:0; right:0; text-align:center; opacity:0; }
+  #hook { position:absolute; left:120px; right:300px; top:620px; text-align:center; font-size:72px; line-height:1.12; font-weight:700; color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.6); }
+
+  .line { position:absolute; left:120px; right:300px; top:600px; text-align:center; font-size:66px; line-height:1.12; font-weight:700; color:#fff;
+          text-shadow:0 4px 30px rgba(0,0,0,.55); opacity:0; }
+  .line .iam { color:var(--gold); text-shadow:0 0 18px rgba(242,204,102,.55), 0 0 40px rgba(242,204,102,.25); }
+  .turn { position:absolute; left:120px; right:300px; top:1060px; text-align:center; font-family:"DM Serif",serif; font-style:italic; font-size:52px; color:var(--lav); opacity:0; }
+
+  #end { position:absolute; left:120px; right:300px; top:720px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  #claim { padding:30px 60px; border-radius:999px; background:#F5F5F7; color:#050814; font-weight:800; font-size:42px; letter-spacing:.01em; opacity:0; }
+  #cta { margin-top:40px; font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.04em; line-height:1.5; color:var(--lav); opacity:0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.2" data-width="1080" data-height="1920">
+  <div id="bg" class="clip layer" data-start="0" data-duration="29.2" data-track-index="0">
+    <div id="artwrap"><img id="art" data-var-src="art" src="assets/art/splash-first-page-sunset-moon.jpg" alt="" /></div>
+    <div id="shade"></div><div id="grain"></div>
+    <div id="rips"></div>
+  </div>
+  <div id="textclip" class="clip layer" data-start="0" data-duration="29.2" data-track-index="1">
+    <div id="top"><div id="tag" data-var-text="tag">SAY IT WITH ME</div><div id="count"></div></div>
+    <div id="hook" data-var-text="hook">Read these slowly.</div>
+    <div id="lines"></div>
+    <div id="end"><div id="claim" data-var-text="claim">Comment “I claim it”</div><div id="cta" data-var-text="cta">depthme.app</div></div>
+  </div>
+  <audio id="voice" data-var-src="voice" src="assets/audio/sample-voice.wav" data-start="2.0" data-track-index="5" data-volume="1"></audio>
+  <audio id="bed" data-var-src="music" src="assets/audio/sample-bed.wav" data-start="0" data-duration="29.2" data-track-index="6" data-volume="0.18"></audio>
+</div>
+<script>
+  const V = window.__hyperframes.getVariables();
+  const DUR = parseFloat(document.getElementById("root").dataset.duration);
+  const AT = 2.0;                               // voice offset: the frame-0 hook reads alone for ~2 s
+  const lines = String(V.lines).split("|").map((s) => s.trim()).filter(Boolean);
+  const starts = String(V.lineStarts).split(",").map(Number);
+  const box = document.getElementById("lines"), rips = document.getElementById("rips");
+  lines.forEach((l, i) => {
+    const d = document.createElement("div"); d.className = "line"; d.id = "l" + i;
+    // gold for the self-statement opener ("I am", "My", "Today I")
+    const m = l.match(/^(I am|I'm|I|My|Today I)\b/);
+    if (m) { const s = document.createElement("span"); s.className = "iam"; s.textContent = m[0]; d.appendChild(s); d.appendChild(document.createTextNode(l.slice(m[0].length))); }
+    else d.textContent = l;
+    box.appendChild(d);
+    const t = document.createElement("div"); t.className = "turn"; t.id = "t" + i; t.textContent = "your turn"; box.appendChild(t);
+    const c = document.createElement("span"); c.className = "cnt"; c.id = "c" + i;
+    c.textContent = `${String(i + 1).padStart(2, "0")} / ${String(lines.length).padStart(2, "0")}`; document.getElementById("count").appendChild(c);
+    for (let k = 0; k < 2; k++) { const r = document.createElement("div"); r.className = "rip"; r.id = `r${i}_${k}`; rips.appendChild(r); }
+  });
+
+  document.fonts.ready.then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#artwrap", { scale: 1.0 }, { scale: 1.07, duration: DUR, ease: "none" }, 0);
+    tl.fromTo("#grain", { x: 0, y: 0 }, { x: -120, y: -80, duration: DUR, ease: "steps(" + Math.round(DUR * 12) + ")" }, 0);
+    // hook on frame 0, leaves just before line 1 lands
+    const first = AT + starts[0];
+    tl.fromTo("#hook", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0);
+    tl.to("#hook", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, first - 0.3);
+    lines.forEach((l, i) => {
+      const s = AT + starts[i];
+      const e = i + 1 < lines.length ? AT + starts[i + 1] - 0.15 : AT + V.voiceEnd;
+      tl.fromTo("#l" + i, { opacity: 0, filter: "blur(10px)", y: 16 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "power3.out" }, s);
+      tl.fromTo("#c" + i, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, s);
+      tl.to("#c" + i, { opacity: 0, duration: 0.15 }, e - 0.15);
+      // the silent beat for the viewer: "your turn" fades in under the line
+      const turnAt = Math.min(e - 1.0, s + 2.0);
+      tl.fromTo("#t" + i, { opacity: 0 }, { opacity: 0.9, duration: 0.4 }, turnAt);
+      tl.to("#t" + i, { opacity: 0, duration: 0.25 }, e - 0.25);
+      tl.to("#l" + i, { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, e - 0.25);
+      [0, 1].forEach((k) => tl.fromTo(`#r${i}_${k}`, { scale: 1, opacity: 0.8 }, { scale: 7, opacity: 0, duration: 2.6, ease: "power1.out", immediateRender: false }, s + k * 0.7));
+    });
+    const endAt = AT + V.voiceEnd + 0.2;
+    tl.to("#count", { opacity: 0, duration: 0.3 }, endAt - 0.2);
+    tl.fromTo("#claim", { scale: 1.37, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "elastic.out(1.05, 0.42)", immediateRender: false }, endAt);
+    tl.fromTo("#cta", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, immediateRender: false }, endAt + 0.4);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  });
+</script>
+</body>
+</html>

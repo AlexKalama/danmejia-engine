@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Q,YU-Helvetica,54,&H0000FCFC,&H0000FCFC,&H00101010,&H90000000,-1,0,0,0,100,100,-1.5,0,1,2,2,5,0,0,0,1
+Style: LB,BodoniH,70,&H0000FCFC,&H0000FCFC,&H00000000,&H90000000,0,1,0,0,100,100,-2,0,1,0,3,5,0,0,0,1
+Style: LN,Metropolis Extra Bold,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,-2.5,0,1,0,3,5,0,0,0,1
+Style: LS,Metropolis Medium,36,&H00F0F0F0,&H00F0F0F0,&H00000000,&H90000000,0,0,0,0,100,100,1.5,0,1,0,2,5,0,0,0,1
+Style: KB,Metropolis Extra Bold,90,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,-3,0,1,0,3,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:16.51,0:00:22.51,Q,,0,0,0,,{\an5\pos(960,96)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}HOW DO THE 3 LEVELS OF
+Dialogue: 2,0:00:16.57,0:00:22.51,Q,,0,0,0,,{\an5\pos(960,166)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}SAMADHI WORK?
+Dialogue: 2,0:03:30.82,0:03:35.82,Q,,0,0,0,,{\an5\pos(960,96)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}DOES MEDITATION FIRST
+Dialogue: 2,0:03:30.88,0:03:35.82,Q,,0,0,0,,{\an5\pos(960,166)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}REVEAL CHAOS?
+Dialogue: 2,0:03:39.37,0:03:43.57,KB,,0,0,0,,{\an5\pos(960,120)\blur6\alpha&HFF&\fscx94\fscy94\t(0,260,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}Embrace the chaos
+Dialogue: 2,0:03:39.51,0:03:43.57,LS,,0,0,0,,{\an5\pos(960,200)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}it has to unwind
+Dialogue: 2,0:05:21.09,0:05:28.59,LB,,0,0,0,,{\an5\pos(960,92)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}Level 1
+Dialogue: 2,0:05:21.19,0:05:28.59,LN,,0,0,0,,{\an5\pos(960,170)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}Khanika Samadhi
+Dialogue: 2,0:05:21.29,0:05:28.59,LS,,0,0,0,,{\an5\pos(960,232)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}momentary concentration
+Dialogue: 2,0:08:30.58,0:08:38.58,LB,,0,0,0,,{\an5\pos(960,92)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}Level 2
+Dialogue: 2,0:08:30.68,0:08:38.58,LN,,0,0,0,,{\an5\pos(960,170)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}Upacara Samadhi
+Dialogue: 2,0:08:30.78,0:08:38.58,LS,,0,0,0,,{\an5\pos(960,232)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}access concentration
+Dialogue: 2,0:08:57.60,0:09:05.60,LB,,0,0,0,,{\an5\pos(960,92)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}Level 3
+Dialogue: 2,0:08:57.70,0:09:05.60,LN,,0,0,0,,{\an5\pos(960,170)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}Appana Samadhi
+Dialogue: 2,0:08:57.80,0:09:05.60,LS,,0,0,0,,{\an5\pos(960,232)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}absorption
+Dialogue: 2,0:09:21.27,0:09:26.77,Q,,0,0,0,,{\an5\pos(960,96)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}DOES LEVEL THREE MEAN
+Dialogue: 2,0:09:21.33,0:09:26.77,Q,,0,0,0,,{\an5\pos(960,166)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}NO THOUGHTS AT ALL?
+Dialogue: 2,0:11:03.02,0:11:08.02,KB,,0,0,0,,{\an5\pos(960,120)\blur6\alpha&HFF&\fscx94\fscy94\t(0,260,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}Nothing compares
+Dialogue: 2,0:11:03.16,0:11:08.02,LS,,0,0,0,,{\an5\pos(960,200)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}the bliss of stillness
+Dialogue: 2,0:12:46.11,0:12:52.11,Q,,0,0,0,,{\an5\pos(960,96)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}HOW DO YOU GO DEEPER
+Dialogue: 2,0:12:46.17,0:12:52.11,Q,,0,0,0,,{\an5\pos(960,166)\blur6\alpha&HFF&\fscx96\fscy96\t(0,220,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}IN MEDITATION?
+Dialogue: 2,0:13:08.38,0:13:17.38,KB,,0,0,0,,{\an5\pos(960,120)\blur6\alpha&HFF&\fscx94\fscy94\t(0,260,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}A taste of meditation
+Dialogue: 2,0:13:08.52,0:13:17.38,LS,,0,0,0,,{\an5\pos(960,200)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}a 7 to 10 day retreat
+Dialogue: 2,0:15:29.29,0:15:33.69,KB,,0,0,0,,{\an5\pos(960,120)\blur6\alpha&HFF&\fscx94\fscy94\t(0,260,\blur0\alpha&H00&\fscx100\fscy100)\fad(180,220)}Be kind to yourself
+Dialogue: 2,0:15:29.43,0:15:33.69,LS,,0,0,0,,{\an5\pos(960,200)\blur6\alpha&HFF&\t(0,240,\blur0\alpha&H00&)\fad(180,220)}rest and gratitude

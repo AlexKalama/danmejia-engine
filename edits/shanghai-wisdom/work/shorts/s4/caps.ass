@@ -1,0 +1,198 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,YU-Helvetica,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,94,100,-5,0,1,0,0,8,0,0,0,1
+Style: Y,BodoniH,138,&H0000FCFC,&H0000FCFC,&H00000000,&H2E001C1E,-1,-1,0,0,100,112,-8,0,1,0,0,8,0,0,0,1
+Style: B,Bodoni 72,110,&H0000FCFC,&H0000FCFC,&H00000000,&H00000000,0,-1,0,0,100,108,-3,0,1,0,0,8,0,0,0,1
+Style: D,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.39,0:00:01.13,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}this is
+Dialogue: 2,0:00:00.81,0:00:01.13,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}the situation
+Dialogue: 5,0:00:01.15,0:00:01.65,D,,0,0,0,,{\an7\pos(323,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(323,0,323,1920)\t(0,260,\clip(323,0,757,1920))\t(280,480,\1a&HFF&)}m 0 0 l 435 0 l 435 94 l 0 94 {\p0}
+Dialogue: 6,0:00:01.15,0:00:01.93,D,,0,0,0,,{\an7\pos(323,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(319,0,319,1920)\t(0,260,\clip(319,0,761,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 415 0 l 435 0 l 435 3 l 415 3 m 432 0 l 435 0 l 435 20 l 432 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 415 91 l 435 91 l 435 94 l 415 94 m 432 74 l 435 74 l 435 94 l 432 94 {\p0}
+Dialogue: 2,0:00:01.15,0:00:01.93,W,,0,0,0,,{\an8\pos(540,1215)\clip(323,0,323,1920)\t(0,260,\clip(323,0,757,1920))\fad(90,0)}here a lot of
+Dialogue: 2,0:00:01.95,0:00:02.51,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}people has
+Dialogue: 1,0:00:02.25,0:00:02.51,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}been asking
+Dialogue: 2,0:00:02.25,0:00:02.51,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}been asking
+Dialogue: 2,0:00:02.53,0:00:03.09,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}me about
+Dialogue: 2,0:00:02.85,0:00:03.09,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}the deal
+Dialogue: 2,0:00:03.11,0:00:04.35,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}with the
+Dialogue: 3,0:00:03.33,0:00:03.73,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}payment
+Dialogue: 4,0:00:03.33,0:00:04.35,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}payment
+Dialogue: 0,0:00:04.37,0:00:05.37,D,,0,0,0,,{\an7\pos(476,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 127 0 l 127 80 l 0 80 {\p0}
+Dialogue: 2,0:00:04.37,0:00:05.37,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(760,1000,\blur12\alpha&HFF&)}so
+Dialogue: 0,0:00:05.39,0:00:06.15,D,,0,0,0,,{\an7\pos(231,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 618 0 l 618 80 l 0 80 {\p0}
+Dialogue: 2,0:00:05.39,0:00:06.15,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}much my
+Dialogue: 1,0:00:05.73,0:00:06.15,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}bro five
+Dialogue: 2,0:00:05.73,0:00:06.15,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}bro five
+Dialogue: 2,0:00:06.17,0:00:07.81,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}five this is the
+Dialogue: 2,0:00:07.83,0:00:07.95,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}situation here
+Dialogue: 2,0:00:07.83,0:00:07.95,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}you get
+Dialogue: 2,0:00:07.97,0:00:09.31,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}to
+Dialogue: 3,0:00:08.63,0:00:09.03,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Alipay
+Dialogue: 4,0:00:08.63,0:00:09.31,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}Alipay
+Dialogue: 5,0:00:08.75,0:00:09.31,D,,0,0,0,,{\an7\pos(290,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(286,0,794,1920))\blur.6\fad(0,90)}m 0 0 l 500 0 l 500 3 l 0 3 m 0 146 l 500 146 l 500 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 497 0 l 500 0 l 500 149 l 497 149 {\p0}
+Dialogue: 2,0:00:09.33,0:00:11.35,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}and then
+Dialogue: 1,0:00:10.73,0:00:11.35,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}you just
+Dialogue: 2,0:00:10.73,0:00:11.35,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}you just
+Dialogue: 5,0:00:11.37,0:00:11.87,D,,0,0,0,,{\an7\pos(365,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(365,0,365,1920)\t(0,260,\clip(365,0,715,1920))\t(280,480,\1a&HFF&)}m 0 0 l 350 0 l 350 94 l 0 94 {\p0}
+Dialogue: 6,0:00:11.37,0:00:12.32,D,,0,0,0,,{\an7\pos(365,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(361,0,361,1920)\t(0,260,\clip(361,0,719,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 330 0 l 350 0 l 350 3 l 330 3 m 347 0 l 350 0 l 350 20 l 347 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 330 91 l 350 91 l 350 94 l 330 94 m 347 74 l 350 74 l 350 94 l 347 94 {\p0}
+Dialogue: 2,0:00:11.37,0:00:12.91,W,,0,0,0,,{\an8\pos(540,1215)\clip(365,0,365,1920)\t(0,260,\clip(365,0,715,1920))\fad(90,0)\t(1300,1540,\blur12\alpha&HFF&)}scan this
+Dialogue: 4,0:00:12.06,0:00:12.91,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(244,0,244,1920)\t(0,315,\clip(244,0,836,1920))\fad(0,60)\t(610,850,\blur12\alpha&HFF&)}QR code
+Dialogue: 6,0:00:12.06,0:00:12.67,D,,0,0,0,,{\an7\pos(260,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(260,1282,820,1282,0,315)\t(395,435,\1a&HFF&)\t(515,555,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:12.93,0:00:13.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and then he say
+Dialogue: 2,0:00:13.87,0:00:15.17,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}five you put five
+Dialogue: 2,0:00:15.19,0:00:17.43,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}pay and
+Dialogue: 2,0:00:17.15,0:00:17.43,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}then that's
+Dialogue: 2,0:00:17.45,0:00:17.87,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}it you put
+Dialogue: 5,0:00:17.89,0:00:18.39,D,,0,0,0,,{\an7\pos(199,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(199,0,199,1920)\t(0,260,\clip(199,0,881,1920))\t(280,480,\1a&HFF&)}m 0 0 l 682 0 l 682 94 l 0 94 {\p0}
+Dialogue: 6,0:00:17.89,0:00:18.84,D,,0,0,0,,{\an7\pos(199,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(195,0,195,1920)\t(0,260,\clip(195,0,885,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 662 0 l 682 0 l 682 3 l 662 3 m 679 0 l 682 0 l 682 20 l 679 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 662 91 l 682 91 l 682 94 l 662 94 m 679 74 l 682 74 l 682 94 l 679 94 {\p0}
+Dialogue: 2,0:00:17.89,0:00:19.84,W,,0,0,0,,{\an8\pos(540,1215)\clip(199,0,199,1920)\t(0,260,\clip(199,0,881,1920))\fad(90,0)}your code, security
+Dialogue: 2,0:00:19.86,0:00:20.40,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and code
+Dialogue: 2,0:00:22.61,0:00:23.25,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and then that's
+Dialogue: 2,0:00:23.27,0:00:24.64,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}it thank you
+Dialogue: 2,0:00:24.89,0:00:25.03,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}xièxie so that's it
+Dialogue: 2,0:00:25.05,0:00:25.89,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}and the
+Dialogue: 1,0:00:25.65,0:00:25.89,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}only thing
+Dialogue: 2,0:00:25.65,0:00:25.89,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}only thing
+Dialogue: 2,0:00:25.91,0:00:26.35,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you have to do
+Dialogue: 2,0:00:26.37,0:00:27.75,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}is put
+Dialogue: 2,0:00:26.95,0:00:27.75,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}your American
+Dialogue: 2,0:00:27.77,0:00:28.91,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}or your foreigner
+Dialogue: 3,0:00:28.93,0:00:29.33,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}credit card
+Dialogue: 4,0:00:28.93,0:00:29.55,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}credit card
+Dialogue: 5,0:00:29.57,0:00:30.07,D,,0,0,0,,{\an7\pos(451,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(451,0,451,1920)\t(0,260,\clip(451,0,629,1920))\t(280,480,\1a&HFF&)}m 0 0 l 178 0 l 178 94 l 0 94 {\p0}
+Dialogue: 6,0:00:29.57,0:00:30.52,D,,0,0,0,,{\an7\pos(451,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(447,0,447,1920)\t(0,260,\clip(447,0,633,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 158 0 l 178 0 l 178 3 l 158 3 m 175 0 l 178 0 l 178 20 l 175 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 158 91 l 178 91 l 178 94 l 158 94 m 175 74 l 178 74 l 178 94 l 175 94 {\p0}
+Dialogue: 2,0:00:29.57,0:00:31.87,W,,0,0,0,,{\an8\pos(540,1215)\clip(451,0,451,1920)\t(0,260,\clip(451,0,629,1920))\fad(90,0)\t(2060,2300,\blur12\alpha&HFF&)}into
+Dialogue: 3,0:00:30.49,0:00:30.89,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}Alipay
+Dialogue: 4,0:00:30.49,0:00:31.87,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1140,1380,\blur12\alpha&HFF&)}Alipay
+Dialogue: 5,0:00:30.61,0:00:31.87,D,,0,0,0,,{\an7\pos(290,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(286,0,794,1920))\blur.6\fad(0,90)\t(1140,1380,\blur12\alpha&HFF&)}m 0 0 l 500 0 l 500 3 l 0 3 m 0 146 l 500 146 l 500 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 497 0 l 500 0 l 500 149 l 497 149 {\p0}
+Dialogue: 2,0:00:31.89,0:00:32.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}and then you do
+Dialogue: 2,0:00:32.87,0:00:34.05,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}a
+Dialogue: 3,0:00:33.01,0:00:33.41,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}two-step
+Dialogue: 4,0:00:33.01,0:00:34.05,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}two-step
+Dialogue: 3,0:00:33.09,0:00:33.49,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}verification
+Dialogue: 4,0:00:33.09,0:00:34.05,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}verification
+Dialogue: 2,0:00:34.07,0:00:34.75,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}so they
+Dialogue: 1,0:00:34.39,0:00:34.75,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}send you
+Dialogue: 2,0:00:34.39,0:00:34.75,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}send you
+Dialogue: 2,0:00:34.77,0:00:36.97,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}a code you and
+Dialogue: 5,0:00:36.99,0:00:37.49,D,,0,0,0,,{\an7\pos(266,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(266,0,266,1920)\t(0,260,\clip(266,0,814,1920))\t(280,480,\1a&HFF&)}m 0 0 l 547 0 l 547 94 l 0 94 {\p0}
+Dialogue: 6,0:00:36.99,0:00:37.79,D,,0,0,0,,{\an7\pos(266,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(262,0,262,1920)\t(0,260,\clip(262,0,818,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 527 0 l 547 0 l 547 3 l 527 3 m 544 0 l 547 0 l 547 20 l 544 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 527 91 l 547 91 l 547 94 l 527 94 m 544 74 l 547 74 l 547 94 l 544 94 {\p0}
+Dialogue: 2,0:00:36.99,0:00:37.79,W,,0,0,0,,{\an8\pos(540,1215)\clip(266,0,266,1920)\t(0,260,\clip(266,0,814,1920))\fad(90,0)}I think you also
+Dialogue: 2,0:00:37.81,0:00:38.15,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}got to put
+Dialogue: 2,0:00:38.17,0:00:38.69,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}your
+Dialogue: 3,0:00:38.33,0:00:38.69,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}ID
+Dialogue: 4,0:00:38.33,0:00:38.69,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}ID
+Dialogue: 2,0:00:38.71,0:00:39.69,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}send a copy
+Dialogue: 2,0:00:39.71,0:00:40.21,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}of your
+Dialogue: 3,0:00:40.01,0:00:40.21,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}ID
+Dialogue: 4,0:00:40.01,0:00:40.21,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}ID
+Dialogue: 2,0:00:40.23,0:00:40.89,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}or like a picture
+Dialogue: 2,0:00:40.91,0:00:41.33,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}of your
+Dialogue: 3,0:00:41.13,0:00:41.33,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}ID
+Dialogue: 4,0:00:41.13,0:00:41.33,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}ID
+Dialogue: 2,0:00:41.35,0:00:42.41,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}of you and then
+Dialogue: 2,0:00:42.43,0:00:43.13,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}that's it you can
+Dialogue: 2,0:00:43.15,0:00:44.15,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}use your U.S
+Dialogue: 4,0:00:44.17,0:00:44.77,Y,,0,0,0,,{\an8\pos(540,1205)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(147,0,147,1920)\t(0,495,\clip(147,0,933,1920))\fad(0,60)}Credit card
+Dialogue: 6,0:00:44.17,0:00:44.96,D,,0,0,0,,{\an7\pos(163,1223)\bord0\shad0\p1\1c&HFFFFFF&\move(163,1223,917,1223,0,495)\t(575,615,\1a&HFF&)\t(695,735,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:44.79,0:00:47.85,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}in here in {\c&H00FCFC&}China{\c&HFFFFFF&}
+Dialogue: 2,0:00:47.87,0:00:48.93,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}or your foreigner
+Dialogue: 3,0:00:48.95,0:00:49.35,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}credit card
+Dialogue: 4,0:00:48.95,0:00:50.39,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}credit card
+Dialogue: 2,0:00:50.41,0:00:52.70,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}in {\c&H00FCFC&}China{\c&HFFFFFF&}
+Dialogue: 2,0:00:50.91,0:00:52.70,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}they usually
+Dialogue: 2,0:00:52.97,0:00:53.21,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}try charge
+Dialogue: 3,0:00:52.97,0:00:53.21,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}three
+Dialogue: 4,0:00:52.97,0:00:53.21,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}three
+Dialogue: 3,0:00:53.05,0:00:53.21,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}percent
+Dialogue: 4,0:00:53.05,0:00:53.21,Y,,0,0,0,,{\an8\move(540,1391,540,1361,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}percent
+Dialogue: 2,0:00:53.23,0:00:56.14,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(2670,2910,\blur12\alpha&HFF&)}which is
+Dialogue: 3,0:00:54.65,0:00:55.05,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}not that bad
+Dialogue: 4,0:00:54.65,0:00:56.14,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1250,1490,\blur12\alpha&HFF&)}not that bad
+Dialogue: 2,0:00:56.39,0:00:57.55,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}I mean
+Dialogue: 1,0:00:56.73,0:00:57.55,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}you're somewhere
+Dialogue: 2,0:00:56.73,0:00:57.55,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}you're somewhere
+Dialogue: 2,0:00:57.57,0:00:58.79,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}else that is pretty
+Dialogue: 2,0:00:58.81,0:00:55.49,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}rigid about
+Dialogue: 2,0:01:00.01,0:00:55.49,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}the payments
+Dialogue: 5,0:00:55.51,0:00:56.01,D,,0,0,0,,{\an7\pos(243,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(243,0,243,1920)\t(0,260,\clip(243,0,837,1920))\t(280,480,\1a&HFF&)}m 0 0 l 593 0 l 593 94 l 0 94 {\p0}
+Dialogue: 6,0:00:55.51,0:00:56.31,D,,0,0,0,,{\an7\pos(243,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(239,0,239,1920)\t(0,260,\clip(239,0,841,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 573 0 l 593 0 l 593 3 l 573 3 m 590 0 l 593 0 l 593 20 l 590 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 573 91 l 593 91 l 593 94 l 573 94 m 590 74 l 593 74 l 593 94 l 590 94 {\p0}
+Dialogue: 2,0:00:55.51,0:00:56.31,W,,0,0,0,,{\an8\pos(540,1215)\clip(243,0,243,1920)\t(0,260,\clip(243,0,837,1920))\fad(90,0)}so yeah you can
+Dialogue: 2,0:00:56.33,0:00:56.73,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}just use
+Dialogue: 2,0:00:56.75,0:00:57.77,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}your
+Dialogue: 4,0:00:57.15,0:00:57.77,Y,,0,0,0,,{\an8\pos(540,1264)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\clip(160,0,160,1920)\t(0,495,\clip(160,0,920,1920))\fad(0,60)}credit card
+Dialogue: 6,0:00:57.15,0:00:57.95,D,,0,0,0,,{\an7\pos(176,1282)\bord0\shad0\p1\1c&HFFFFFF&\move(176,1282,904,1282,0,495)\t(575,615,\1a&HFF&)\t(695,735,\1a&H00&)}m 0 0 l 4 0 l 4 127 l 0 127 {\p0}
+Dialogue: 2,0:00:57.79,0:00:59.25,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}here really
+Dialogue: 1,0:00:58.43,0:00:59.25,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}easy no
+Dialogue: 2,0:00:58.43,0:00:59.25,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}easy no
+Dialogue: 2,0:00:59.27,0:01:00.53,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}problem the
+Dialogue: 2,0:01:00.23,0:01:00.53,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}only tip
+Dialogue: 2,0:01:00.55,0:01:00.99,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}that I can give
+Dialogue: 2,0:01:01.01,0:01:02.01,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you is that
+Dialogue: 2,0:01:02.03,0:01:03.35,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}anything about
+Dialogue: 3,0:01:02.55,0:01:02.95,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}200 yuan
+Dialogue: 4,0:01:02.55,0:01:03.35,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}200 yuan
+Dialogue: 2,0:01:03.37,0:01:05.19,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)\t(1580,1820,\blur12\alpha&HFF&)}which is like
+Dialogue: 0,0:01:05.21,0:01:06.39,D,,0,0,0,,{\an7\pos(285,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 511 0 l 511 80 l 0 80 {\p0}
+Dialogue: 2,0:01:05.21,0:01:06.39,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}dollars maybe
+Dialogue: 0,0:01:06.41,0:01:08.52,D,,0,0,0,,{\an7\pos(191,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 699 0 l 699 80 l 0 80 {\p0}
+Dialogue: 2,0:01:06.41,0:01:08.52,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}they will
+Dialogue: 1,0:01:07.21,0:01:08.52,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}charge you
+Dialogue: 2,0:01:07.21,0:01:08.52,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}charge you
+Dialogue: 0,0:01:08.61,0:01:10.19,D,,0,0,0,,{\an7\pos(207,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 667 0 l 667 150 l 0 150 {\p0}
+Dialogue: 2,0:01:08.61,0:01:10.19,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}anything below
+Dialogue: 3,0:01:09.29,0:01:09.69,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}200 yuan
+Dialogue: 4,0:01:09.29,0:01:10.19,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}200 yuan
+Dialogue: 5,0:01:09.41,0:01:10.19,D,,0,0,0,,{\an7\pos(205,1270)\bord0\shad0\p1\1c&H00E3FF&\clip(540,0,540,1920)\t(0,300,\clip(201,0,879,1920))\blur.6\fad(0,90)}m 0 0 l 671 0 l 671 3 l 0 3 m 0 146 l 671 146 l 671 149 l 0 149 m 0 0 l 3 0 l 3 149 l 0 149 m 668 0 l 671 0 l 671 149 l 668 149 {\p0}
+Dialogue: 0,0:01:10.21,0:01:10.87,D,,0,0,0,,{\an7\pos(248,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 583 0 l 583 80 l 0 80 {\p0}
+Dialogue: 2,0:01:10.21,0:01:10.87,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}I don't think they
+Dialogue: 0,0:01:10.89,0:01:11.45,D,,0,0,0,,{\an7\pos(332,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 417 0 l 417 150 l 0 150 {\p0}
+Dialogue: 2,0:01:10.89,0:01:11.45,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}charge you
+Dialogue: 3,0:01:11.25,0:01:11.45,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}a fee
+Dialogue: 4,0:01:11.25,0:01:11.45,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}a fee
+Dialogue: 0,0:01:11.47,0:01:12.23,D,,0,0,0,,{\an7\pos(200,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 680 0 l 680 80 l 0 80 {\p0}
+Dialogue: 2,0:01:11.47,0:01:12.23,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}but anything above
+Dialogue: 3,0:01:12.25,0:01:12.65,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}200 yuan
+Dialogue: 4,0:01:12.25,0:01:12.95,Y,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}200 yuan
+Dialogue: 2,0:01:12.97,0:01:13.33,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}they charge
+Dialogue: 2,0:01:13.35,0:01:13.67,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you
+Dialogue: 3,0:01:13.53,0:01:13.67,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}a fee
+Dialogue: 4,0:01:13.53,0:01:13.67,Y,,0,0,0,,{\an8\move(540,1294,540,1264,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}a fee
+Dialogue: 0,0:01:13.69,0:01:14.65,D,,0,0,0,,{\an7\pos(281,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 518 0 l 518 80 l 0 80 {\p0}
+Dialogue: 2,0:01:13.69,0:01:14.65,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}so you can tell
+Dialogue: 0,0:01:14.67,0:01:15.61,D,,0,0,0,,{\an7\pos(168,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 745 0 l 745 80 l 0 80 {\p0}
+Dialogue: 2,0:01:14.67,0:01:15.61,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}these people
+Dialogue: 2,0:01:15.07,0:01:15.61,W,,0,0,0,,{\an8\move(540,1289,540,1277,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}hey can
+Dialogue: 0,0:01:15.63,0:01:16.37,D,,0,0,0,,{\an7\pos(120,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 840 0 l 840 150 l 0 150 {\p0}
+Dialogue: 5,0:01:15.63,0:01:16.13,D,,0,0,0,,{\an7\pos(451,1207)\bord0\shad0\p1\1c&H1A1A1A&\1a&H5A&\clip(451,0,451,1920)\t(0,260,\clip(451,0,629,1920))\t(280,480,\1a&HFF&)}m 0 0 l 179 0 l 179 94 l 0 94 {\p0}
+Dialogue: 6,0:01:15.63,0:01:16.37,D,,0,0,0,,{\an7\pos(451,1207)\bord0\shad0\p1\1c&HFFFFFF&\clip(447,0,447,1920)\t(0,260,\clip(447,0,633,1920))\t(780,950,\1a&HFF&)}m 0 0 l 20 0 l 20 3 l 0 3 m 0 0 l 3 0 l 3 20 l 0 20 m 159 0 l 179 0 l 179 3 l 159 3 m 176 0 l 179 0 l 179 20 l 176 20 m 0 91 l 20 91 l 20 94 l 0 94 m 0 74 l 3 74 l 3 94 l 0 94 m 159 91 l 179 91 l 179 94 l 159 94 m 176 74 l 179 74 l 179 94 l 176 94 {\p0}
+Dialogue: 2,0:01:15.63,0:01:16.37,W,,0,0,0,,{\an8\pos(540,1215)\clip(451,0,451,1920)\t(0,260,\clip(451,0,629,1920))\fad(90,0)}you
+Dialogue: 3,0:01:15.73,0:01:16.13,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}split the payments
+Dialogue: 4,0:01:15.73,0:01:16.37,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}split the payments
+Dialogue: 0,0:01:16.39,0:01:17.67,D,,0,0,0,,{\an7\pos(241,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 598 0 l 598 80 l 0 80 {\p0}
+Dialogue: 2,0:01:16.39,0:01:17.67,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}you know {\c&H00FCFC&}50{\c&HFFFFFF&} {\c&H00FCFC&}100{\c&HFFFFFF&}
+Dialogue: 0,0:01:17.69,0:01:19.25,D,,0,0,0,,{\an7\pos(210,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 659 0 l 659 80 l 0 80 {\p0}
+Dialogue: 2,0:01:17.69,0:01:19.25,W,,0,0,0,,{\an8\move(540,1227,540,1215,0,200)\blur6\t(0,200,\blur0)\fad(90,0)}and then
+Dialogue: 1,0:01:18.95,0:01:19.25,B,,0,0,0,,{\an8\pos(542,1272)\1c&H001412&\1a&H62&\blur5\fad(120,60)}you don't
+Dialogue: 2,0:01:18.95,0:01:19.25,B,,0,0,0,,{\an8\move(540,1291,540,1269,0,260)\blur14\t(0,260,\blur0)\fad(100,60)}you don't
+Dialogue: 0,0:01:19.27,0:01:19.61,D,,0,0,0,,{\an7\pos(267,1219)\bord0\shad0\1c&H000000&\1a&HA8&\blur40\fad(160,110)\p1}m 0 0 l 545 0 l 545 80 l 0 80 {\p0}
+Dialogue: 2,0:01:19.27,0:01:19.61,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}have to pay the
+Dialogue: 2,0:01:19.63,0:01:20.73,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}fee so this
+Dialogue: 2,0:01:20.75,0:01:21.39,W,,0,0,0,,{\an8\move(540,1229,540,1215,0,220)\blur6\t(0,220,\blur0)\fad(90,0)}is the
+Dialogue: 3,0:01:20.93,0:01:21.33,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}tip of the day
+Dialogue: 4,0:01:20.93,0:01:21.39,B,,0,0,0,,{\an8\move(540,1299,540,1269,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)}tip of the day
+Dialogue: 3,0:01:21.41,0:01:21.81,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\1a&H40&\blur20\shad0\t(0,260,\blur10\1a&HFF&)}wisdom of the day
+Dialogue: 4,0:01:21.41,0:01:23.34,B,,0,0,0,,{\an8\move(540,1235,540,1205,0,260)\4c&H001C1E&\4a&H2E&\xshad3\yshad4\blur16\t(0,260,\blur0)\fad(100,60)\t(1810,1930,\alpha&HFF&)}wisdom of the day
+Dialogue: 7,0:01:23.02,0:01:23.34,D,,0,0,0,,{\an7\pos(178,1215)\bord0\shad0\p1\1c&H00E3FF&\clip(178,0,178,1920)\t(0,180,\clip(178,0,902,1920))\t(200,320,\1a&HFF&)}m 0 0 l 725 0 l 725 106 l 0 106 {\p0}
+Dialogue: 8,0:01:23.02,0:01:23.34,B,,0,0,0,,{\an8\pos(540,1205)\1c&H101010&\bord0\shad0\clip(178,0,178,1920)\t(0,180,\clip(178,0,902,1920))\t(200,320,\alpha&HFF&)}wisdom of the day
+Dialogue: 2,0:01:27.85,0:01:28.76,W,,0,0,0,,{\an8\pos(540,1215)\fscx103\fscy110\blur14\alpha&HFF&\t(0,320,0.6,\fscx94\fscy100\blur0\alpha&H00&)}let

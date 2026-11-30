@@ -1,0 +1,391 @@
+# Dan Autopilot - the always-on VPS stack (lane C). See deploy/CONTRACTS.md and deploy/vps/README.md.
+#
+# Run from deploy/vps/ with the shared secrets file:  docker compose --env-file ../.env up -d
+# (README links ../.env to ./.env so plain `docker compose up -d` works too.)
+#
+# Nothing here posts anything by itself: Postiz only posts what the swipe app sends after a swipe-approve.
+
+name: dan-autopilot
+
+x-restart: &restart
+  restart: unless-stopped
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  # ---------------------------------------------------------------- edge
+  caddy:
+    image: caddy:2.11.9-alpine
+    <<: [*restart, *logging]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env}
+      APP_PORT: ${APP_PORT:-3000}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [web]
+    depends_on:
+      - postiz
+      - app
+
+  # ---------------------------------------------------------------- our database
+  postgres:
+    image: postgres:16.16-bookworm
+    <<: [*restart, *logging]
+    environment:
+      POSTGRES_USER: dan
+      POSTGRES_DB: dan
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      HERMES_DB_PASSWORD: ${HERMES_DB_PASSWORD:?set HERMES_DB_PASSWORD in deploy/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./initdb/02-roles.sh:/docker-entrypoint-initdb.d/02-roles.sh:ro
+      - ./initdb/03-evolution.sh:/docker-entrypoint-initdb.d/03-evolution.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dan -d dan"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [core]
+
+  # ---------------------------------------------------------------- Drive -> R2 -> sources
+  watcher:
+    build: ../watcher
+    image: dan-autopilot/watcher:1
+    <<: [*restart, *logging]
+    env_file: ["${DAN_ENV_FILE:-../.env}"]
+    environment:
+      # your Google account token (deploy/watcher/drive_login.py) or a service account JSON
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/drive.json
+      WATCH_INTERVAL_S: ${WATCH_INTERVAL_S:-60}
+      TMP_DIR: /tmp/watcher
+    volumes:
+      - ${DRIVE_CREDENTIALS_FILE:-./secrets/drive.json}:/secrets/drive.json:ro
+      - watcher-tmp:/tmp/watcher
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [core]
+
+  # ---------------------------------------------------------------- the job loop + Claude Code headless
+  orchestrator:
+    build: ./orchestrator
+    image: dan-autopilot/orchestrator:1
+    <<: [*restart, *logging]
+    env_file: ["${DAN_ENV_FILE:-../.env}"]
+    environment:
+      ENGINE_DIR: /engine
+      WORK_DIR: /work
+      # cost rules (CONTRACTS "Storage and cost rules"): every GPU job goes to RunPod at once, RunPod's max
+      # workers caps parallelism; hard stop sets max workers 0 when the queue is empty; daily budget
+      MAX_IN_FLIGHT: ${MAX_IN_FLIGHT:-0}
+      RUNPOD_MAX_WORKERS: ${RUNPOD_MAX_WORKERS:-10}
+      HARD_STOP_S: ${HARD_STOP_S:-30}
+      # finals go to Drive with the same Google login as the watcher (drive_login.py --write)
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/drive.json
+      MAX_CLAUDE: ${MAX_CLAUDE:-1}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+      # Claude Code runs on your Claude account (Pro/Max), not API credits:
+      # CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`, or a /login kept in the claude-home volume.
+      CLAUDE_AUTH: ${CLAUDE_AUTH:-subscription}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      # deploy/.env's ANTHROPIC_API_KEY never reaches Claude Code here; only with CLAUDE_AUTH=api
+      ANTHROPIC_API_KEY: ${ORCH_ANTHROPIC_API_KEY:-}
+      HERMES_WEBHOOK_URL: http://hermes:8644/webhooks/dan-alerts
+      HERMES_WEBHOOK_SECRET: ${HERMES_WEBHOOK_SECRET:-}
+      WA_NOTIFY_URL: http://wa-bridge:8090/notify
+      WA_BRIDGE_TOKEN: ${WA_BRIDGE_TOKEN:-}
+    volumes:
+      # slim engine copy pushed by sync_engine.sh; Claude runs with this as its working folder
+      - ${ENGINE_DIR_HOST:-/opt/dan/engine}:/engine
+      # Claude Code home (settings, plugin cache, sessions)
+      - claude-home:/home/dan/.claude
+      # the engine's memories, at the path Claude Code derives from the working folder /engine
+      - ${MEMORY_DIR_HOST:-/opt/dan/claude-memory}:/home/dan/.claude/projects/-engine/memory
+      - orch-work:/work
+      - ${DRIVE_CREDENTIALS_FILE:-./secrets/drive.json}:/secrets/drive.json:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [core]
+
+  # ---------------------------------------------------------------- the operator (Telegram, health cron, "status")
+  hermes:
+    build: ./hermes
+    image: dan-autopilot/hermes:1
+    <<: [*restart, *logging]
+    command: gateway run
+    environment:
+      # only the "status" chat uses a model; alerts and the daily health cron run without one
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      # TELEGRAM_CHAT_ID is Dan's DM chat id, which Telegram makes equal to his user id
+      TELEGRAM_ALLOWED_USERS: ${TELEGRAM_ALLOWED_USERS:-${TELEGRAM_CHAT_ID:-}}
+      # alerts + daily report go here: Dan's DM by default, or a Telegram group id (-100...)
+      TELEGRAM_HOME_CHANNEL: ${TELEGRAM_ALERT_CHAT_ID:-${TELEGRAM_CHAT_ID:-}}
+      # Hermes in Telegram groups: only these groups, only when @mentioned, only allowed users
+      TELEGRAM_GROUP_ALLOWED_CHATS: ${TELEGRAM_GROUP_ALLOWED_CHATS:-}
+      TELEGRAM_GROUP_ALLOWED_USERS: ${TELEGRAM_ALLOWED_USERS:-${TELEGRAM_CHAT_ID:-}}
+      TELEGRAM_REQUIRE_MENTION: "true"
+      TELEGRAM_HOME_CHANNEL_NAME: Dan Autopilot
+      WEBHOOK_ENABLED: "true"
+      WEBHOOK_PORT: "8644"
+      WEBHOOK_SECRET: ${HERMES_WEBHOOK_SECRET:-}
+      # read-only role made by initdb/02-roles.sh; the dan-status skill and health script use it
+      DAN_RO_DATABASE_URL: postgres://hermes_ro:${HERMES_DB_PASSWORD}@postgres:5432/dan
+      # Hermes API server (OpenAI-compatible /v1/chat/completions, sessions, runs) for the swipe app
+      # and the WhatsApp bridge. Internal network only; callers send "Authorization: Bearer $HERMES_API_KEY".
+      API_SERVER_ENABLED: "true"
+      API_SERVER_HOST: 0.0.0.0
+      API_SERVER_PORT: "8642"
+      API_SERVER_KEY: ${HERMES_API_KEY:?set HERMES_API_KEY in deploy/.env}
+      # the daily health report also goes to the WhatsApp alert chats
+      WA_NOTIFY_URL: http://wa-bridge:8090/notify
+      WA_BRIDGE_TOKEN: ${WA_BRIDGE_TOKEN:-}
+    volumes:
+      - hermes-data:/opt/data
+      - ./hermes:/opt/dan-hermes:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [core]
+
+  # ---------------------------------------------------------------- the swipe app (lane D owns ../app)
+  app:
+    build: ../app
+    image: dan-autopilot/app:1
+    <<: [*restart, *logging]
+    env_file: ["${DAN_ENV_FILE:-../.env}"]
+    environment:
+      # talk to Hermes server-side (never expose the key to the browser)
+      HERMES_API_URL: http://hermes:8642
+      HERMES_API_KEY: ${HERMES_API_KEY:?set HERMES_API_KEY in deploy/.env}
+      # WhatsApp alerts from the app (publish failed, platform rejected, carousel QA failed)
+      WA_NOTIFY_URL: http://wa-bridge:8090/notify
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [core, web]
+
+  # ---------------------------------------------------------------- WhatsApp: Evolution API + bridge to Hermes
+  # Evolution keeps the WhatsApp link (paired once by QR). Port 8080 is published on the server's
+  # loopback only: open the manager through an SSH tunnel (README step 6b), never on the internet.
+  evolution:
+    image: evoapicloud/evolution-api:v2.3.7
+    <<: [*restart, *logging]
+    environment:
+      SERVER_TYPE: http
+      SERVER_PORT: "8080"
+      SERVER_URL: http://evolution:8080
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:?set EVOLUTION_API_KEY in deploy/.env}
+      AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES: "false"
+      DEL_INSTANCE: "false"
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://dan:${POSTGRES_PASSWORD}@postgres:5432/evolution?schema=public
+      DATABASE_CONNECTION_CLIENT_NAME: evolution
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      DATABASE_SAVE_DATA_HISTORIC: "false"
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      TELEMETRY: "false"
+      LOG_LEVEL: ERROR,WARN
+      LANGUAGE: en
+      QRCODE_LIMIT: "30"
+    ports:
+      - "127.0.0.1:8085:8080"
+    volumes:
+      - evolution-instances:/evolution/instances
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [core]
+
+  wa-bridge:
+    build: ./wa-bridge
+    image: dan-autopilot/wa-bridge:1
+    <<: [*restart, *logging]
+    environment:
+      EVOLUTION_URL: http://evolution:8080
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
+      WA_INSTANCE: ${WA_INSTANCE:-dan-autopilot}
+      WA_BRIDGE_TOKEN: ${WA_BRIDGE_TOKEN:?set WA_BRIDGE_TOKEN in deploy/.env}
+      WA_ALERT_JIDS: ${WA_ALERT_JIDS:-}
+      WA_ALLOWED_CHATS: ${WA_ALLOWED_CHATS:-}
+      WA_ALLOWED_SENDERS: ${WA_ALLOWED_SENDERS:-}
+      WA_TRIGGER: ${WA_TRIGGER:-hermes}
+      HERMES_API_URL: http://hermes:8642
+      HERMES_API_KEY: ${HERMES_API_KEY}
+    depends_on:
+      - evolution
+      - hermes
+    networks: [core]
+
+  # ---------------------------------------------------------------- Postiz, per gitroomhq/postiz-docker-compose
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:v2.26.0
+    <<: [*restart, *logging]
+    environment:
+      MAIN_URL: https://post.${DOMAIN}
+      FRONTEND_URL: https://post.${DOMAIN}
+      NEXT_PUBLIC_BACKEND_URL: https://post.${DOMAIN}/api
+      JWT_SECRET: ${POSTIZ_JWT_SECRET:?set POSTIZ_JWT_SECRET in deploy/.env}
+      DATABASE_URL: postgresql://postiz-user:${POSTIZ_DB_PASSWORD:?set POSTIZ_DB_PASSWORD in deploy/.env}@postiz-postgres:5432/postiz-db-local
+      REDIS_URL: redis://postiz-redis:6379
+      BACKEND_INTERNAL_URL: http://localhost:3000
+      TEMPORAL_ADDRESS: temporal:7233
+      IS_GENERAL: "true"
+      # set to "true" in deploy/.env after you made your own Postiz account (single user)
+      DISABLE_REGISTRATION: ${POSTIZ_DISABLE_REGISTRATION:-false}
+      RUN_CRON: "true"
+      STORAGE_PROVIDER: local
+      UPLOAD_DIRECTORY: /uploads
+      NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
+      API_LIMIT: ${POSTIZ_API_LIMIT:-30}
+      # channel apps (fill the ones you connect; see the Postiz provider docs)
+      YOUTUBE_CLIENT_ID: ${YOUTUBE_CLIENT_ID:-}
+      YOUTUBE_CLIENT_SECRET: ${YOUTUBE_CLIENT_SECRET:-}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+      TIKTOK_CLIENT_ID: ${TIKTOK_CLIENT_ID:-}
+      TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET:-}
+    volumes:
+      - postiz-config:/config/
+      - postiz-uploads:/uploads/
+    healthcheck:
+      test: ["CMD", "node", "-e", "const r=require('http').get('http://localhost:5000/',res=>process.exit(res.statusCode<500?0:1));r.on('error',()=>process.exit(1));r.setTimeout(4000,()=>{r.destroy();process.exit(1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      postiz-postgres: { condition: service_healthy }
+      postiz-redis: { condition: service_healthy }
+      temporal: { condition: service_healthy }
+    networks: [web, postiz, temporal]
+
+  postiz-postgres:
+    image: postgres:17-alpine
+    <<: [*restart, *logging]
+    environment:
+      POSTGRES_PASSWORD: ${POSTIZ_DB_PASSWORD}
+      POSTGRES_USER: postiz-user
+      POSTGRES_DB: postiz-db-local
+    volumes:
+      - postiz-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postiz-user -d postiz-db-local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks: [postiz]
+
+  postiz-redis:
+    image: redis:7.2.17
+    <<: [*restart, *logging]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    volumes:
+      - postiz-redis-data:/data
+    networks: [postiz]
+
+  temporal-elasticsearch:
+    image: elasticsearch:7.17.27
+    <<: [*restart, *logging]
+    environment:
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+    expose: ["9200"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS \"http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s\" || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    volumes:
+      - temporal-elasticsearch-data:/usr/share/elasticsearch/data
+    networks: [temporal]
+
+  temporal-postgresql:
+    image: postgres:16.16-bookworm
+    <<: [*restart, *logging]
+    environment:
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_USER: temporal
+    expose: ["5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - temporal-postgres-data:/var/lib/postgresql/data
+    networks: [temporal]
+
+  temporal:
+    image: temporalio/auto-setup:1.28.1
+    <<: [*restart, *logging]
+    depends_on:
+      temporal-postgresql: { condition: service_healthy }
+      temporal-elasticsearch: { condition: service_healthy }
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=temporal
+      - POSTGRES_SEEDS=temporal-postgresql
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=true
+      - ES_SEEDS=temporal-elasticsearch
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "temporal:7233"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    volumes:
+      - ./dynamicconfig:/etc/temporal/config/dynamicconfig
+    networks: [temporal]
+
+volumes:
+  caddy-data:
+  caddy-config:
+  pgdata:
+  watcher-tmp:
+  orch-work:
+  claude-home:
+  hermes-data:
+  evolution-instances:
+  postiz-config:
+  postiz-uploads:
+  postiz-pgdata:
+  postiz-redis-data:
+  temporal-postgres-data:
+  temporal-elasticsearch-data:
+
+networks:
+  web:       # caddy <-> app, postiz
+  core:      # our postgres, watcher, orchestrator, hermes, app
+  postiz:    # postiz <-> its db and redis
+  temporal:  # postiz <-> temporal stack

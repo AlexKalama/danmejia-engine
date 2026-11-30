@@ -1,0 +1,164 @@
+'use client';
+import { useNav } from './nav';
+import { useEffect, useState } from 'react';
+import type { Storyline } from '@/lib/storylines';
+import type { StudioPiece } from '@/lib/studio';
+import { api, timeAgo, withBrand } from './api';
+import { BRANDS, type Brand } from '@/lib/brands';
+import { BrandAvatar } from './BrandAvatar';
+import { pending } from './AppHeader';
+import { useReview } from './review';
+import { IconCamera, IconCarousel, IconChevron, IconSparkle, IconUpload } from './Icons';
+
+type Upload = { id: string; title: string; brand: string; status: string; error: string | null; created_at: string; pieces: number; ready: number };
+const STEPS = ['Uploaded', 'Transcribing', 'Planning', 'Rendering', 'Ready to review'];
+function stepOf(u: Upload): number {
+  if (u.ready > 0 || u.status === 'done') return 4;
+  if (u.status === 'rendering' || u.pieces > 0) return 3;
+  if (u.status === 'planning') return 2;
+  if (u.status === 'transcribing') return 1;
+  return 0;
+}
+
+/** Create: Carousel Studio home. Pick a storyline, give a topic or paste a passage, Claude writes the slides. */
+export function StudioHome() {
+  const nav = useNav();
+  const { notify, brand: current } = useReview();
+  const [brand, setBrand] = useState<Brand>(current === 'depthme' ? 'depthme' : 'dan');
+  const [uploads, setUploads] = useState<Upload[] | null>(null);
+  const [data, setData] = useState<{ storylines: Storyline[]; drafts: StudioPiece[]; ai: boolean } | null>(null);
+  const [storyline, setStoryline] = useState('teaching');
+  const [topic, setTopic] = useState('');
+  const [brief, setBrief] = useState('');
+  const [busy, setBusy] = useState<'ai' | 'blank' | null>(null);
+
+  useEffect(() => {
+    api.get<typeof data & object>(withBrand('/api/studio', current)).then(setData).catch((e) => notify(e.message, true));
+    const load = () => api.get<{ uploads: Upload[] }>(withBrand('/api/uploads', current)).then((r) => setUploads(r.uploads)).catch(() => setUploads([]));
+    load();
+    const t = setInterval(load, 20_000);
+    return () => clearInterval(t);
+  }, [notify, current]);
+  useEffect(() => { setBrand(current === 'depthme' ? 'depthme' : 'dan'); }, [current]);
+
+  const create = async (ai: boolean) => {
+    setBusy(ai ? 'ai' : 'blank');
+    try {
+      const r = await api.send<{ id: string }>('/api/studio', 'POST', { storyline, topic, brief, ai, brand });
+      nav.push({ kind: 'editor', id: r.id });
+      setBusy(null);
+    } catch (e) {
+      notify((e as Error).message, true);
+      setBusy(null);
+    }
+  };
+  const sl = data?.storylines.find((s) => s.id === storyline);
+  const lines = (data?.storylines || [])
+    .filter((s) => !(s.brand === 'depthme' && brand === 'dan'))
+    .sort((a, b) => Number(b.brand === brand || (brand === 'depthme' && b.brand === 'both')) - Number(a.brand === brand || (brand === 'depthme' && a.brand === 'both')));
+
+  return (
+    <div className="page studio">
+      <header className="appbar">
+        <button className="appbar-btn" aria-label="Back" onClick={nav.pop}><IconChevron dir="left" /></button>
+        <div className="appbar-title center"><b>Create</b></div>
+        <span className="appbar-btn" />
+      </header>
+
+      <div className="quick-create">
+        <button className="qc" onClick={() => nav.push({ kind: 'record' })}><span className="qc-ic is-rec"><IconCamera size={26} /></span><b>Record</b><span>Film now</span></button>
+        <label className="qc">
+          <span className="qc-ic"><IconUpload size={26} /></span><b>Upload</b><span>From library</span>
+          <input type="file" accept="video/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) { pending.file = f; nav.push({ kind: 'record', from: 'library' }); } }} />
+        </label>
+        <a href="#new-carousel" className="qc" onClick={(e) => { e.preventDefault(); document.getElementById('new-carousel')?.scrollIntoView({ behavior: 'smooth' }); }}><span className="qc-ic"><IconCarousel size={26} /></span><b>Carousel</b><span>Slides</span></a>
+      </div>
+
+      {uploads && uploads.length > 0 && (
+        <>
+          <h3 className="sec-h">In the workflow</h3>
+          <div className="wf-list">
+            {uploads.map((u) => (
+              <div key={u.id} className="wf">
+                <BrandAvatar brand={u.brand as Brand} size={30} />
+                <div className="wf-body">
+                  <b>{u.title}</b>
+                  <div className="wf-steps">
+                    {STEPS.map((s, i) => <i key={s} className={i <= stepOf(u) ? 'on' : ''} title={s} />)}
+                  </div>
+                  <span className="muted tiny">{u.status === 'failed' ? `Failed: ${u.error || ''}` : STEPS[stepOf(u)]}{u.pieces ? ` · ${u.pieces} pieces, ${u.ready} ready` : ''} · {timeAgo(u.created_at)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <section className="card" id="new-carousel">
+        <h2 className="card-h"><IconCarousel size={22} /> New carousel</h2>
+        <label className="lbl">For</label>
+        <div className="brand-pick">
+          {(['dan', 'depthme'] as Brand[]).map((b) => (
+            <button key={b} className={`brand-opt ${brand === b ? 'on' : ''}`} onClick={() => { setBrand(b); if (b === 'depthme') setStoryline('depthme-benefit'); }}>
+              <BrandAvatar brand={b} size={30} />
+              <span><b>{BRANDS[b].name}</b><i>{BRANDS[b].handle}</i></span>
+            </button>
+          ))}
+        </div>
+        <label className="lbl">Storyline</label>
+        <div className="storylines">
+          {lines.map((s) => (
+            <button key={s.id} className={`sl ${storyline === s.id ? 'on' : ''}`} onClick={() => setStoryline(s.id)}>
+              <b>{s.name}</b>
+              {s.brand === 'depthme' ? <em className="sl-tag">DepthMe</em> : null}
+              <span>{s.pitch}</span>
+              <i>{s.slides.length} slides</i>
+            </button>
+          ))}
+        </div>
+        {sl && (
+          <div className="sl-hooks">
+            <span>Hooks that work:</span>
+            {sl.hookFormulas.map((h) => (
+              <button key={h} className="hook-chip" onClick={() => setTopic(h.replace(/\*/g, ''))}>{h.replace(/\*/g, '')}</button>
+            ))}
+          </div>
+        )}
+        <label className="lbl" htmlFor="topic">Topic or cover line</label>
+        <input id="topic" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Why your mind always wants more" />
+        <label className="lbl" htmlFor="brief">Passage from the video or book (optional, makes it Dan&apos;s words)</label>
+        <textarea id="brief" rows={4} value={brief} onChange={(e) => setBrief(e.target.value)} placeholder="Paste a transcript passage or notes…" />
+        <div className="row2">
+          <button className="btn-primary" disabled={!!busy || !data?.ai || !(topic || brief)} onClick={() => create(true)}>
+            <IconSparkle size={20} /> {busy === 'ai' ? 'Writing…' : 'Write with Claude'}
+          </button>
+          <button className="btn-secondary" disabled={!!busy} onClick={() => create(false)}>{busy === 'blank' ? '…' : 'Blank template'}</button>
+        </div>
+        {data && !data.ai && <p className="warn">Writing needs ANTHROPIC_API_KEY or Hermes on the server. Blank templates work without either.</p>}
+      </section>
+
+      <h3 className="sec-h">Drafts & in progress</h3>
+      {!data ? (
+        <div className="empty small">Loading…</div>
+      ) : data.drafts.length === 0 ? (
+        <p className="muted pad">No drafts yet. Carousels the autopilot plans from Dan&apos;s videos also show up here until they are rendered.</p>
+      ) : (
+        <div className="drafts">
+          {data.drafts.map((d) => (
+            <button key={d.id} onClick={() => nav.push({ kind: 'editor', id: d.id })} className="draft">
+              <div className="draft-thumb">
+                {d.slides?.slides?.length ? <img src={`/api/carousel/${d.id}/slide/1?live=1&v=${encodeURIComponent(d.updated_at)}`} alt="" /> : null}
+              </div>
+              <div className="draft-body">
+                <span className={`status ${d.render_error || d.status === 'qa_failed' ? 'bad' : d.draft ? 'wait' : 'busy'}`}>{d.status === 'qa_failed' ? 'QA failed' : d.render_error ? 'Render error' : d.draft ? 'Draft' : d.status === 'fix_requested' ? 'Fix requested' : 'Rendering…'}</span>
+                <b>{d.title || d.hook || 'Untitled'}</b>
+                {d.qa_issues?.length ? <span className="q-err">{d.qa_issues[0]}{d.qa_issues.length > 1 ? ` (+${d.qa_issues.length - 1})` : ''}</span> : null}
+                <span className="muted">{d.slides?.slides.length || 0} slides · {d.source_title} · {timeAgo(d.updated_at)}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

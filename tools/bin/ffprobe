@@ -1,0 +1,8 @@
+#!/bin/zsh
+# ffprobe wrapper: this machine's ffprobe ends csv lines with a trailing comma, which breaks the editor's parsers.
+# Only csv output is touched; JSON/default output passes through unchanged (stripping commas there breaks JSON).
+if [[ "$*" == *csv* ]]; then
+  "$HOME/.local/bin/ffprobe" "$@" | sed 's/,$//'
+  exit ${pipestatus[1]}
+fi
+exec "$HOME/.local/bin/ffprobe" "$@"

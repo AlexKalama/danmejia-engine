@@ -1,0 +1,60 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,47,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,-1,0,0,100,100,0.2,0,1,0,3,5,0,0,0,1
+Style: H,YU-Helvetica,66,&H00F7F8FA,&H00F7F8FA,&H00000000,&H78000000,-1,0,0,0,100,100,-1.5,0,1,0,4,5,0,0,0,1
+Style: HY,BodoniH,80,&H0000E3FF,&H0000E3FF,&H00000000,&H78000000,-1,-1,0,0,100,100,-1,0,1,0,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.60,0:00:01.86,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}What do I actually
+Dialogue: 1,0:00:01.88,0:00:04.54,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}teach the main focus of
+Dialogue: 1,0:00:04.56,0:00:05.62,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}everything the thing that
+Dialogue: 1,0:00:05.64,0:00:07.24,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}I teach is teaching people
+Dialogue: 1,0:00:07.26,0:00:08.48,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}to learn to {\c&H00E3FF&}calm{\c&HFFFFFF&} the
+Dialogue: 1,0:00:08.50,0:00:10.16,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}fuck down through slowing
+Dialogue: 1,0:00:10.18,0:00:10.78,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}down through {\c&H00E3FF&}breathing{\c&HFFFFFF&}
+Dialogue: 1,0:00:10.80,0:00:12.60,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}that is the core of what it
+Dialogue: 1,0:00:12.62,0:00:16.64,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}is and any job that is in
+Dialogue: 1,0:00:16.66,0:00:17.68,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}this space about helping
+Dialogue: 1,0:00:17.70,0:00:19.52,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}you to step forward to
+Dialogue: 1,0:00:19.54,0:00:20.20,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}be able to step in that
+Dialogue: 1,0:00:20.22,0:00:21.16,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}higher version of yourself
+Dialogue: 1,0:00:21.18,0:00:23.62,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}will have a big element
+Dialogue: 1,0:00:23.64,0:00:25.42,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}of {\c&H00E3FF&}breathing{\c&HFFFFFF&} and slowing
+Dialogue: 1,0:00:25.44,0:00:27.80,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}down to go with it
+Dialogue: 1,0:00:27.82,0:00:29.72,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}Kind of the first thing that
+Dialogue: 1,0:00:29.74,0:00:30.88,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}we have when we're born it's
+Dialogue: 1,0:00:30.90,0:00:31.66,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}the last thing we have when we
+Dialogue: 1,0:00:31.68,0:00:34.08,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}die it's the only thing that
+Dialogue: 1,0:00:34.10,0:00:36.04,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}can really {\c&H00E3FF&}calm{\c&HFFFFFF&} you down when
+Dialogue: 1,0:00:36.06,0:00:38.40,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}you're feeling I was saying
+Dialogue: 1,0:00:38.42,0:00:39.34,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}when you're feeling stressed
+Dialogue: 1,0:00:39.36,0:00:42.52,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}anxiety even when you're tired
+Dialogue: 1,0:00:42.54,0:00:43.94,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}like this you you need to
+Dialogue: 1,0:00:43.96,0:00:46.42,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}{\c&H00E3FF&}breathe{\c&HFFFFFF&} if you're out of {\c&H00E3FF&}breath{\c&HFFFFFF&}
+Dialogue: 1,0:00:46.44,0:00:47.94,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}and you're feeling fear most
+Dialogue: 1,0:00:47.96,0:00:50.04,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}people are so unconscious that
+Dialogue: 1,0:00:50.06,0:00:50.84,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}the {\c&H00E3FF&}breath{\c&HFFFFFF&} is the one one
+Dialogue: 1,0:00:50.86,0:00:51.70,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}thing that is starting to slow
+Dialogue: 1,0:00:51.72,0:00:53.42,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}down because in conjunction
+Dialogue: 1,0:00:53.44,0:00:55.92,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}in conjunction with the {\c&H00E3FF&}breath{\c&HFFFFFF&}
+Dialogue: 1,0:00:56.44,0:00:57.84,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}slowing down the thoughts slow
+Dialogue: 1,0:00:57.86,0:00:59.88,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}down so it's a whole mixture of
+Dialogue: 1,0:00:59.90,0:01:00.35,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}things working together but the
+Dialogue: 1,0:01:10.76,0:01:12.44,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}day another beautiful day to be
+Dialogue: 1,0:01:12.46,0:01:14.56,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}alive another beautiful day to
+Dialogue: 1,0:01:14.58,0:01:17.02,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}train your mind to dig deeper into
+Dialogue: 1,0:01:17.04,0:01:19.54,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}yourself to understand that things
+Dialogue: 1,0:01:19.56,0:01:20.92,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}are not complicated meditation
+Dialogue: 1,0:01:20.94,0:01:23.34,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}is not complicated you just need
+Dialogue: 1,0:01:23.36,0:01:24.54,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}to be {\c&H00E3FF&}compassionate{\c&HFFFFFF&} to yourself
+Dialogue: 1,0:01:24.56,0:01:25.80,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}you just got to {\c&H00E3FF&}breathe{\c&HFFFFFF&} a little
+Dialogue: 1,0:01:25.82,0:01:28.42,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}more and you overcomplicate it
+Dialogue: 1,0:01:29.90,0:01:30.35,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}So yeah if you like this

@@ -1,0 +1,174 @@
+{
+ "creators": {
+  "_tristansword": {
+   "posts": 34,
+   "posts_per_day": 0.37,
+   "median_views": 422300,
+   "median_duration": 39.0
+  },
+  "tori_journal": {
+   "posts": 40,
+   "posts_per_day": 0.59,
+   "median_views": 254150,
+   "median_duration": 60.0
+  },
+  "hothighpriestess": {
+   "posts": 40,
+   "posts_per_day": 0.61,
+   "median_views": 118700,
+   "median_duration": 44.0
+  },
+  "therapytothepoint": {
+   "posts": 40,
+   "posts_per_day": 0.82,
+   "median_views": 103400,
+   "median_duration": 107.5
+  },
+  "innertune.affirmations": {
+   "posts": 40,
+   "posts_per_day": 1.89,
+   "median_views": 2665,
+   "median_duration": 86.5
+  },
+  "kiraku.library": {
+   "posts": 40,
+   "posts_per_day": 0.66,
+   "median_views": 99450,
+   "median_duration": 17.0
+  },
+  "freeyourmiind_": {
+   "posts": 40,
+   "posts_per_day": 0.91,
+   "median_views": 64800,
+   "median_duration": 31.5
+  },
+  "theholisticpsychologist": {
+   "posts": 40,
+   "posts_per_day": 0.49,
+   "median_views": 60550,
+   "median_duration": 55.0
+  },
+  "calm": {
+   "posts": 40,
+   "posts_per_day": 0.48,
+   "median_views": 16450,
+   "median_duration": 28.0
+  },
+  "gratitudejoural": {
+   "posts": 40,
+   "posts_per_day": 0.05,
+   "median_views": 78900,
+   "median_duration": 46.5
+  },
+  "risewithpurpose770": {
+   "posts": 40,
+   "posts_per_day": 0.55,
+   "median_views": 122000,
+   "median_duration": 5.0
+  },
+  "elevate799": {
+   "posts": 27,
+   "posts_per_day": 0.38,
+   "median_views": 48300,
+   "median_duration": 65
+  },
+  "jayshetty": {
+   "posts": 40,
+   "posts_per_day": 3.02,
+   "median_views": 104750,
+   "median_duration": 39.0
+  },
+  "newerapostles": {
+   "posts": 40,
+   "posts_per_day": 2.14,
+   "median_views": 153100,
+   "median_duration": 60.0
+  },
+  "sketchandsoul70": {
+   "posts": 40,
+   "posts_per_day": 0.98,
+   "median_views": 95550,
+   "median_duration": 8.0
+  },
+  "witchytipswithvick": {
+   "posts": 6,
+   "posts_per_day": 1.64,
+   "median_views": 49000,
+   "median_duration": 40.0
+  }
+ },
+ "hour_utc": {
+  "winners": {
+   "0": 0.043,
+   "1": 0.027,
+   "2": 0.016,
+   "3": 0.005,
+   "4": 0.005,
+   "5": 0.005,
+   "6": 0.011,
+   "7": 0.005,
+   "8": 0.005,
+   "10": 0.016,
+   "11": 0.011,
+   "12": 0.022,
+   "13": 0.043,
+   "14": 0.049,
+   "15": 0.103,
+   "16": 0.06,
+   "17": 0.082,
+   "18": 0.087,
+   "19": 0.087,
+   "20": 0.049,
+   "21": 0.054,
+   "22": 0.13,
+   "23": 0.082
+  },
+  "rest": {
+   "0": 0.057,
+   "1": 0.042,
+   "2": 0.037,
+   "3": 0.02,
+   "4": 0.007,
+   "5": 0.002,
+   "6": 0.02,
+   "7": 0.01,
+   "8": 0.007,
+   "10": 0.007,
+   "11": 0.012,
+   "12": 0.012,
+   "13": 0.05,
+   "14": 0.04,
+   "15": 0.092,
+   "16": 0.042,
+   "17": 0.084,
+   "18": 0.074,
+   "19": 0.084,
+   "20": 0.074,
+   "21": 0.052,
+   "22": 0.094,
+   "23": 0.077
+  },
+  "n_winners": 184,
+  "n_rest": 403
+ },
+ "weekday": {
+  "winners": {
+   "Fri": 0.13,
+   "Mon": 0.168,
+   "Sat": 0.147,
+   "Sun": 0.19,
+   "Thu": 0.092,
+   "Tue": 0.109,
+   "Wed": 0.163
+  },
+  "rest": {
+   "Fri": 0.166,
+   "Mon": 0.141,
+   "Sat": 0.124,
+   "Sun": 0.124,
+   "Thu": 0.134,
+   "Tue": 0.149,
+   "Wed": 0.161
+  }
+ }
+}

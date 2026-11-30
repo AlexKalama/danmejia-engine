@@ -1,0 +1,95 @@
+{
+ "duration_s": {
+  "higher": 6,
+  "lower": 5,
+  "same": 3,
+  "n": 14
+ },
+ "wpm": {
+  "higher": 6,
+  "lower": 4,
+  "same": 4,
+  "n": 14
+ },
+ "sent_len_median": {
+  "higher": 1,
+  "lower": 10,
+  "same": 3,
+  "n": 14
+ },
+ "pauses_per_min": {
+  "higher": 8,
+  "lower": 2,
+  "same": 4,
+  "n": 14
+ },
+ "you_per_100w": {
+  "higher": 6,
+  "lower": 4,
+  "same": 4,
+  "n": 14
+ },
+ "first_cut_s": {
+  "higher": 3,
+  "lower": 4,
+  "same": 1,
+  "n": 8
+ },
+ "cuts_per_10s": {
+  "higher": 4,
+  "lower": 4,
+  "same": 4,
+  "n": 12
+ },
+ "median_shot_s": {
+  "higher": 5,
+  "lower": 6,
+  "same": 1,
+  "n": 12
+ },
+ "sfx_per_min": {
+  "higher": 7,
+  "lower": 4,
+  "same": 1,
+  "n": 12
+ },
+ "transitions_per_min": {
+  "higher": 4,
+  "lower": 4,
+  "same": 4,
+  "n": 12
+ },
+ "caption_size_pct": {
+  "higher": 4,
+  "lower": 2,
+  "same": 2,
+  "n": 8
+ },
+ "words_per_caption": {
+  "higher": 3,
+  "lower": 2,
+  "same": 3,
+  "n": 8
+ },
+ "bpm": {
+  "higher": 7,
+  "lower": 6,
+  "same": 0,
+  "n": 13
+ },
+ "title_on_screen": {
+  "higher": 3,
+  "lower": 4,
+  "same": 7
+ },
+ "caption_present": {
+  "higher": 3,
+  "lower": 1,
+  "same": 10
+ },
+ "has_music": {
+  "higher": 5,
+  "lower": 3,
+  "same": 6
+ }
+}

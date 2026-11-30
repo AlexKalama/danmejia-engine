@@ -1,0 +1,94 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Public Sans,47,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,-1,0,0,100,100,0.2,0,1,0,3,5,0,0,0,1
+Style: H,YU-Helvetica,66,&H00F7F8FA,&H00F7F8FA,&H00000000,&H78000000,-1,0,0,0,100,100,-1.5,0,1,0,4,5,0,0,0,1
+Style: HY,BodoniH,80,&H0000E3FF,&H0000E3FF,&H00000000,&H78000000,-1,-1,0,0,100,100,-1,0,1,0,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:00.88,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}So today's another
+Dialogue: 1,0:00:05.80,0:00:07.74,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}temple here in Thailand
+Dialogue: 1,0:00:07.86,0:00:09.22,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}And today's another beautiful
+Dialogue: 1,0:00:09.24,0:00:11.44,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}day just to discuss life
+Dialogue: 1,0:00:11.50,0:00:14.94,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}Just to discuss things that we
+Dialogue: 1,0:00:14.96,0:00:16.72,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}are deeply passionate about
+Dialogue: 1,0:00:16.94,0:00:18.20,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}I want, and I'm here
+Dialogue: 1,0:00:18.22,0:00:19.48,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}with my boy Ash today
+Dialogue: 1,0:00:19.56,0:00:21.02,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}So it's extra special day
+Dialogue: 1,0:00:21.14,0:00:22.36,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}This temple is amazing
+Dialogue: 1,0:00:22.38,0:00:23.78,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}It's right next to the ocean
+Dialogue: 1,0:00:24.32,0:00:26.90,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}As you can see, so beautiful
+Dialogue: 1,0:00:26.92,0:00:29.20,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}And you know I just wanted to ask
+Dialogue: 1,0:00:29.22,0:00:31.68,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}Ash a couple questions that I had
+Dialogue: 1,0:00:31.70,0:00:33.38,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}because he's been a breathwork
+Dialogue: 1,0:00:33.40,0:00:35.81,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}facilitator for the past three years
+Dialogue: 1,0:00:35.83,0:00:36.88,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}Three years
+Dialogue: 1,0:00:36.90,0:00:39.31,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}Yeah, he was also a Buddhist monk
+Dialogue: 1,0:00:39.34,0:00:40.92,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}So yes, we're just gonna
+Dialogue: 1,0:00:40.94,0:00:42.50,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}walk around the temple
+Dialogue: 1,0:00:42.52,0:00:46.16,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}this is the Temple of {\c&H00E3FF&}Truth{\c&HFFFFFF&}
+Dialogue: 1,0:00:46.18,0:00:47.52,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}or the Museum of {\c&H00E3FF&}Truth{\c&HFFFFFF&}
+Dialogue: 1,0:00:48.14,0:00:48.96,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}we're gonna discuss a
+Dialogue: 1,0:00:48.98,0:00:50.08,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}little bit more about
+Dialogue: 1,0:00:50.82,0:00:52.78,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}what are these truths I think
+Dialogue: 1,0:00:52.80,0:00:54.62,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}they're pretty pretty interesting
+Dialogue: 1,0:00:54.90,0:00:57.26,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}So but the question today that
+Dialogue: 1,0:00:57.28,0:01:00.64,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}I wanted to ask Ash is You know
+Dialogue: 1,0:01:00.66,0:01:01.42,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}we're just gonna have a little
+Dialogue: 1,0:01:01.44,0:01:02.46,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}discussion about anxiety
+Dialogue: 1,0:01:02.70,0:01:05.12,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}you know how to deal with anxiety Why
+Dialogue: 1,0:01:05.14,0:01:06.68,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}are you running away from anxiety
+Dialogue: 1,0:01:06.88,0:01:08.48,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}Why anxiety is not
+Dialogue: 1,0:01:08.50,0:01:09.46,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}as bad as you think
+Dialogue: 1,0:01:09.48,0:01:11.33,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}So what would you say about this, bro
+Dialogue: 1,0:01:16.07,0:01:17.02,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}When we start fearing
+Dialogue: 1,0:01:17.96,0:01:19.22,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}What is to come the
+Dialogue: 1,0:01:19.24,0:01:21.16,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}potentiality of what may happen
+Dialogue: 1,0:01:22.12,0:01:24.44,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}That's where we start to
+Dialogue: 1,0:01:24.46,0:01:25.74,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}get that fear because the
+Dialogue: 1,0:01:25.76,0:01:27.86,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}anxiety is we have no idea
+Dialogue: 1,0:01:27.88,0:01:28.30,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}what's going to happen you'll
+Dialogue: 1,0:01:38.32,0:01:40.54,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}but when you start ruminating
+Dialogue: 1,0:01:40.56,0:01:42.48,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}all of that usually
+Dialogue: 1,0:01:42.50,0:01:43.50,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}you'll attract one of those
+Dialogue: 1,0:01:43.52,0:01:46.08,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}realities into your life
+Dialogue: 1,0:01:46.10,0:01:47.52,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}yeah I always say say this
+Dialogue: 1,0:01:47.54,0:01:49.00,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}that you know like the mind
+Dialogue: 1,0:01:49.02,0:01:51.52,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}is a really good storyteller
+Dialogue: 1,0:01:51.54,0:01:52.96,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}and in order to protect
+Dialogue: 1,0:01:52.98,0:01:54.66,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}you it just sends you this
+Dialogue: 1,0:01:54.68,0:01:56.94,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}energy to make sure you're
+Dialogue: 1,0:01:56.96,0:01:58.02,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}like extra a little bit
+Dialogue: 1,0:01:58.04,0:01:59.28,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}cautious it's actually trying
+Dialogue: 1,0:01:59.30,0:02:00.68,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}to protect you you know
+Dialogue: 1,0:02:00.70,0:02:02.13,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}that's why this term fight or
+Dialogue: 1,0:02:02.15,0:02:03.38,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}flight comes this will
+Dialogue: 1,0:02:03.40,0:02:05.08,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}actually save you this anxiety
+Dialogue: 1,0:02:05.10,0:02:06.62,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}will actually save you yeah
+Dialogue: 1,0:02:06.64,0:02:08.94,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}but yes the anxiety will
+Dialogue: 1,0:02:08.96,0:02:10.18,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}save you in that but I think
+Dialogue: 1,0:02:10.20,0:02:12.14,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}that is more of the survival
+Dialogue: 1,0:02:12.16,0:02:13.52,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}instinct {\c&H00E3FF&}now{\c&HFFFFFF&} the survival
+Dialogue: 1,0:02:13.54,0:02:15.88,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}instincts are it's still
+Dialogue: 1,0:02:16.50,0:02:18.02,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}the anxiety but it's a very different
+Dialogue: 1,0:02:18.04,0:02:18.70,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}thing from what we
+Dialogue: 1,0:02:18.72,0:02:19.54,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}don't have to survive
+Dialogue: 1,0:02:20.16,0:02:20.73,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}these days we're not
+Dialogue: 1,0:02:27.34,0:02:28.00,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}about this important
+Dialogue: 1,0:02:28.02,0:02:28.74,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}discussion this
+Dialogue: 1,0:02:28.76,0:02:29.66,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}important thing that you
+Dialogue: 1,0:02:29.68,0:02:31.54,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}have to do that from
+Dialogue: 1,0:02:31.56,0:02:32.74,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}like this thing like
+Dialogue: 1,0:02:32.76,0:02:33.92,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}maybe your life
+Dialogue: 1,0:02:33.94,0:02:36.34,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}depends yeah but again
+Dialogue: 1,0:02:36.36,0:02:38.10,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}the only thing that
+Dialogue: 1,0:02:38.12,0:02:38.86,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}matters is right {\c&H00E3FF&}now{\c&HFFFFFF&}
+Dialogue: 1,0:02:38.88,0:02:39.76,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}We have no idea what's happening
+Dialogue: 1,0:02:39.78,0:02:40.56,S,,0,0,0,,{\an5\pos(960,928)\bord1.6\3c&H000000&\3a&H30&\shad0\fad(70,80)}in the next five minutes

@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  DepthMe template: dm-carousel-mood  (4:5 carousel, 1080x1350: one atmospheric image + one plain sentence per slide).
+  Device: the measured carousel winners look native, not designed (mood photo or painting, one short centred line,
+  short post caption); designed infographic templates and dense collages sat in the bottom third (REPORT.md).
+  Each slide is 1 s on the timeline; export PNGs with `npx hyperframes snapshot --at 0.5,1.5,...` (tools/carousel_pngs.sh).
+  Root data-duration = number of slides.
+-->
+<html lang="en"
+  data-composition-variables='[
+    {"id":"slides","type":"string","label":"Slide sentences, separated by | (first = cover, last = ask)","default":"Journal prompts for the nights your mind won’t switch off|What did I keep replaying today, and what was I really afraid of?|Whose voice was that criticism in, mine or someone I grew up with?|What would I say to a friend who had my exact day?|What is one thing I handled better than I admit?|Which worry can wait until morning, on paper, not in my head?|Save this for tonight. Night Reflections in DepthMe reads it back to you."},
+    {"id":"arts","type":"string","label":"Image per slide (assets/art/*), comma separated; cycles","default":"night_reflection,shadow_work,inner_journal,vision_quest,splash-first-page-sunset-moon,morning_intention,night_reflection"},
+    {"id":"handle","type":"string","label":"Handle on every slide","default":"@depthme.app"}
+  ]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1350" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Variable.ttf") format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; }
+  :root { --bg:#050814; --ivory:#F5F5F7; --gold:#F2CC66; --violet:#8B6BFF; --lav:#CBC3FF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--bg); }
+  #root { position:relative; width:100%; height:100%; overflow:hidden; font-family:"Outfit",sans-serif; color:var(--ivory); }
+  .slide { position:absolute; inset:0; overflow:hidden; }
+  .slide img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.74) saturate(.95); }
+  .slide .veil { position:absolute; inset:0; background:radial-gradient(90% 60% at 50% 50%, rgba(5,8,20,.35) 0%, rgba(5,8,20,.70) 100%); }
+  .slide .grain { position:absolute; inset:0; background:url("assets/art/grain.png"); opacity:.08; mix-blend-mode:screen; }
+  .slide .t { position:absolute; left:120px; right:120px; top:0; bottom:0; display:flex; align-items:center; justify-content:center; text-align:center;
+              font-size:50px; line-height:1.28; font-weight:500; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.75); }
+  .slide.cover .t { font-size:68px; line-height:1.12; font-weight:700; }
+  .slide.ask .t { font-size:54px; font-weight:600; }
+  .slide .meta { position:absolute; left:0; right:0; bottom:64px; display:flex; justify-content:center; gap:26px;
+                 font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.12em; color:rgba(245,245,247,.75); }
+  .slide .meta .n { color:var(--gold); }
+  .slide.cover .swipe { position:absolute; left:0; right:0; bottom:130px; text-align:center; font-family:"JetBrains Mono",monospace; font-size:28px; letter-spacing:.2em; color:var(--lav); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1350"></div>
+<script>
+  const V = window.__hyperframes.getVariables();
+  const slides = String(V.slides).split("|").map((s) => s.trim()).filter(Boolean);
+  const arts = String(V.arts).split(",").map((s) => s.trim()).filter(Boolean);
+  const root = document.getElementById("root");
+  slides.forEach((txt, i) => {
+    const d = document.createElement("div");
+    d.className = "slide clip" + (i === 0 ? " cover" : i === slides.length - 1 ? " ask" : "");
+    d.id = "sl" + i; d.dataset.start = String(i); d.dataset.duration = "1"; d.dataset.trackIndex = "0";
+    const art = arts[i % arts.length];
+    d.innerHTML = `<img class="bg" src="assets/art/${art}.jpg" alt=""><div class="veil"></div><div class="grain"></div><div class="t"></div>` +
+      (i === 0 ? `<div class="swipe">SWIPE →</div>` : "") +
+      `<div class="meta"><span class="n">${String(i + 1).padStart(2, "0")}/${String(slides.length).padStart(2, "0")}</span><span>${V.handle}</span></div>`;
+    d.querySelector(".t").textContent = txt;
+    root.appendChild(d);
+  });
+  const tl = gsap.timeline({ paused: true });
+  tl.to({}, { duration: slides.length });   // stills: one slide per second, no motion
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

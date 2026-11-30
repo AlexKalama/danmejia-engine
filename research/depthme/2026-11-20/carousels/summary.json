@@ -1,0 +1,281 @@
+{
+ "n": 163,
+ "median_views": 443000,
+ "p90": 2500000,
+ "top_third": {
+  "n": 54,
+  "views": 1800000.0,
+  "save_rate": 0.0245,
+  "share_rate": 0.0051,
+  "like_rate": 0.0979,
+  "comment_rate": 0.0003,
+  "cap_words": 3.5,
+  "hashtags": 5.0,
+  "slides_seen": 5.0,
+  "cap_question": 0.06,
+  "cap_save": 0.0,
+  "cap_number": 0.06,
+  "cap_you": 0.26
+ },
+ "bottom_third": {
+  "n": 54,
+  "views": 78000.0,
+  "save_rate": 0.0272,
+  "share_rate": 0.0052,
+  "like_rate": 0.062,
+  "comment_rate": 0.0005,
+  "cap_words": 10.0,
+  "hashtags": 5.0,
+  "slides_seen": 3.0,
+  "cap_question": 0.02,
+  "cap_save": 0.07,
+  "cap_number": 0.15,
+  "cap_you": 0.48
+ },
+ "by_topic": {
+  "affirmations": {
+   "n": 10,
+   "median_views": 48850.0,
+   "save_rate": 0.0209,
+   "share_rate": 0.0053
+  },
+  "habits": {
+   "n": 9,
+   "median_views": 378400,
+   "save_rate": 0.0536,
+   "share_rate": 0.007
+  },
+  "healing": {
+   "n": 21,
+   "median_views": 363400,
+   "save_rate": 0.0159,
+   "share_rate": 0.0028
+  },
+  "innerchild": {
+   "n": 11,
+   "median_views": 643600,
+   "save_rate": 0.0242,
+   "share_rate": 0.0062
+  },
+  "journaling": {
+   "n": 11,
+   "median_views": 443000,
+   "save_rate": 0.0899,
+   "share_rate": 0.0067
+  },
+  "lawofassumption": {
+   "n": 10,
+   "median_views": 248250.0,
+   "save_rate": 0.055,
+   "share_rate": 0.0051
+  },
+  "manifestation": {
+   "n": 9,
+   "median_views": 171500,
+   "save_rate": 0.049,
+   "share_rate": 0.004
+  },
+  "mentalhealth": {
+   "n": 9,
+   "median_views": 1000000,
+   "save_rate": 0.0234,
+   "share_rate": 0.0078
+  },
+  "morning": {
+   "n": 5,
+   "median_views": 243400,
+   "save_rate": 0.0266,
+   "share_rate": 0.0047
+  },
+  "night": {
+   "n": 10,
+   "median_views": 739950.0,
+   "save_rate": 0.0177,
+   "share_rate": 0.0016
+  },
+  "overthinking": {
+   "n": 11,
+   "median_views": 573000,
+   "save_rate": 0.0176,
+   "share_rate": 0.0078
+  },
+  "psychology": {
+   "n": 12,
+   "median_views": 3050000.0,
+   "save_rate": 0.0116,
+   "share_rate": 0.0125
+  },
+  "selfimprovement": {
+   "n": 11,
+   "median_views": 406400,
+   "save_rate": 0.0493,
+   "share_rate": 0.0057
+  },
+  "selflove": {
+   "n": 7,
+   "median_views": 1500000,
+   "save_rate": 0.0236,
+   "share_rate": 0.0058
+  },
+  "shadow": {
+   "n": 9,
+   "median_views": 215700,
+   "save_rate": 0.0867,
+   "share_rate": 0.0058
+  },
+  "stoicism": {
+   "n": 8,
+   "median_views": 430100.0,
+   "save_rate": 0.034,
+   "share_rate": 0.0039
+  }
+ },
+ "top10": [
+  {
+   "handle": "feedyoursoulmusic",
+   "views": 34400000,
+   "save_rate": 0.0239,
+   "share_rate": 0.0042,
+   "caption": "852 hz solfeggio frequency to reduce overthinking \ud83c\udf1e #solfeggiofrequencies #852hz #528hz #spirituality #spiritualtiktok #healingtiktok "
+  },
+  {
+   "handle": "unbeatablemindset_",
+   "views": 20200000,
+   "save_rate": 0.0287,
+   "share_rate": 0.0076,
+   "caption": "Denzel washington once said\u2026 #motivation #denzelwashington #fyp #quotes #life #selflove #real #discipline #movie #discipline #poetry "
+  },
+  {
+   "handle": "mezmoreyesthegoddess",
+   "views": 15400000,
+   "save_rate": 0.0049,
+   "share_rate": 0.0005,
+   "caption": "To support my art follow my art page @Mezmoreyes \ud83e\udef6\ud83c\udffe\ud83e\udef6\ud83c\udffe\ud83d\udc95\ud83d\udc95#fyp #theotherwoman #foryou "
+  },
+  {
+   "handle": "dynastycomix",
+   "views": 14300000,
+   "save_rate": 0.0118,
+   "share_rate": 0.0154,
+   "caption": "#psychology #facts #darkpsychology #mindfacts #fyp "
+  },
+  {
+   "handle": "werenotreallystrangers",
+   "views": 12500000,
+   "save_rate": 0.0113,
+   "share_rate": 0.0007,
+   "caption": "Uncomfortable, but necessary.  #journal #journalprompts #healingjourney #healingera "
+  },
+  {
+   "handle": "fightmindsetf",
+   "views": 9700000,
+   "save_rate": 0.0155,
+   "share_rate": 0.0027,
+   "caption": "#psychologyfacts "
+  },
+  {
+   "handle": "endless.psychology",
+   "views": 9300000,
+   "save_rate": 0.0103,
+   "share_rate": 0.0069,
+   "caption": "#psychology #mindset #fyp #facts "
+  },
+  {
+   "handle": "thescarsthatmademe",
+   "views": 9200000,
+   "save_rate": 0.0206,
+   "share_rate": 0.0044,
+   "caption": "#sadpoetry #childhoodtrauma #innerchild #poetrytok #booksthatmademecry "
+  },
+  {
+   "handle": "userwealthrich",
+   "views": 8900000,
+   "save_rate": 0.0131,
+   "share_rate": 0.0011,
+   "caption": "Get the AudioBooks! #psychologyfacts #humanpsychology #psychology #darkpsychology #manipulation "
+  },
+  {
+   "handle": "psychevaultt",
+   "views": 4900000,
+   "save_rate": 0.0105,
+   "share_rate": 0.0139,
+   "caption": "#psychology #facts #didyouknow #fyp #viral "
+  },
+  {
+   "handle": "appleofmythirdeye",
+   "views": 4300000,
+   "save_rate": 0.0267,
+   "share_rate": 0.0021,
+   "caption": "#lawofassumption #spiritualtok\ud83c\udf1b\ud83e\uddff\ud83d\udd2e\u2763\ufe0f #appleofmythirdeye #truthseeker #fyp #higherconsciousness "
+  },
+  {
+   "handle": "momentofgr0wth",
+   "views": 3500000,
+   "save_rate": 0.0257,
+   "share_rate": 0.0039,
+   "caption": "#mindset #growth #growthmindset #fyp #foryou #qoutes #wordofwisdom #momentofgrowth "
+  }
+ ],
+ "best_save_rate": [
+  {
+   "handle": "lunestravelle",
+   "views": 136900,
+   "save_rate": 0.1078,
+   "caption": "#shadowork #spiritual #witchtok #shadowworkprompts #fyp "
+  },
+  {
+   "handle": "viaxo",
+   "views": 1200000,
+   "save_rate": 0.0982,
+   "caption": "#fyp #journalprompts #journalpromptseries #journaling #journalingideas #4youpage "
+  },
+  {
+   "handle": "herdailyinvest",
+   "views": 537800,
+   "save_rate": 0.0974,
+   "caption": "this is pure power\ud83d\udc8b #shadowwork #healing #journalprompts #healingjournalprompts #shadowworkprompts #journalingtips #heal"
+  },
+  {
+   "handle": "mystt.14",
+   "views": 651300,
+   "save_rate": 0.0918,
+   "caption": "#journaling #prompts #thoughts #deep "
+  },
+  {
+   "handle": "averageearthresident",
+   "views": 3400000,
+   "save_rate": 0.0908,
+   "caption": "what do you like to write about?  #journal #journaling #diary"
+  },
+  {
+   "handle": "journalwithck",
+   "views": 1900000,
+   "save_rate": 0.0901,
+   "caption": "5 journal prompts for when your mind feels full but your pen feels empty #journalprompts #journaling #journaltok #selfca"
+  },
+  {
+   "handle": "vogue.acqu",
+   "views": 65200,
+   "save_rate": 0.0899,
+   "caption": "#journal #inspiration #writing #prompt #viral "
+  },
+  {
+   "handle": "eclecticpaganwitch",
+   "views": 378800,
+   "save_rate": 0.0867,
+   "caption": "This one helps alot with negative self talk, identifying self sabotage, and negative patterns  you have towards yourself"
+  },
+  {
+   "handle": "eclecticpaganwitch",
+   "views": 86300,
+   "save_rate": 0.0852,
+   "caption": "How to do shadow work:  1. Get a journal or your phone/notes app 2. Write the question down 3. Answer it as honestly as "
+  },
+  {
+   "handle": "mrsho1mes",
+   "views": 331000,
+   "save_rate": 0.0851,
+   "caption": "i love making these videos and i have so much more #journaling #journalprompts #writing #diary #journal "
+  }
+ ]
+}
