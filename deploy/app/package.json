@@ -42,6 +42,9 @@
     "@types/web-push": "3.6.4",
     "typescript": "5.9.3"
   },
+  "overrides": {
+    "postcss": "8.5.34"
+  },
   "engines": {
     "node": ">=22"
   }

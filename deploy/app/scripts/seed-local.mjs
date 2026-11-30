@@ -110,9 +110,6 @@ await client.query(readFileSync(path.join(repo, 'deploy/schema.sql'), 'utf8'));
 // push_subscriptions for web push, and lane C's stage timestamps + ETAs. All re-runnable no-ops once real.
 await client.query(`CREATE TABLE IF NOT EXISTS push_subscriptions (endpoint text PRIMARY KEY, keys jsonb NOT NULL,
   brand text DEFAULT 'all', user_agent text, created_at timestamptz NOT NULL DEFAULT now(), last_ok_at timestamptz, failures int NOT NULL DEFAULT 0)`);
-await client.query(`ALTER TABLE jobs ADD COLUMN IF NOT EXISTS started_at timestamptz; ALTER TABLE jobs ADD COLUMN IF NOT EXISTS finished_at timestamptz;
-  ALTER TABLE sources ADD COLUMN IF NOT EXISTS stage_at jsonb; ALTER TABLE sources ADD COLUMN IF NOT EXISTS eta_at timestamptz;
-  ALTER TABLE pieces ADD COLUMN IF NOT EXISTS stage_at jsonb; ALTER TABLE pieces ADD COLUMN IF NOT EXISTS eta_at timestamptz`);
 await client.query('TRUNCATE feedback, jobs, pieces, sources, brand_slots, push_subscriptions RESTART IDENTITY CASCADE');
 for (const [n, t, f, r, p] of BRAND_SLOTS)
   await client.query(`INSERT INTO brand_slots (brand, slot, local_time, tz, format, recipe, platforms) VALUES ('depthme',$1,$2,$3,$4,$5,$6)`, [n, t, SLOT_TZ, f, r, p]);
@@ -218,9 +215,9 @@ console.log(`seeded DepthMe: slots 6 + 10 scheduled for ${TOMORROW}, 3 TikTok po
   const iso = (minAgo) => new Date(Date.now() - minAgo * 60_000).toISOString();
   const danVid = (await client.query(`SELECT video_key, thumb_key FROM pieces WHERE brand='dan' AND format='9x16' AND video_key IS NOT NULL LIMIT 1`)).rows[0] || dmVideo;
   const { rows: [koh] } = await client.query(
-    `INSERT INTO sources (drive_file_id, title, kind, status, brand, duration_s, created_at, updated_at, stage_at, eta_at)
+    `INSERT INTO sources (drive_file_id, title, kind, status, brand, duration_s, created_at, updated_at, stage_times, eta_at)
      VALUES ('local-koh-phangan','Koh Phangan - Silence Is the Answer','talk','rendering','dan',2710, now() - interval '58 minutes', now(), $1, now() + interval '24 minutes') RETURNING id`,
-    [JSON.stringify({ uploaded: iso(58), transcribing: iso(57), planning: iso(49), rendering: iso(41) })]);
+    [JSON.stringify({ queued: iso(58), transcribing: iso(57), planning: iso(49), rendering: iso(41) })]);
   await client.query(`INSERT INTO jobs (kind, source_id, status, created_at, updated_at, started_at, finished_at, result) VALUES
     ('transcribe',$1,'done', now() - interval '57 minutes', now() - interval '49 minutes', now() - interval '57 minutes', now() - interval '49 minutes', '{"cost_usd":0.21}'),
     ('plan',$1,'done', now() - interval '49 minutes', now() - interval '41 minutes', now() - interval '49 minutes', now() - interval '41 minutes', '{}')`, [koh.id]);
@@ -234,9 +231,9 @@ console.log(`seeded DepthMe: slots 6 + 10 scheduled for ${TOMORROW}, 3 TikTok po
     const stage = i < 6 ? 'ready' : i < 10 ? 'rendering' : i === 10 ? 'qa' : 'queued';
     const status = stage === 'ready' ? 'ready' : stage === 'queued' ? 'planned' : 'rendering';
     const readyAt = 38 - i * 4, runFor = 3 + (i - 6) * 2;
-    const sa = { planned: iso(41), queued: iso(41), ...(stage !== 'queued' ? { rendering: iso(stage === 'ready' ? readyAt + 7 : runFor) } : {}), ...(stage === 'qa' ? { qa: iso(1) } : {}), ...(stage === 'ready' ? { qa: iso(readyAt + 1), ready: iso(readyAt) } : {}) };
+    const sa = { queued: iso(41), ...(stage !== 'queued' ? { rendering: iso(stage === 'ready' ? readyAt + 7 : runFor) } : {}), ...(stage === 'qa' ? { qa: iso(1) } : {}), ...(stage === 'ready' ? { qa: iso(readyAt + 1), ready: iso(readyAt) } : {}) };
     const { rows: [p] } = await client.query(
-      `INSERT INTO pieces (source_id, format, recipe, title, hook, caption, hashtags, duration_s, status, brand, created_at, updated_at, stage_at, eta_at, video_key, thumb_key)
+      `INSERT INTO pieces (source_id, format, recipe, title, hook, caption, hashtags, duration_s, status, brand, created_at, updated_at, stage_times, eta_at, video_key, thumb_key)
        VALUES ($1,$2,$3,$4,$4,$5,$6,$7,$8,'dan', now() - interval '41 minutes', now() - make_interval(mins => $9), $10, $11, $12, $13) RETURNING id`,
       [koh.id, long ? '16x9' : '9x16', long ? 'dan-masterpiece-edit' : 'dan-shorts-chop', t, `${t}. A lesson from a silent retreat on Koh Phangan.`, ['silence', 'meditation', 'kohphangan'],
        long ? 1260 : 70, status, stage === 'ready' ? readyAt : 0, JSON.stringify(sa),
@@ -250,9 +247,9 @@ console.log(`seeded DepthMe: slots 6 + 10 scheduled for ${TOMORROW}, 3 TikTok po
        stage === 'ready' ? JSON.stringify({ cost_usd: 0.19 + (i % 3) * 0.04 }) : null]);
   }
   const { rows: [dmSrc] } = await client.query(
-    `INSERT INTO sources (drive_file_id, title, kind, status, brand, created_at, updated_at, stage_at) VALUES
+    `INSERT INTO sources (drive_file_id, title, kind, status, brand, created_at, updated_at, stage_times) VALUES
      ('app-upload-local-dm1','DepthMe: why journaling at night works','talk','planning','depthme', now() - interval '14 minutes', now() - interval '6 minutes', $1) RETURNING id`,
-    [JSON.stringify({ uploaded: iso(14), transcribing: iso(13), planning: iso(6) })]);
+    [JSON.stringify({ queued: iso(14), transcribing: iso(13), planning: iso(6) })]);
   await client.query(`INSERT INTO jobs (kind, source_id, status, created_at, updated_at, started_at) VALUES ('plan',$1,'running', now() - interval '6 minutes', now(), now() - interval '6 minutes')`, [dmSrc.id]);
   const { rows: [raw] } = await client.query(
     `INSERT INTO sources (drive_file_id, title, kind, status, brand, duration_s, created_at, updated_at) VALUES

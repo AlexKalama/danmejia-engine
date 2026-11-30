@@ -801,3 +801,6 @@ body.vp-pseudo .tabbar, body.vp-pseudo .appbar2 { visibility: hidden; }
 .regen-versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .regen-versions li { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; background: #151515; }
 .regen-versions p { flex: 1; margin: 0; font-size: 13px; color: #bdbdbd; white-space: pre-wrap; max-height: 90px; overflow: hidden; }
+.jobs { grid-template-columns: minmax(0, 1fr); }
+.jobs-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.jobs > *, .job-card > * { min-width: 0; }

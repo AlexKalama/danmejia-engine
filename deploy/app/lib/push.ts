@@ -6,7 +6,8 @@ import type { Brand } from './brands';
 // Web push to the installed PWA (VAPID). Subscriptions live in push_subscriptions (one row per device).
 // Env: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT (mailto: or https:), generated once with
 //   npx web-push generate-vapid-keys
-// NOTIFY_READY: both (default: push; WhatsApp when no device took the push) | push | whatsapp | all (both always).
+// NOTIFY_READY: push (default; lane C already sends "N more ready" to Telegram/WhatsApp) | both (WhatsApp when no device
+// took the push) | whatsapp | all | off.
 
 export interface PushPayload { title: string; body: string; url?: string; tag?: string }
 type SubRow = { endpoint: string; keys: { p256dh: string; auth: string }; brand: string };
@@ -65,7 +66,7 @@ export async function pushAll(p: PushPayload, brand: Brand | null = null): Promi
 
 /** Ready alerts: web push first, WhatsApp as the fallback (NOTIFY_READY). */
 export async function alertReady(p: PushPayload, brand: Brand | null, dedupeKey: string): Promise<{ push: number; whatsapp: boolean }> {
-  const mode = process.env.NOTIFY_READY || 'both';
+  const mode = process.env.NOTIFY_READY || 'push';
   const push = mode === 'whatsapp' ? 0 : await pushAll(p, brand);
   const wa = mode === 'all' || mode === 'whatsapp' || (mode === 'both' && push === 0)
     ? await notify(`${p.title}\n${p.body}${process.env.APP_PUBLIC_URL ? `\n${process.env.APP_PUBLIC_URL.replace(/\/+$/, '')}${p.url || '/home'}` : ''}`, { dedupeKey })

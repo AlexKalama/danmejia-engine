@@ -138,5 +138,15 @@ RUN for d in /assets/*; do ln -sfn "$d" /opt/dan-engine/library/; done \
  && ln -sfn /assets/edits /opt/dan-engine/edits \
  && python /opt/dan-engine/tools/venc.py which | grep -q h264_nvenc
 
+# Bundles (model-written render.sh) run as "render" (uid 1001), never as root (deploy/SECURITY.md F2): the handler
+# keeps the R2 keys in its own process, which render cannot read (/proc/1/environ is root-only). render gets the
+# Mac-path links under $MAC_HOME as its HOME, can read the engine and models, and write only the job folder,
+# its home and the matte caches under /assets/edits.
+RUN useradd -u 1001 -M -d "$MAC_HOME" -s /bin/bash render \
+ && chmod 0711 /root && chmod -R o+rX /root/.ai-video-editor /root/.local \
+ && chown -R render:render "$MAC_HOME" /assets/edits \
+ && mkdir -p /tmp/dan-jobs && chmod 1777 /tmp/dan-jobs
+ENV DAN_RENDER_UID=1001 DAN_RENDER_HOME=$MAC_HOME
+
 WORKDIR /opt/dan-engine
 CMD ["python", "-u", "/opt/dan-engine/deploy/runpod/handler.py"]

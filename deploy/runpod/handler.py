@@ -28,6 +28,7 @@ import argparse
 import json
 import os
 import shutil
+import re
 import subprocess
 import sys
 import tarfile
@@ -87,6 +88,56 @@ def safe_rel(p):
     if pp.is_absolute() or ".." in pp.parts or not str(pp).strip():
         raise ValueError(f"unsafe path in job: {p!r}")
     return Path(*pp.parts)
+
+
+# ---------------------------------------------------------------- what a job may touch (deploy/SECURITY.md F4, F2)
+_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
+def allowed_output(key, job):
+    """job.json is written by Claude (model output): a job may only write its own piece's folder, or its
+    source's transcript. Without this a prompt-injected plan could overwrite another piece's video (which
+    Dan would then approve) or a raw source."""
+    if not isinstance(key, str) or key != key.strip() or key.startswith("/") or ".." in key.split("/"):
+        return False
+    kind = job.get("kind", "render")
+    sid, pid = str(job.get("source_id") or ""), str(job.get("piece_id") or "")
+    if kind == "transcribe":
+        return bool(_UUID.match(sid)) and key == f"sources/{sid}/transcript.json"
+    return bool(_UUID.match(pid)) and key.startswith(f"pieces/{pid}/") and len(key) > len(f"pieces/{pid}/")
+
+
+# The bundle gets a fresh env built from this allowlist, never a copy of the worker's env: RunPod injects
+# endpoint secrets (R2, ElevenLabs, anything added later) into the worker env, and a deny-list misses new ones.
+BUNDLE_ENV_KEEP = {"PATH", "LANG", "LC_ALL", "TZ", "TERM", "HF_HOME", "HF_HUB_OFFLINE", "HF_HUB_DISABLE_TELEMETRY",
+                   "LD_LIBRARY_PATH", "CUDA_VISIBLE_DEVICES", "NVIDIA_VISIBLE_DEVICES", "NVIDIA_DRIVER_CAPABILITIES",
+                   "VIRTUAL_ENV", "PYTHONUNBUFFERED", "R2_BUCKET"}
+BUNDLE_ENV_PREFIXES = ("DAN_", "HYPERFRAMES_", "UV_", "NODE_", "PLAYWRIGHT_", "CUDA_", "NVIDIA_")
+SECRET_HINT = re.compile(r"(KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL|WEBHOOK)", re.I)
+
+
+def bundle_env(base):
+    env = {k: v for k, v in base.items()
+           if (k in BUNDLE_ENV_KEEP or k.startswith(BUNDLE_ENV_PREFIXES)) and not SECRET_HINT.search(k)}
+    return env
+
+
+# Entry scripts run as this unprivileged user when the handler is root (the image creates it). As root, a
+# bundle could read the handler's own environment (R2 keys) from /proc/1/environ; as another uid it cannot.
+RENDER_UID = int(os.environ.get("DAN_RENDER_UID", "0") or 0)
+
+
+def _drop_to_render_user(work):
+    if not RENDER_UID or os.geteuid() != 0:
+        return {}
+    for root, dirs, files in os.walk(work):
+        for n in dirs + files:
+            try:
+                os.lchown(os.path.join(root, n), RENDER_UID, RENDER_UID)
+            except OSError:
+                pass
+    os.chown(work, RENDER_UID, RENDER_UID)
+    return {"user": RENDER_UID, "group": RENDER_UID, "extra_groups": []}
 
 
 # ---------------------------------------------------------------- storage
@@ -336,25 +387,31 @@ def run_job(job, store, local=False, keep_venc=False, keep_dir=False):
                 raise ValueError(f"job kind {kind!r} needs an entry script")
             if not (work / safe_rel(entry)).exists():
                 raise FileNotFoundError(f"entry {entry} not in bundle (bundle found: {has_bundle})")
-            env = dict(os.environ)
-            env.update({"DAN_ENGINE": DAN_ENGINE, "DAN_TOOLS": DAN_TOOLS, "DAN_ASSETS": DAN_ASSETS, "DAN_JOB_ID": job_id,
+            env = bundle_env(os.environ)
+            env.update({"HOME": os.environ.get("DAN_RENDER_HOME", os.environ.get("HOME", "/root")),
+                        "DAN_ENGINE": DAN_ENGINE, "DAN_TOOLS": DAN_TOOLS, "DAN_ASSETS": DAN_ASSETS, "DAN_JOB_ID": job_id,
                         "DAN_PIECE_ID": str(job.get("piece_id") or ""), "DAN_SOURCE_ID": str(job.get("source_id") or ""),
                         "DAN_JOB_DIR": str(work), "PYTHONUNBUFFERED": "1"})
             env.setdefault("DAN_VENC", "libx264" if local else "h264_nvenc")
             env.update({k: str(v) for k, v in (job.get("env") or {}).items()})
             if local and not keep_venc:
                 env["DAN_VENC"] = "libx264"
-            for k in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "RUNPOD_AI_API_KEY", "RUNPOD_WEBHOOK_GET_JOB", "ELEVENLABS_API_KEY"):
-                env.pop(k, None)  # the bundle never sees storage or RunPod secrets
+            for k in [k for k in env if SECRET_HINT.search(k)]:
+                env.pop(k, None)  # the bundle never sees storage, RunPod or ElevenLabs secrets, even via job env
             log(f"run {entry} (DAN_VENC={env['DAN_VENC']}, timeout {job.get('timeout_s', 3600)} s)")
-            rc = _run(["bash", str(safe_rel(entry))], work, env, int(job.get("timeout_s", 3600)), log, stages)
+            rc = _run(["bash", str(safe_rel(entry))], work, env, min(int(job.get("timeout_s", 3600)), MAX_TIMEOUT_S), log, stages,
+                      **_drop_to_render_user(work))
         timing["run"] = round(time.time() - t, 2)
 
         # 3. outputs
         t = time.time()
         missing = []
         for o in job.get("outputs", []):
+            if not allowed_output(o.get("r2_key"), job):
+                raise ValueError(f"output key {o.get('r2_key')!r} is outside this job's piece/source folder")
             p = work / safe_rel(o["path"])
+            if p.is_symlink():
+                raise ValueError(f"output {o['path']} is a symlink")  # a bundle must not upload files outside its folder
             if p.exists() and p.stat().st_size > 0:
                 store.put(p, o["r2_key"])
                 result["outputs"].append({"path": o["path"], "r2_key": o["r2_key"], "bytes": p.stat().st_size})
@@ -397,14 +454,17 @@ def _mk(p):
     return p
 
 
-def _run(cmd, cwd, env, timeout, log, stages):
+MAX_TIMEOUT_S = int(os.environ.get("DAN_MAX_TIMEOUT_S", "7200"))
+
+
+def _run(cmd, cwd, env, timeout, log, stages, **popen_user):
     """Run the entry in its own process group, stream its output into the log, time `::stage <name>` sections,
     enforce the timeout. When the entry exits (or times out) the WHOLE group is killed and the reader is joined, so
     nothing it started in the background (a preview server, a stray ffmpeg, Chrome) outlives the job, holds the
     output pipe open, or keeps a worker busy (= billed) after the handler has returned."""
     import signal, threading
     p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                         bufsize=1, start_new_session=True)
+                         bufsize=1, start_new_session=True, **popen_user)
     state = {"cur": None}
 
     def reader():

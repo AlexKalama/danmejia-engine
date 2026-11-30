@@ -6,6 +6,7 @@ import { downloadImage, storyblocksConfigured } from './storyblocks';
 import { renderSlidePng, type RenderOpts } from './carousel-render';
 import { judge, measure, type SlideQa } from './carousel-qa';
 import { PNG } from 'pngjs';
+import { safeImageUrl } from './security';
 import jpeg from 'jpeg-js';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -16,14 +17,20 @@ import { SLIDE_LAYOUTS, type Slide, type Slides, type ThemeId } from './types';
 // R2 keys per CONTRACTS: pieces/<id>/slide-<n>.png ; licensed backgrounds: pieces/<id>/img-<n>.jpg
 
 const previewCache = new Map<string, string>();
-async function remoteDataUri(url: string): Promise<string | null> {
+async function remoteDataUri(raw: string): Promise<string | null> {
+  // slide JSON is written by Claude and by the Studio: only the Storyblocks preview CDN may be fetched,
+  // never an internal service or a metadata address (deploy/SECURITY.md F9)
+  const url = safeImageUrl(raw);
+  if (!url) return null;
   const hit = previewCache.get(url);
   if (hit) return hit;
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(15_000), redirect: 'error' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const uri = `data:${r.headers.get('content-type') || 'image/jpeg'};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
+      const type = r.headers.get('content-type') || 'image/jpeg';
+      if (!/^image\/(jpeg|png|webp)$/i.test(type.split(';')[0].trim()) || Number(r.headers.get('content-length') || 0) > 15e6) return null;
+      const uri = `data:${type.split(';')[0].trim()};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
       if (previewCache.size > 60) previewCache.delete(previewCache.keys().next().value!);
       previewCache.set(url, uri);
       return uri;
@@ -46,6 +53,9 @@ export function pointNumbers(slides: Slide[]): Map<number, number> {
   return m;
 }
 
+const IMAGE_KEY = /^(storyblocks\/images\/[0-9A-Za-z_-]{1,40}\.jpg|pieces\/[0-9a-f-]{36}\/img-\d{1,2}\.jpg)$/;
+const SLIDE_KEY = /^pieces\/[0-9a-f-]{36}\/slide-\d{1,2}\.png$/;
+
 export function normalizeSlides(input: Slides): Slides {
   const slides = (input.slides || []).slice(0, 10).map((s, i) => ({
     ...s,
@@ -54,6 +64,11 @@ export function normalizeSlides(input: Slides): Slides {
     sub: s.sub ? String(s.sub).slice(0, 900) : undefined,
     layout: SLIDE_LAYOUTS.includes(s.layout) ? s.layout : 'story',
     art: s.art && DM_ART.includes(s.art) ? s.art : undefined,
+    // keys and URLs here are untrusted (model output / Studio edits): keep only the shapes we write ourselves
+    preview_url: safeImageUrl(s.preview_url) ?? undefined,
+    image_key: typeof s.image_key === 'string' && IMAGE_KEY.test(s.image_key) ? s.image_key : undefined,
+    png_key: typeof s.png_key === 'string' && SLIDE_KEY.test(s.png_key) ? s.png_key : undefined,
+    storyblocks_id: s.storyblocks_id != null && /^\d{1,12}$/.test(String(s.storyblocks_id)) ? s.storyblocks_id : undefined,
   }));
   const out: Slides = { ...input, slides };
   if (input.theme !== 'dan' && input.theme !== 'depthme') delete out.theme;

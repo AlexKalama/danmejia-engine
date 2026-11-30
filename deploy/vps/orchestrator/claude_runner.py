@@ -12,6 +12,8 @@ import tempfile
 import time
 from pathlib import Path
 
+from agent_env import agent_env, run_as_agent
+
 ENGINE = os.environ.get("ENGINE_DIR", "/engine")
 WORK = os.environ.get("WORK_DIR", "/work")
 HELPER_REL = ".claude/skills/dan-autopilot/scripts/autopilot.py"
@@ -55,6 +57,8 @@ def auth_problem() -> str | None:
         return None if os.environ.get("ANTHROPIC_API_KEY") else "CLAUDE_AUTH=api but ANTHROPIC_API_KEY is empty"
     if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         return None   # long-lived token from `claude setup-token`
+    if os.environ.get("AGENT_USER"):
+        return None   # a /login lives in the agent's own ~/.claude (dan cannot read it); claude reports if it is missing
     if Path(os.environ.get("HOME", "/home/dan"), ".claude", ".credentials.json").is_file():
         return None   # `claude` -> /login done inside the container (kept in the claude-home volume)
     return ("Claude CLI is not logged in to your Claude account: run `claude setup-token` and put "
@@ -62,11 +66,11 @@ def auth_problem() -> str | None:
 
 
 def job_env(job: dict, work_dir: Path) -> dict:
-    e = dict(os.environ)
-    if os.environ.get("CLAUDE_AUTH", "subscription") != "api":
-        # an API key in the env would win over the account login and bill API credits
-        for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
-            e.pop(k, None)
+    # allowlist, never dict(os.environ): Claude reads untrusted transcripts and can run python (SECURITY.md F1).
+    # Without CLAUDE_AUTH=api no API key is passed (it would win over the account login and bill API credits).
+    e = agent_env(os.environ, api_mode=os.environ.get("CLAUDE_AUTH", "subscription") == "api")
+    if os.environ.get("AGENT_USER"):
+        e["HOME"] = os.environ.get("AGENT_HOME", "/home/agent")
     e.update({
         "DAN_MODE": job["kind"], "DAN_JOB_ID": str(job["id"]),
         "DAN_SKILL": str((job["payload"] or {}).get("skill") or ""),
@@ -99,7 +103,7 @@ def run(job: dict) -> dict:
     log_path = work_dir / "claude.json"
     try:
         with open(log_path, "w") as fh, open(work_dir / "claude.stderr", "w") as eh:
-            p = subprocess.Popen(cmd, cwd=ENGINE, env=env, stdout=fh, stderr=eh,
+            p = subprocess.Popen(run_as_agent(cmd, env), cwd=ENGINE, env=env, stdout=fh, stderr=eh,
                                  stdin=subprocess.DEVNULL, start_new_session=True)
             try:
                 p.wait(timeout=timeout)

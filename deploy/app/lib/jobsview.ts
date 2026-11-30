@@ -5,7 +5,7 @@ import type { Brand } from './brands';
 // stage, time spent, ETA / ready-at, and today's GPU spend.
 //
 // Stage timestamps and ETAs come from lane C (orchestrator) when it writes them:
-//   jobs.started_at / finished_at, sources|pieces.stage_at jsonb {"<stage>": ts}, sources|pieces.eta_at
+//   jobs.started_at / finished_at, sources|pieces.stage_times jsonb {"<stage>": ts}, sources|pieces.eta_at
 // They are read through to_jsonb(row), so this works before those columns exist; then times come from the
 // jobs rows and ETAs are estimated from recent job durations (marked eta_kind 'estimate').
 
@@ -28,16 +28,16 @@ export interface JobsView {
 }
 
 type Json = Record<string, string | undefined> | null;
-type SrcRow = { id: string; title: string; brand: Brand; kind: string | null; status: string; error: string | null; created_at: string; updated_at: string; stage_at: Json; eta_at: string | null; job: JobRef | null };
+type SrcRow = { id: string; title: string; brand: Brand; kind: string | null; status: string; error: string | null; created_at: string; updated_at: string; stage_times: Json; eta_at: string | null; job: JobRef | null };
 type JobRef = { kind: string; status: string; created_at: string; updated_at: string; started_at: string | null; finished_at: string | null };
-type PieceRow = { id: string; source_id: string; format: string; title: string | null; hook: string | null; status: string; recipe: string; created_at: string; updated_at: string; attempts: number; stage_at: Json; eta_at: string | null; job: JobRef | null };
+type PieceRow = { id: string; source_id: string; format: string; title: string | null; hook: string | null; status: string; recipe: string; created_at: string; updated_at: string; attempts: number; stage_times: Json; eta_at: string | null; job: JobRef | null };
 
 const WORKERS = () => Math.max(1, Number(process.env.RUNPOD_MAX_WORKERS || 10));
 const DEFAULTS = { transcribe: 240, plan: 360, render: 420 };
 
 /** Start of "today" for the GPU budget (RUNPOD_BUDGET_TZ, default UTC). */
 function dayStart(): Date {
-  const tz = process.env.RUNPOD_BUDGET_TZ || 'UTC';
+  const tz = 'UTC'; // lane C's budget day
   const now = new Date();
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
     .formatToParts(now).filter((x) => x.type !== 'literal').map((x) => [x.type, Number(x.value)]));
@@ -90,7 +90,7 @@ export async function jobsView(brand: Brand | null): Promise<JobsView> {
   const med = await medians();
   const srcs = await q<SrcRow>(
     `SELECT s.id, s.title, coalesce(s.brand,'dan') AS brand, s.kind, s.status, s.error, s.created_at, s.updated_at,
-            to_jsonb(s)->'stage_at' AS stage_at, to_jsonb(s)->>'eta_at' AS eta_at,
+            to_jsonb(s)->'stage_times' AS stage_times, to_jsonb(s)->>'eta_at' AS eta_at,
             (SELECT ${JOB_JSON('j')} FROM jobs j WHERE j.source_id = s.id AND j.piece_id IS NULL AND j.kind IN ('transcribe','plan')
               ORDER BY j.created_at DESC LIMIT 1) AS job
      FROM sources s
@@ -104,7 +104,7 @@ export async function jobsView(brand: Brand | null): Promise<JobsView> {
   const ids = srcs.map((s) => s.id);
   const prow = ids.length ? await q<PieceRow>(
     `SELECT p.id, p.source_id, p.format, p.title, p.hook, p.status, p.recipe, p.created_at, p.updated_at, p.attempts,
-            to_jsonb(p)->'stage_at' AS stage_at, to_jsonb(p)->>'eta_at' AS eta_at,
+            to_jsonb(p)->'stage_times' AS stage_times, to_jsonb(p)->>'eta_at' AS eta_at,
             (SELECT ${JOB_JSON('j')} FROM jobs j WHERE j.piece_id = p.id AND j.kind IN ('render','qa','refix')
               ORDER BY j.created_at DESC LIMIT 1) AS job
      FROM pieces p WHERE p.source_id = ANY($1::uuid[]) AND p.status <> 'rejected'
@@ -125,7 +125,7 @@ export async function jobsView(brand: Brand | null): Promise<JobsView> {
   const out: JobSource[] = srcs.map((s) => {
     const pieces: JobPiece[] = prow.filter((p) => p.source_id === s.id).map((p) => {
       const stage = pieceStage(p);
-      const sa = p.stage_at || {};
+      const sa = p.stage_times || {};
       const since = sa[stage] || (stage === 'rendering' || stage === 'qa' ? p.job?.started_at || (p.job?.status === 'running' ? p.job.updated_at : null) : null)
         || (stage === 'queued' ? p.job?.created_at || p.created_at : null) || (stage === 'ready' ? sa.ready || p.updated_at : null);
       let eta: string | null = null;
@@ -141,7 +141,7 @@ export async function jobsView(brand: Brand | null): Promise<JobsView> {
       };
     });
     const stage = sourceStage(s, pieces);
-    const sa = s.stage_at || {};
+    const sa = s.stage_times || {};
     const counts: JobSource['counts'] = {};
     for (const p of pieces) counts[p.stage] = (counts[p.stage] || 0) + 1;
     let eta: string | null = s.eta_at || null;
@@ -170,8 +170,7 @@ export async function jobsView(brand: Brand | null): Promise<JobsView> {
   const ds = dayStart();
   const [g] = await q<{ usd: number; n: number }>(
     `SELECT coalesce(sum((result->>'cost_usd')::numeric),0)::float8 AS usd, count(*) FILTER (WHERE result ? 'cost_usd')::int AS n
-     FROM jobs WHERE coalesce((to_jsonb(jobs)->>'finished_at')::timestamptz, updated_at) >= $1`,
-    [ds.toISOString()],
+     FROM jobs WHERE kind IN ('transcribe','render','qa','tts') AND updated_at >= date_trunc('day', now())`, // lane C's budget query (UTC day)
   );
   const by: JobsView['totals']['by_brand'] = {};
   let generating = 0, ready = 0;

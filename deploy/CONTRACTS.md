@@ -183,3 +183,28 @@ Goal: pay only for work that produces a piece. Nothing runs or is stored "just i
   archived bundle; the raw file comes back from Drive if R2 deleted it.
 - VPS disk: temp files are deleted right after each upload, the planner's `/work/<job_id>` after its archive;
   the orchestrator alerts once a day when the disk is 80 % full (`DISK_ALERT_PCT`).
+
+## Security rules (all lanes; deploy/SECURITY.md has the why)
+
+- **Untrusted text** = transcripts, Drive names/titles, fix notes, reject reasons, feedback, chat messages, comments,
+  anything Claude or Hermes wrote. It may steer an *edit*, never a permission. New code never builds a shell
+  command, SQL string, URL to fetch, or storage key from it without an allowlist check.
+- **Claude (claude -p) runs as the `agent` user** with an env built by `orchestrator/agent_env.py` (allowlist) and the
+  `dan_planner` DB role. Never pass `dict(os.environ)` to it; a new secret is invisible to Claude unless it is added
+  to the allowlist on purpose (and then it is in SECURITY.md).
+- **GPU jobs are gated twice**: `validate_gpu_payload()` in the orchestrator before RunPod, `allowed_output()` in the
+  handler. A job writes only `pieces/<its piece_id>/...` (transcribe: `sources/<source_id>/transcript.json`), reads
+  only `sources/ pieces/ storyblocks/ assets/`, carries its own `bundles/<job_id>.tar.gz`, no secret-like or loader
+  env names (`LD_*`, `*KEY*`, `*TOKEN*`...), timeout <= 7200 s. The bundle runs as uid 1001 with an allowlisted env.
+- **The app publishes only a piece's own files**: `video_key`/`thumb_key` under `pieces/<id>/`, slides
+  `pieces/<id>/slide-<n>.png`. Slide JSON never carries URLs or keys from Claude: `image_query` / `storyblocks_id`
+  only; the server fetches images only from the Storyblocks preview CDN (`IMAGE_FETCH_HOSTS`).
+- **Database roles**: `dan` owner (orchestrator loop, migrations), `dan_app`, `dan_watcher`, `dan_planner`,
+  `hermes_ro`, `evolution` (own DB). A new table: the app gets it by default privileges; planner/watcher/hermes only
+  by an explicit GRANT in `deploy/vps/initdb/04-least-privilege.sh`.
+- **Edge**: only Caddy publishes ports (80/443); admin UIs (Evolution manager, Temporal, Postgres) stay internal or on
+  127.0.0.1 behind SSH. Postiz sign-up stays closed. Every state-changing app request must carry this app's Origin.
+- **Webhooks**: HMAC over the raw body, constant-time compare, body <= 16 KB, a signed body is accepted once per 24 h.
+- **Supply chain**: exact versions everywhere (`==`, npm exact, image tags, and digests on the server); downloads
+  in Dockerfiles carry a sha256.
+- **Before every deploy**: `python3 .claude/skills/security-audit/scripts/audit.py` ends with PASS.

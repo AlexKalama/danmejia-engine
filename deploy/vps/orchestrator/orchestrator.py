@@ -49,6 +49,7 @@ import tempfile
 import threading
 
 import claude_runner
+from agent_env import validate_gpu_payload
 import drive_out
 from common import STATE_SQL, Storage, alert, connect
 from runpod_client import TERMINAL, MockRunPod, RunPod
@@ -472,6 +473,14 @@ class Orchestrator:
             payload = dict(j["payload"] or {})
             payload.setdefault("job_id", str(j["id"]))
             payload.setdefault("bundle_key", None)
+            # the gate for model-written jobs: ids, bundle key, input/output prefixes, timeout, env (SECURITY.md F4)
+            why = validate_gpu_payload(j, payload)
+            if why:
+                log.warning("refused GPU job %s: %s", j["id"], why)
+                self.db.execute("UPDATE jobs SET status='failed', result=%s, updated_at=now() WHERE id=%s",
+                                (Jsonb({"error": f"refused by the security gate: {why}"}), j["id"]))
+                alert(f"Dan Autopilot: refused a GPU job ({j['kind']}) that broke the job rules: {why}")
+                continue
             try:
                 rid = self.gpu.run(payload)
             except Exception as e:  # noqa: BLE001 - RunPod down: leave queued, try next tick

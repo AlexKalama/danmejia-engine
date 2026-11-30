@@ -1,4 +1,5 @@
 import { q } from './db';
+import { isSlideKey } from './security';
 import { fetchToFile, mediaUrl, storageMode } from './storage';
 import {
   cachedIntegrations, channelsByBrand, parseChannelKey, postiz, postizConfigured, PostizError,
@@ -233,6 +234,10 @@ async function publishOne(): Promise<boolean> {
     }
     if (piece.format === '4x5') piece.platforms = piece.platforms.filter((p) => p !== 'youtube');
     if (piece.format !== '4x5' && !piece.video_key) throw new PostizError('piece has no video_key', 0);
+    // a piece may only publish its own files: video_key/thumb_key are written from job outputs (deploy/SECURITY.md F4)
+    for (const k of [piece.video_key, piece.thumb_key]) {
+      if (k && !k.startsWith(`pieces/${piece.id}/`)) throw new PostizError(`refusing to publish ${k}: not under pieces/${piece.id}/`, 0);
+    }
     // channels chosen in the approve sheet ("<brand>:<platform>"); older jobs: the piece's brand x platforms
     const keys = (job.payload.channels?.length ? job.payload.channels : piece.platforms.map((p) => `${piece.brand || 'dan'}:${p}`))
       .filter((k) => !(piece.format === '4x5' && k.endsWith(':youtube')));
@@ -253,9 +258,13 @@ async function publishOne(): Promise<boolean> {
     if (piece.format === '4x5') {
       if (!media.slides?.length) {
         let slides = piece.slides;
-        if (!slides?.rendered_at || slides.slides.some((x) => !x.png_key)) slides = (await renderCarousel(piece.id)).slides;
+        if (!slides?.rendered_at || slides.slides.some((x) => !isSlideKey(x.png_key, piece.id))) slides = (await renderCarousel(piece.id)).slides;
         const up: Media[] = [];
-        for (const sl of slides!.slides.slice(0, 10)) up.push(await uploadKey(sl.png_key!, 'image/png'));
+        for (const sl of slides!.slides.slice(0, 10)) {
+          // only this piece's own rendered slides can go public (png_key comes from slide JSON)
+          if (!isSlideKey(sl.png_key, piece.id)) throw new Error(`slide ${sl.n}: unexpected png_key`);
+          up.push(await uploadKey(sl.png_key, 'image/png'));
+        }
         media.slides = up;
         await saveResult(job.id, { media });
       }
