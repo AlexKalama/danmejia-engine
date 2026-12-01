@@ -14,7 +14,7 @@ SHOTS = [
     (26.067, "gfx", dict(f="gfx2/out/s3_buddha.mp4")),         # In our Buddhism we believe that everyone has a Buddha inside ... your own pure energy inside.
     (40.200, "lp", {}),                                        # So if you ask me what we truly are, I will answer in this perspective
     (46.600, "broll", dict(f=B + "353393572.mp4", ss=0.5, low=.45)),    # of Buddhism: we are Buddha inside.
-    (51.300, "lp", {}),                                        # We have a Buddha inside.
+    (51.567, "lp", {}),                                        # We have a Buddha inside.
 ]
 HOOK = None
 Q = dict(kicker="you're not your thoughts, so", big=["who are", "you?"], at=305.0, dur=2.8, cam="lp")

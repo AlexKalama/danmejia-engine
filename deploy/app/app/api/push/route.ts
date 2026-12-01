@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: n > 0, delivered: n });
   }
   try {
-    await subscribe(b.subscription || {}, String(b.brand || 'all'), req.headers.get('user-agent') || '');
+    await subscribe(b.subscription || {}, ['dan', 'depthme', 'james'].includes(String(b.brand)) ? String(b.brand) : 'all', req.headers.get('user-agent') || '');
     return Response.json({ ok: true });
   } catch (e) {
     return Response.json({ error: (e as Error).message }, { status: 400 });

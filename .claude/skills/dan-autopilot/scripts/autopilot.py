@@ -43,7 +43,7 @@ FORMATS = {"9x16", "16x9", "4x5"}   # 4x5 = Instagram/TikTok carousel, 1080x1350
 TTS_FILES = ("voice.wav", "words.json")
 DEFAULT_PLATFORMS = {"9x16": ["youtube", "instagram", "tiktok"], "16x9": ["youtube"], "4x5": ["instagram", "tiktok"]}
 PLATFORMS = {"youtube", "instagram", "tiktok"}
-BRANDS = {"dan", "depthme"}
+BRANDS = {"dan", "depthme", "james"}
 KINDS = {"vlog360", "interview", "meditation", "talk", "book_doc", "broll"}
 MAX_BUNDLE = 2 << 30
 
@@ -88,7 +88,11 @@ def cmd_context(a, db, st):
     stats = db.execute("SELECT brand, recipe, format, status, count(*) n FROM pieces "
                        "WHERE status IN ('approved','scheduled','posted','rejected') "
                        "GROUP BY 1,2,3,4 ORDER BY 1,2,3,4").fetchall()
+    screen = None
+    if src.get("pair_id"):
+        screen = db.execute("SELECT id, title, r2_key FROM sources WHERE id=%s", (src["pair_id"],)).fetchone()
     out({"ok": True, "source": src, "brand": src["brand"], "original_key": src["r2_key"],
+         "track": src.get("track"), "pair": src.get("pair"), "screen": screen,
          "transcript_path": str(tpath) if have else None, "transcript_key": tkey,
          "existing_pieces": existing, "feedback": fb, "taste_stats": stats,
          "work_dir": str(work_dir())})
@@ -129,7 +133,7 @@ def cmd_slate(a, db, st):
             die(f"item {i}: recipe (the skill that makes it) is required")
         brand = p.get("brand") or src_brand   # pieces inherit the source's brand
         if brand not in BRANDS:
-            die(f"item {i}: brand must be dan or depthme")
+            die(f"item {i}: brand must be dan, depthme or james")
         plats = [x for x in p.get("platforms") or DEFAULT_PLATFORMS[p["format"]] if x in PLATFORMS]
         tags = [t.lstrip("#") for t in p.get("hashtags") or []]
         slot, meta = p.get("slot"), p.get("meta")
@@ -216,6 +220,10 @@ def cmd_submit_bundle(a, db, st):
         {"r2_key": f"sources/{src['id']}/transcript.json", "path": "in/transcript.json"}])
     if after:
         default_inputs += [{"r2_key": f"pieces/{pid}/{f}", "path": f"in/{f}"} for f in TTS_FILES]
+    if src.get("pair_id"):   # James: the screen recording of the session rides along
+        scr = db.execute("SELECT r2_key FROM sources WHERE id=%s", (src["pair_id"],)).fetchone()
+        if scr and scr["r2_key"]:
+            default_inputs.append({"r2_key": scr["r2_key"], "path": f"in/screen{Path(scr['r2_key']).suffix}"})
     job = {
         "job_id": job_id, "kind": "render", "piece_id": pid, "source_id": str(src["id"]),
         "inputs": given.get("inputs") or default_inputs,

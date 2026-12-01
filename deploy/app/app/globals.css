@@ -814,3 +814,11 @@ body.vp-pseudo .tabbar, body.vp-pseudo .appbar2 { visibility: hidden; }
 .thumb-opt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
 .thumb-opt i { font-style: normal; font-size: 12.5px; color: #FFD400; }
 .post-thumb-btn { font-size: 13px; font-weight: 600; color: #FFD400; margin-top: 2px; }
+
+/* v8: James camera/screen pairing */
+.pair-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted, #9a9a9a); margin: 2px 0; }
+.pair-note.check { color: #f5c542; }
+.pair-note.warn { color: #ff6b5e; font-weight: 600; }
+.lag-nudge { display: inline-flex; align-items: center; gap: 4px; }
+.lag-nudge button { min-width: 40px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: inherit; font: inherit; }
+.lag-nudge b { font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }

@@ -9,13 +9,13 @@ SHOTS = [
     (13.167, "gfx", dict(f="gfx2/out/s4_letgo.mp4")),          # At the beginning let go of your thoughts ... emotion ... body. Okay. Surrender to this world.
     (23.967, "lp", {}),                                        # Surrender to the most powerful body inside, the source of energy inside,
     (29.733, "broll", dict(f=B + "354022313.mp4", ss=2.0)),    # and to let go of your body and to go to the spiritual world.
-    (34.867, "dan", {}),                                       # Don't go with your thoughts, they're not important really,
-    (37.967, "danw", {}),                                        # they're not important because they're taking you out
-    (47.133, "lp", {}),                                        # In our Buddhism, there's some teaching that is really meaningful,
-    (51.600, "wide", {}),                                      # like you need to sacrifice your tiny happiness in order to be happier.
-    (57.800, "lp", {}),                                        # Okay, so you need to sacrifice, you need to surrender, you need to release
+    (34.900, "dan", {}),                                       # Don't go with your thoughts, they're not important really,
+    (37.467, "danw", {}),                                        # they're not important because they're taking you out
+    (47.100, "lp", {}),                                        # In our Buddhism, there's some teaching that is really meaningful,
+    (50.333, "wide", {}),                                      # like you need to sacrifice your tiny happiness in order to be happier.
+    (57.867, "lp", {}),                                        # Okay, so you need to sacrifice, you need to surrender, you need to release
     (62.700, "broll", dict(f=B + "358192328.mp4", ss=8.0)),    # your suffering, your anger, your thought
-    (66.800, "lpw", {}),                                       # in order to connect with something more powerful than that.
+    (67.067, "lpw", {}),                                       # in order to connect with something more powerful than that.
 ]
 HOOK = None
 Q = dict(kicker="the core teaching is", big=["to let", "go."], at=460.0, dur=2.8, cam="lp")

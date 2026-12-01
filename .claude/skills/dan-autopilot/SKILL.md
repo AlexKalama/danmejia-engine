@@ -67,6 +67,23 @@ carousel, an app/practice carousel); never the other way round without a reason 
   to my channel"; the CTA points to DepthMe (the app). For the look of DepthMe video, read the
   `depthme-reel-style` skill. Taste: read the feedback rows of the same brand first.
 
+## Brand james (James Epale, EPALE)
+
+A `james` source is a **session**: its camera take (this source, `track: camera`) and, when there is
+one, its screen recording (`context` prints `pair` = pair.json and `screen`). The orchestrator already
+paired them with `james-intake` (`pair.lag_s`: screen_t = camera_t - lag_s; `pair.flags` may say
+`verify_offset` / `lag_unknown`; `{"camera_only": true}` means face-only pieces).
+
+- Skip drive-intake: the recipe is always **`james-shorts`** (format 9x16, platforms
+  `["instagram","tiktok"]`, 3-10 pieces per session, 20-60 s each + the 2.6 s end card). Follow its
+  Server mode steps 1-5 but use THIS helper: `context`, `slate`, `seo`, `submit-bundle` (not
+  `james_helper.py`); write `pair.json` from `context` into the work folder for `build_plan.py`.
+- Bundles: `james-shorts/scripts/make_bundle.py`; inputs are the camera (`original_key`), the screen
+  (`screen.r2_key`) and the kit `kit/james-kit-<v>.tar.gz`; outputs include `video_no_music.mp4`
+  (keep it under `pieces/<id>/`). `submit-bundle` adds the screen as `in/screen.<ext>` by default.
+- James' pieces speak as James (his captions, his CTA), never as Dan or DepthMe, and never reuse
+  Dan's assets, music or memories. His taste is the `feedback` rows of brand `james`.
+
 ## MODE=plan
 
 1. **Context.** `python3 $H context`. Read the whole `feedback` list first: every `reject`

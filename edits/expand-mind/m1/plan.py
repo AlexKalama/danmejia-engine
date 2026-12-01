@@ -15,7 +15,7 @@ SHOTS = [
     (44.850, "lpw", {}),                                     # because you know, when we worry about it too much,
     (48.650, "lp", {}),                                      # we have no space to be happy in the present moment.
     (51.750, "wide", {}),                                    # So the best key thing, I think, just come back to the present moment
-    (57.050, "lp", {}),                                      # and do something that can benefit yourself, do something that could make you happy,
+    (57.433, "lp", {}),                                      # and do something that can benefit yourself, do something that could make you happy,
     (62.400, "broll", dict(f=B + "359084678.mp4", ss=3.0)),  # do something that make the one you love happy, okay,
     (65.900, "broll", dict(f=B + "354950898.mp4", ss=2.0)),  # because life is too short.
     (68.600, "lp", {}),                                      # To be happy in the present moment. Don't worry about it too much.

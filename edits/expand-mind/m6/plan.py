@@ -11,10 +11,10 @@ SHOTS = [
     (34.267, "lp", {}),                                        # Okay, but because of defilements,
     (37.067, "gfx", dict(f="gfx2/out/s6_clouds.mp4")),         # because of greedy, because of anger, because of delusion, that
     (41.467, "broll", dict(f=B + "353162842.mp4", ss=3.0)),    # make your mind crowded, make your mind cloudy. And, you know,
-    (45.467, "lpw", {}),                                       # when it gets darker and darker, you're not going to be happy.
+    (45.367, "lpw", {}),                                       # when it gets darker and darker, you're not going to be happy.
     (49.967, "wide", {}),                                      # When you are having something, your mind is bright or dark? When you have what?
     (55.067, "lp", {}),                                        # Suffering. Suffering is dark for sure.
-    (57.567, "wide", {}),                                      # And when you are happy, is it bright or dark? It's bright, yes.
+    (57.633, "wide", {}),                                      # And when you are happy, is it bright or dark? It's bright, yes.
     (61.367, "broll", dict(f=B + "353074709.mp4", ss=0.5)),    # So the key thing is letting go. Letting go.
     (64.767, "lp", {}),                                        # Yeah. Letting go to come back to the nature of the mind.
 ]
