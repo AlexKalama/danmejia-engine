@@ -31,7 +31,11 @@ S3=(aws s3 sync --region "$DC" --endpoint-url "$EP" --cli-read-timeout 7200 --ex
 [ -x deploy/runpod/stage_assets.sh ] && deploy/runpod/stage_assets.sh || echo "stage_assets.sh skipped/failed: build-assets/ may be incomplete"
 
 push() { [ -d "$1" ] && { echo "== $1 -> assets/$2"; "${S3[@]}" "$1" "s3://$VOL/assets/$2"; } || echo "-- missing $1 (skipped)"; }
-for d in fonts sfx_dan sound graphics dan-text styles vfx thumbnails models storyblocks; do push "library/$d" "$d"; done
+# Storyblocks clips and B-roll stay OFF the volume: each bundle carries the clips it uses (job inputs from R2).
+for d in fonts sfx_dan sound graphics dan-text styles vfx thumbnails models; do push "library/$d" "$d"; done
+# birefnet-portrait.onnx (928 MB) is not pushed: RunPod's S3 API rejects it (multipart SignatureDoesNotMatch, single
+# PUT 524). The worker fetches it from the BiRefNet release onto the volume itself, verified (handler.ensure_model).
+S3+=(--exclude "birefnet-portrait.onnx")
 push deploy/runpod/build-assets/models      models
 push deploy/runpod/build-assets/edits       edits
 push deploy/runpod/build-assets/hub         hub

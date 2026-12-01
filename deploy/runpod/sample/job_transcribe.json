@@ -2,9 +2,9 @@
   "job_id": "00000000-0000-4000-8000-0000000000t1",
   "kind": "transcribe",
   "piece_id": null,
-  "source_id": "00000000-0000-4000-8000-0000000000s1",
-  "inputs":  [{"r2_key": "sources/00000000-0000-4000-8000-0000000000s1/original.mp4", "path": "in/original.mp4"}],
-  "outputs": [{"path": "out/transcript.json", "r2_key": "sources/00000000-0000-4000-8000-0000000000s1/transcript.json"}],
+  "source_id": "00000000-0000-4000-8000-0000000000b5",
+  "inputs":  [{"r2_key": "sources/00000000-0000-4000-8000-0000000000b5/original.mp4", "path": "in/original.mp4"}],
+  "outputs": [{"path": "out/transcript.json", "r2_key": "sources/00000000-0000-4000-8000-0000000000b5/transcript.json"}],
   "env": {"LANGUAGE": "en"},
   "timeout_s": 1800
 }
