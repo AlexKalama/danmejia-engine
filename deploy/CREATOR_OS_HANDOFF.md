@@ -1,0 +1,78 @@
+# Handoff to Creator OS (VPS + RunPod), from the Mac engine session
+
+Source of truth: https://github.com/AlexKalama/danmejia-engine (public, branch `main`, commit `dd16658` or later).
+Your repo: `imodoiepale/creator-os`, branch `feat/multi-brand-vps`. AlexKalama has no push access there, so
+pull from danmejia-engine.
+
+Ground rules: never print, log or commit a key. Keys are typed by the owner on the server. Nothing posts without
+a swipe-approve. Dan (brand `dan`) and DepthMe (brand `depthme`) share one Postiz workspace; James (brand `james`)
+gets his own. Each brand's data and channels stay separate.
+
+## 1. Pull the latest engine work
+
+Merge these paths from danmejia-engine `main` into creator-os (keep your own `brands.json` and James changes):
+
+- `library/lessons/` (47 rules from Dan's corrections plus README with the lesson format and approval loop)
+- `library/REFERENCES.md` (approved finals per format) and the `CLAUDE.md` line telling every edit to read both
+- `deploy/runpod/handler.py`, `deploy/runpod/README.md`, `.claude/skills/runpod-render/` (the BiRefNet download)
+- `deploy/runpod/upload_library.sh` (now uses the saved `runpod` AWS profile instead of asking every run)
+- `.claude/skills/dan-seo/`, `.claude/skills/dan-thumbnails/`, `research/seo/CHATGPT_SEO_CHAT.md`
+
+Run `deploy/vps/sync_engine.sh` afterwards so the server copy of skills and lessons matches.
+
+## 2. RunPod volume (08x2ind38y, EUR-IS-1, `creator-os-assets`)
+
+1,757 of 1,763 asset files are on the volume (verified file by file from the Mac). Still missing, all fine:
+
+| File | What happens |
+|---|---|
+| `models/birefnet-portrait.onnx` (928 MB) | The worker downloads the official BiRefNet v1 release on first use, checks size + sha256, and saves it to the volume (atomic, lock-protected). No action needed. |
+| 4 Storyblocks clips in `storyblocks/video/` and `hub/ALL BROLLS/b roll hike.MOV` | Not needed on the volume: a render bundle carries the clips it uses. |
+
+Optional, only if you want them on the volume anyway: start the cheapest CPU pod in EUR-IS-1 with
+`creator-os-assets` attached, copy the files into `/workspace/assets/...` with `runpodctl receive` (the Mac sends
+them), check the counts, then **delete the pod**. RunPod rejects multipart S3 uploads for the current key
+(SignatureDoesNotMatch) and large single PUTs time out (524), which is why they are not there yet.
+
+## 3. RunPod endpoint
+
+- Image: build `deploy/runpod/Dockerfile.volume` and push it to your registry.
+- Serverless endpoint in **EUR-IS-1** with network volume `creator-os-assets` attached.
+- GPU priority: RTX 5090 first, then RTX PRO 6000, then H100/L40S if 5090s are unavailable in EUR-IS-1
+  (check availability in that datacenter first).
+- Active workers 0, max workers 10, idle timeout 5 s, FlashBoot on, execution timeout per job.
+- Set `RUNPOD_ENDPOINT_ID` (and the owner sets `RUNPOD_API_KEY`) in the server `.env`, restart the orchestrator.
+- Test: `python3 deploy/runpod/rp.py bench "<a real 4K Dan source, 60 s+>.mp4" --seconds 60`. The first job also
+  downloads BiRefNet once. Report seconds per stage and cost per job.
+- Cost guard stays on: `RUNPOD_DAILY_BUDGET_USD` (default 10) and the hard stop when the queue is empty.
+
+## 4. Postiz: option B (separate workspaces)
+
+- The owner creates two accounts at https://post.engine.depthme.app/auth with email + password (not Google):
+  `hello@depthme.app` (company "Dan Mejia", for brands dan + depthme) and `ijepale@gmail.com` (company "James
+  Epale", for brand james). Strong passwords, typed by the owner.
+- Add per-brand Postiz keys: `POSTIZ_API_KEY` for dan + depthme, `POSTIZ_API_KEY_JAMES` for james. The app's
+  publisher picks the key by brand. Add a test that a james piece can never use the dan key, and the reverse.
+- Once both accounts exist, set `POSTIZ_DISABLE_REGISTRATION=true` and restart Postiz.
+- The "Sign in with Google" button needs its own OAuth client. Leave it unconfigured.
+
+## 5. Lessons loop (WhatsApp + app)
+
+Build what `library/lessons/README.md` describes:
+
+- `hermes lesson: <rule>` in the WhatsApp/Telegram group creates a numbered proposal (DB table `lesson_proposals`:
+  id, brand, text, source, status, created_at, decided_by).
+- `approve <n>` / `reject <n>` in the group, or the app's Rules tab, decides it.
+- On approve, the orchestrator (Claude) writes `library/lessons/<name>.md` in the documented format, links it from
+  the affected skill, then commits and pushes with the reason and date. A swipe-up fix note that repeats 3+ times
+  is suggested as a proposal automatically.
+- Brand-aware: dan/depthme lessons go to this engine; james lessons go to his repo.
+- Every plan and refix reads `library/lessons/` + `library/REFERENCES.md` first (the planner's system prompt must
+  name both).
+
+## 6. Done = report back with
+
+- The merged commit hash on creator-os.
+- Endpoint id and region, GPU list, and the benchmark (seconds per stage, cost per job).
+- Both Postiz accounts exist and registration is locked.
+- One test lesson proposed on WhatsApp, approved, and visible as a commit.
