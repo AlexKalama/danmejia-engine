@@ -36,7 +36,8 @@ them), check the counts, then **delete the pod**. RunPod rejects multipart S3 up
 
 ## 3. RunPod endpoint
 
-- Image: build `deploy/runpod/Dockerfile.volume` and push it to your registry.
+- Image: build `deploy/runpod/Dockerfile.volume` (it lives in creator-os, not in danmejia-engine) with the merged
+  `handler.py`, and push it to your registry.
 - Serverless endpoint in **EUR-IS-1** with network volume `creator-os-assets` attached.
 - GPU priority: RTX 5090 first, then RTX PRO 6000, then H100/L40S if 5090s are unavailable in EUR-IS-1
   (check availability in that datacenter first).
