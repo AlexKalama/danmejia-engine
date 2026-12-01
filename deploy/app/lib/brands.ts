@@ -2,9 +2,9 @@
 // brand (schema.sql pieces.brand / sources.brand). Handles are display-only; posting goes to the
 // Postiz channels mapped to the brand (lib/postiz.ts channelsByBrand).
 
-export type Brand = 'dan' | 'depthme';
+export type Brand = 'dan' | 'depthme' | 'james';
 export type BrandFilter = Brand | 'all';
-export const BRAND_IDS: Brand[] = ['dan', 'depthme'];
+export const BRAND_IDS: Brand[] = ['dan', 'depthme', 'james'];
 
 export interface BrandInfo {
   id: Brand;
@@ -24,7 +24,13 @@ export const BRANDS: Record<Brand, BrandInfo> = {
     id: 'depthme', name: 'DepthMe', handle: process.env.NEXT_PUBLIC_BRAND_DEPTHME_HANDLE || '@depthme.app', initial: 'Dm',
     tagline: 'The app and the book: train your perception', platforms: ['instagram', 'tiktok'],
   },
+  james: {
+    id: 'james', name: 'James Epale', handle: process.env.NEXT_PUBLIC_BRAND_JAMES_HANDLE || '@jamesepale', initial: 'J',
+    tagline: 'Camera + screen recordings', platforms: ['youtube', 'instagram', 'tiktok'],
+  },
 };
+/** Display name ("Dan", "DepthMe", "James") for labels and alerts. */
+export const brandName = (b: string | null | undefined) => (b === 'depthme' ? 'DepthMe' : b === 'james' ? 'James' : 'Dan');
 
-export const isBrand = (v: unknown): v is Brand => v === 'dan' || v === 'depthme';
+export const isBrand = (v: unknown): v is Brand => v === 'dan' || v === 'depthme' || v === 'james';
 export const brandParam = (v: string | null | undefined): Brand | null => (isBrand(v) ? v : null);

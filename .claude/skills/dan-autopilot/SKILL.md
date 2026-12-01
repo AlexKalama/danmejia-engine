@@ -134,6 +134,18 @@ carousel, an app/practice carousel); never the other way round without a reason 
    `bundles/<job_id>.tar.gz` and queues the render job. Fix every warning it prints
    (Mac paths, an ffmpeg call that ignores `$DAN_VENC`) and submit again; a new submit for the
    same piece replaces its queued job.
+6b. **SEO (every piece, dan-seo).** For each piece write a draft JSON per the `dan-seo` skill (brand, format
+   short/long, title + title_ideas/top3/monk_titles, hook/explore/5 insights/close for Shorts, summary +
+   chapters from 0:00 for long-form, hashtags 8-12 Shorts / 3-5 long, tags) and run
+   `python3 $H seo --piece <id> --draft draft.json`. It runs `seo.py build`; a broken rule (title > 70
+   long-form, tags > 500 chars, hashtag count, 5 bullets, chapters) fails: fix the draft and run again.
+   It stores title, caption (= the description), hashtags and `meta.seo` (tags, title ideas for the app's
+   regenerate). The slate's own title/caption are only placeholders until this runs.
+   **Long-form thumbnails (dan-thumbnails).** The builder (`PROCESSED THUMBNAILS/_studio`) is not on the
+   server and the server never spends Higgsfield credits. For every 16x9 piece add `--thumb thumb.json`
+   with the brief from `dan-thumbnails` (headline 2-5 words, gold key line, frame time to cut Dan from,
+   background mode "keep", and a plate prompt for the app button); it lands in `meta.thumbnail`
+   (`status: needs_builder`) for the Mac/app step.
 7. **Finish** with exactly one line of JSON as the last line of your answer:
    `{"ok": true, "kind": "talk", "pieces": 24, "render_jobs": 21, "notes": "one line for Dan"}`
    The orchestrator checks the queue itself; a plan that queued no render job and wrote no
@@ -193,7 +205,8 @@ the plumbing.
    the recipe's bundle maker (same `--piece-id`), then `submit-bundle` for the same piece.
 3. If the note asks for new text (title, caption, hashtags) only, still rebuild when the text is
    burned into the video; caption/hashtag-only notes can be skipped: say so in `notes`.
-4. Finish with one line: `{"ok": true, "pieces": 1, "render_jobs": 1, "notes": "what changed"}`.
+4. If the note changes the title, description or hashtags, rerun `python3 $H seo --piece <id> --draft ...`.
+5. Finish with one line: `{"ok": true, "pieces": 1, "render_jobs": 1, "notes": "what changed"}`.
 
 ## Rules that never bend
 - Never post, schedule or call Postiz. Never change a piece's status yourself (the orchestrator

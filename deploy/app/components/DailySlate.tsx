@@ -3,7 +3,7 @@ import type { CapUse, DailySlate as Slate } from '@/lib/types';
 import { BrandAvatar } from './BrandAvatar';
 import { PlatformIcon } from './PlatformIcon';
 
-const NAME = { dan: 'Dan', depthme: 'DepthMe' } as const;
+const NAME = { dan: 'Dan', depthme: 'DepthMe', james: 'James' } as const;
 const tz12 = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);
   return `${((h + 11) % 12) + 1}${m ? `:${String(m).padStart(2, '0')}` : ''}${h < 12 ? 'a' : 'p'}`;

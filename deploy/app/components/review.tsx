@@ -99,7 +99,7 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
         caption: piece.caption || '', hashtags: piece.hashtags, youtube_visibility: 'public', tiktok_privacy: 'PUBLIC_TO_EVERYONE',
       };
       if (b.platforms.includes('youtube') && b.title.trim().length < 2) return setSheet({ kind: 'approve', piece, hooks });
-      await commit(piece, hooks, `Approved → ${b.platforms.map((p) => PL[p]).join(', ')}${piece.brand === 'depthme' ? ' (DepthMe)' : ''} · next slot`, () => api.approve(piece.id, b));
+      await commit(piece, hooks, `Approved → ${b.platforms.map((p) => PL[p]).join(', ')}${piece.brand !== 'dan' ? ` (${piece.brand === 'depthme' ? 'DepthMe' : 'James'})` : ''} · next slot`, () => api.approve(piece.id, b));
     },
     [commit],
   );

@@ -1,3 +1,4 @@
+import { brandName } from './brands';
 import { q } from './db';
 import { alertReady } from './push';
 import type { Brand } from './brands';
@@ -42,8 +43,8 @@ export async function checkReady(): Promise<void> {
     const n = p.ids.length;
     const title = batchDone ? `Batch ready · ${info.ready} to review` : `${n} new piece${n === 1 ? '' : 's'} ready`;
     const body = batchDone
-      ? `${info.title}${info.brand === 'depthme' ? ' (DepthMe)' : ''}: everything rendered. Swipe through them now.`
-      : `${info.title}${info.brand === 'depthme' ? ' (DepthMe)' : ''}: ${info.open} still rendering.`;
+      ? `${info.title}${info.brand !== 'dan' ? ` (${brandName(info.brand)})` : ''}: everything rendered. Swipe through them now.`
+      : `${info.title}${info.brand !== 'dan' ? ` (${brandName(info.brand)})` : ''}: ${info.open} still rendering.`;
     const r = await alertReady({ title, body, url: '/home?tab=home', tag: `ready-${src}` }, info.brand, `ready:${src}:${batchDone ? 'batch' : p.ids[0]}`);
     console.log(`[ready] ${title} (${info.title}) -> push ${r.push}${r.whatsapp ? ', whatsapp' : ''}`);
   }

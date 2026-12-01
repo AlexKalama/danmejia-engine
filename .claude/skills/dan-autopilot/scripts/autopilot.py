@@ -19,6 +19,9 @@ DAN_PIECE_ID, DAN_WORK_DIR, DAN_MODE). Every command prints JSON.
   autopilot.py feedback [--limit 200]  the taste table, newest first
   autopilot.py archived-bundle --piece ID --out DIR   the piece's last render bundle from its Drive backtrace
                                        (when R2's 3-day copy is gone), unpacked into DIR to edit and resubmit
+  autopilot.py seo --piece ID --draft draft.json [--thumb thumb.json]   run dan-seo's seo.py build on the draft and
+                                       store title, caption (= description), hashtags, meta.seo (tags, title ideas);
+                                       --thumb stores the long-form thumbnail brief in meta.thumbnail
   autopilot.py remake --piece ID [--job JOB]          re-queue the piece's archived bundle unchanged (no edit)
 """
 from __future__ import annotations
@@ -349,6 +352,31 @@ def cmd_archived_bundle(a, db, st):
          "note": "video files are not in archives; render.sh must rebuild them from in/ inputs"})
 
 
+def cmd_seo(a, db, st):
+    import subprocess
+    piece = db.execute("SELECT id, format, meta FROM pieces WHERE id=%s", (a.piece,)).fetchone()
+    if not piece:
+        die(f"no piece {a.piece}")
+    seo_py = Path(os.environ.get("ENGINE_DIR", Path(__file__).resolve().parents[3]), ".claude/skills/dan-seo/scripts/seo.py")
+    outp = work_dir() / f"seo-{a.piece}.json"
+    r = subprocess.run([sys.executable, str(seo_py), "build", a.draft, "--out", str(outp)], capture_output=True, text=True)
+    if r.returncode != 0:
+        die(f"dan-seo check failed (fix the draft and run again): {(r.stdout + r.stderr)[-1500:]}")
+    seo = json.loads(outp.read_text())
+    tags = [t.lstrip("#") for t in str(seo.get("hashtags") or "").split() if t.strip()]
+    meta = dict(piece["meta"] or {})
+    meta["seo"] = {k: seo[k] for k in ("tags", "title_ideas", "top3", "monk_titles") if k in seo}
+    if a.thumb:
+        if piece["format"] != "16x9":
+            die("thumbnail briefs are for long-form (16x9) pieces")
+        meta["thumbnail"] = {**json.loads(Path(a.thumb).read_text()), "status": "needs_builder"}
+    db.execute("UPDATE pieces SET title=%s, caption=%s, hashtags=%s, meta=%s, updated_at=now() WHERE id=%s",
+               (seo.get("title"), seo.get("description"), tags, Jsonb(meta), a.piece))
+    outp.unlink(missing_ok=True)
+    out({"ok": True, "piece_id": a.piece, "title": seo.get("title"), "hashtags": len(tags),
+         "tags_chars": len(str(seo.get("tags") or "")), "thumbnail": bool(a.thumb)})
+
+
 def cmd_remake(a, db, st):
     import drive_out
     import remake as rm   # from DAN_ORCH_DIR
@@ -369,6 +397,8 @@ def main() -> None:
     s = sub.add_parser("slots"); s.add_argument("--source")
     s = sub.add_parser("archived-bundle"); s.add_argument("--piece", required=True); s.add_argument("--out", required=True)
     s = sub.add_parser("remake"); s.add_argument("--piece", required=True); s.add_argument("--job")
+    s = sub.add_parser("seo"); s.add_argument("--piece", required=True); s.add_argument("--draft", required=True)
+    s.add_argument("--thumb")
     s = sub.add_parser("submit-tts"); s.add_argument("--piece", required=True); s.add_argument("--text-file", required=True)
     s.add_argument("--voice-id")
     s = sub.add_parser("set-slides"); s.add_argument("--piece"); s.add_argument("--file", required=True)
@@ -381,7 +411,7 @@ def main() -> None:
     db, st = connect(), Storage()
     {"context": cmd_context, "set-kind": cmd_set_kind, "slate": cmd_slate,
      "submit-bundle": cmd_submit_bundle, "slots": cmd_slots, "submit-tts": cmd_submit_tts,
-     "archived-bundle": cmd_archived_bundle, "remake": cmd_remake, "set-slides": cmd_set_slides, "piece": cmd_piece, "get": cmd_get,
+     "archived-bundle": cmd_archived_bundle, "remake": cmd_remake, "seo": cmd_seo, "set-slides": cmd_set_slides, "piece": cmd_piece, "get": cmd_get,
      "feedback": cmd_feedback}[a.cmd](a, db, st)
 
 

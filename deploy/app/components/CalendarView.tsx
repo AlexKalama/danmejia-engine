@@ -8,7 +8,7 @@ import { PlatformIcon } from './PlatformIcon';
 import { IconChevron } from './Icons';
 
 type Item = {
-  id: string; brand: 'dan' | 'depthme'; title: string | null; hook: string | null; format: string; status: string; platforms: string[];
+  id: string; brand: 'dan' | 'depthme' | 'james'; title: string | null; hook: string | null; format: string; status: string; platforms: string[];
   scheduled_at: string | null; thumb_url: string | null; postiz_post_ids: Record<string, { state?: string; releaseURL?: string }> | null;
 };
 const PL: Record<string, string> = { youtube: 'YT', instagram: 'IG', tiktok: 'TT' };

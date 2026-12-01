@@ -1,3 +1,4 @@
+import { brandName } from './brands';
 import { q } from './db';
 import type { Brand } from './brands';
 import { parseChannelKey } from './postiz';
@@ -112,7 +113,7 @@ async function fullChannels(keys: string[], day: string, exclude: string | null)
     const tz = await brandTz(c!.brand);
     const [a, b] = dayRange(day, tz);
     const n = await channelCount(k, a, b, exclude);
-    if (n >= cap.per_day) full.push(`${c!.brand === 'depthme' ? 'DepthMe' : 'Dan'} ${c!.platform} ${n}/${cap.per_day}`);
+    if (n >= cap.per_day) full.push(`${brandName(c!.brand)} ${c!.platform} ${n}/${cap.per_day}`);
   }
   return full;
 }

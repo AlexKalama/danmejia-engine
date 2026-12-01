@@ -92,7 +92,7 @@ export function JobsView() {
           <b>{data.totals.generating}</b>
           <span className="gpu-sub">
             {Object.entries(data.totals.by_brand).map(([b, v]) => (
-              <span key={b} className="gen-brand"><BrandAvatar brand={b as 'dan' | 'depthme'} size={14} /> {v.generating} · {v.ready} ready</span>
+              <span key={b} className="gen-brand"><BrandAvatar brand={b as 'dan' | 'depthme' | 'james'} size={14} /> {v.generating} · {v.ready} ready</span>
             ))}
             {!Object.keys(data.totals.by_brand).length && 'Nothing right now'}
           </span>

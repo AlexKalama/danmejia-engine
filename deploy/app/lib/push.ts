@@ -32,7 +32,7 @@ export async function subscribe(sub: { endpoint?: string; keys?: { p256dh?: stri
   await q(
     `INSERT INTO push_subscriptions (endpoint, keys, brand, user_agent) VALUES ($1,$2,$3,$4)
      ON CONFLICT (endpoint) DO UPDATE SET keys = EXCLUDED.keys, brand = EXCLUDED.brand, user_agent = EXCLUDED.user_agent, failures = 0`,
-    [sub.endpoint, JSON.stringify({ p256dh: sub.keys.p256dh, auth: sub.keys.auth }), ['dan', 'depthme'].includes(brand) ? brand : 'all', ua.slice(0, 300)],
+    [sub.endpoint, JSON.stringify({ p256dh: sub.keys.p256dh, auth: sub.keys.auth }), ['dan', 'depthme', 'james'].includes(brand) ? brand : 'all', ua.slice(0, 300)],
   );
 }
 export async function unsubscribe(endpoint: string): Promise<void> {

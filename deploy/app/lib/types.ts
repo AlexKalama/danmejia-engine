@@ -35,7 +35,7 @@ export type PieceStatus =
 
 export interface Piece {
   id: string;
-  brand: 'dan' | 'depthme';
+  brand: 'dan' | 'depthme' | 'james';
   source_id: string;
   source_title: string;
   format: Format;
@@ -66,7 +66,7 @@ export interface PostRef {
   postId: string;
   integration: string;
   platform?: Platform;          // key is "<brand>:<platform>" (older rows: just "<platform>")
-  brand?: 'dan' | 'depthme';
+  brand?: 'dan' | 'depthme' | 'james';
   state?: 'QUEUE' | 'PUBLISHED' | 'ERROR' | 'DRAFT';
   releaseURL?: string;
   error?: string | null;
@@ -86,7 +86,7 @@ export interface PublishInfo {
 
 /** A brand's daily slate: slots approved for one day (the "x/10 approved for tomorrow" strip). */
 export interface DailySlate {
-  brand: 'dan' | 'depthme';
+  brand: 'dan' | 'depthme' | 'james';
   day: string;                  // YYYY-MM-DD in the slots' time zone
   tz: string;
   total: number;                // active slots
@@ -94,7 +94,7 @@ export interface DailySlate {
   slots: { slot: number; time: string; format: string; recipe: string; platforms: string[]; state: 'open' | 'ready' | 'approved' | 'scheduled' | 'posted' }[];
 }
 /** Per-account daily caps (platform_caps) with today's use. */
-export interface CapUse { brand: 'dan' | 'depthme'; platform: Platform; per_day: number; today: number; tomorrow: number }
+export interface CapUse { brand: 'dan' | 'depthme' | 'james'; platform: Platform; per_day: number; today: number; tomorrow: number }
 
 export interface Stats {
   ready: number;

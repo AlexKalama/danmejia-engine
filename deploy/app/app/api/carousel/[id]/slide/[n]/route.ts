@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: Request, ctx: { params: Promise<{ id: string; n: string }> }) {
   const { id, n } = await ctx.params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response('bad id', { status: 400 });
-  const [row] = await q<{ slides: Slides | null; brand: 'dan' | 'depthme' }>(`SELECT slides, brand FROM pieces WHERE id=$1`, [id]);
+  const [row] = await q<{ slides: Slides | null; brand: 'dan' | 'depthme' | 'james' }>(`SELECT slides, brand FROM pieces WHERE id=$1`, [id]);
   const slides = row?.slides ? normalizeSlides(row.slides) : null;
   const num = Number(n);
   const s = slides?.slides?.find((x) => x.n === num);

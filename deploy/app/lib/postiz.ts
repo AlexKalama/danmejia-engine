@@ -146,16 +146,17 @@ const PLATFORM_MATCH: Record<Platform, string[]> = {
   tiktok: ['tiktok'],
 };
 
-/** Which brand a Postiz channel belongs to: its Postiz client group ("DepthMe" -> depthme), else Dan. */
+/** Which brand a Postiz channel belongs to: its Postiz client group ("DepthMe" -> depthme, "James"/"Epale" -> james), else Dan. */
 export function brandOf(i: Integration): Brand {
-  return /depth/i.test(i.customer?.name || '') ? 'depthme' : 'dan';
+  const n = i.customer?.name || '';
+  return /depth/i.test(n) ? 'depthme' : /james|epale/i.test(n) ? 'james' : 'dan';
 }
 
 export type ChannelMap = Record<Brand, Partial<Record<Platform, Integration>>>;
 
 /** brand -> platform -> channel. Pins: POSTIZ_INTEGRATION_<BRAND>_<PLATFORM> (and the old POSTIZ_INTEGRATION_<PLATFORM> for Dan). */
 export function channelsByBrand(list: Integration[]): ChannelMap {
-  const out: ChannelMap = { dan: {}, depthme: {} };
+  const out: ChannelMap = { dan: {}, depthme: {}, james: {} };
   for (const b of BRAND_IDS) {
     for (const p of PLATFORMS) {
       const pin = process.env[`POSTIZ_INTEGRATION_${b.toUpperCase()}_${p.toUpperCase()}`] || (b === 'dan' ? process.env[`POSTIZ_INTEGRATION_${p.toUpperCase()}`] : undefined);

@@ -98,7 +98,7 @@ export function StudioHome() {
         <h2 className="card-h"><IconCarousel size={22} /> New carousel</h2>
         <label className="lbl">For</label>
         <div className="brand-pick">
-          {(['dan', 'depthme'] as Brand[]).map((b) => (
+          {(['dan', 'depthme', 'james'] as Brand[]).map((b) => (
             <button key={b} className={`brand-opt ${brand === b ? 'on' : ''}`} onClick={() => { setBrand(b); if (b === 'depthme') setStoryline('depthme-benefit'); }}>
               <BrandAvatar brand={b} size={30} />
               <span><b>{BRANDS[b].name}</b><i>{BRANDS[b].handle}</i></span>

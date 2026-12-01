@@ -130,6 +130,10 @@ def main() -> None:
     print(f"   RunPod: {sum(x.startswith('run render') for x in lines)} renders sent, hard stop (max workers 0) + purge logged; "
           f"cost per job ~${costs[0][0]:.5f}")
 
+    cap, tags_, meta_ = db.execute("SELECT caption, hashtags, meta FROM pieces WHERE id=%s", (pieces[0][0],)).fetchone()
+    assert cap.startswith("Every thought is a visitor") and "Key insights:" in cap and len(tags_) == 8, (cap, tags_)
+    assert meta_["seo"]["tags"].startswith("guest house poem"), meta_
+    print("   dan-seo: piece 1 has the checked description, 8 hashtags and SEO tags in meta.seo")
     print("== progress: stage times, ETAs, piece-ready alerts, the progress view")
     sid0 = db.execute("SELECT id FROM sources").fetchone()[0]
     st0 = db.execute("SELECT stage_times, eta_at FROM sources WHERE id=%s", (sid0,)).fetchone()

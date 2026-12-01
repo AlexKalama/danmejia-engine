@@ -86,7 +86,7 @@ export function ApproveSheet({ piece, preset, onClose, onSubmit }: { piece: Piec
 
   const toggle = (k: string) => setChosen((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]));
   // the piece's own brand first, then the other brand (cross-post, e.g. a book carousel on both Instagrams)
-  const brandOrder: Brand[] = piece.brand === 'depthme' ? ['depthme', 'dan'] : ['dan', 'depthme'];
+  const brandOrder: Brand[] = [piece.brand, ...(['dan', 'depthme', 'james'] as Brand[]).filter((b) => b !== piece.brand)];
   const needTitle = platforms.includes('youtube');
   const titleOk = !needTitle || (title.trim().length >= 2 && title.trim().length <= 100);
   const ok = platforms.length > 0 && titleOk;

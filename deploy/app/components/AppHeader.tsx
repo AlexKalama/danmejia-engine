@@ -46,6 +46,7 @@ export function AccountSheet({ current, onPick, onClose }: { current: BrandFilte
     { id: 'all', name: 'All accounts', sub: 'Everything from both brands' },
     { id: 'dan', name: BRANDS.dan.name, sub: `${BRANDS.dan.handle} · YouTube, Instagram, TikTok` },
     { id: 'depthme', name: BRANDS.depthme.name, sub: `${BRANDS.depthme.handle} · the app and the book` },
+    { id: 'james', name: BRANDS.james.name, sub: `${BRANDS.james.handle} · camera + screen` },
   ];
   return (
     <Sheet title="Accounts" onClose={onClose}>

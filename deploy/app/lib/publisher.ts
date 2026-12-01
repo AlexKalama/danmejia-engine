@@ -1,3 +1,4 @@
+import { brandName } from './brands';
 import { q } from './db';
 import { isSlideKey } from './security';
 import { fetchToFile, mediaUrl, storageMode } from './storage';
@@ -43,7 +44,7 @@ type JobRow = {
   result: { media?: { video?: Media; thumb?: Media; slides?: Media[] }; create_calls?: string[]; error?: string } | null;
 };
 type PieceRow = {
-  id: string; brand: Brand; slot: number | null; meta: { description?: string } | null; format: '9x16' | '16x9' | '4x5'; slides: Slides | null; title: string | null; hook: string | null; caption: string | null;
+  id: string; brand: Brand; slot: number | null; meta: { description?: string; tags?: string } | null; format: '9x16' | '16x9' | '4x5'; slides: Slides | null; title: string | null; hook: string | null; caption: string | null;
   hashtags: string[] | null; platforms: string[]; video_key: string | null; thumb_key: string | null; status: string;
 };
 
@@ -122,7 +123,7 @@ export function buildPosts(
           title: clip((piece.title || piece.hook || 'Untitled').trim(), 100),
           type: job.payload.youtube?.type || 'public',
           selfDeclaredMadeForKids: 'no',
-          tags: tags.slice(0, 30).map((t) => ({ value: t, label: t })),
+          tags: (piece.meta?.tags ? piece.meta.tags.split(/\s*,\s*/).filter(Boolean) : tags).slice(0, 30).map((t) => ({ value: t, label: t })),
           ...(media.thumb ? { thumbnail: media.thumb } : {}),
         },
       });
@@ -245,7 +246,7 @@ async function publishOne(): Promise<boolean> {
       keys.map((k) => { const c = parseChannelKey(k); return c ? { key: k, ...c, integ: map[c.brand][c.platform] } : null; }).filter(Boolean) as (Omit<Target, 'integ'> & { integ?: Target['integ'] })[];
     let found = resolve(channelsByBrand(await cachedIntegrations()));
     if (found.some((x) => !x.integ)) found = resolve(channelsByBrand(await cachedIntegrations(0))); // just connected?
-    const missing = found.filter((x) => !x.integ).map((x) => `${x.brand === 'depthme' ? 'DepthMe' : 'Dan'} ${x.platform}`);
+    const missing = found.filter((x) => !x.integ).map((x) => `${brandName(x.brand)} ${x.platform}`);
     if (missing.length && missing.length === found.length) throw new PostizError(`No ${missing.join(', ')} channel connected in Postiz`, 0);
     if (missing.length) {
       log(`job ${job.id}: skipping ${missing.join(', ')} (not connected in Postiz)`);

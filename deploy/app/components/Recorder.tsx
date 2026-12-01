@@ -213,7 +213,7 @@ export function Recorder({ from }: { from?: 'library' }) {
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Morning talk about attention" disabled={stage === 'uploading'} />
             <label className="lbl">For which account</label>
             <div className="brand-pick">
-              {(['dan', 'depthme'] as Brand[]).map((b) => (
+              {(['dan', 'depthme', 'james'] as Brand[]).map((b) => (
                 <button key={b} className={`brand-opt ${brand === b ? 'on' : ''}`} onClick={() => setBrand(b)} disabled={stage === 'uploading'}>
                   <BrandAvatar brand={b} size={30} />
                   <span><b>{BRANDS[b].name}</b><i>{BRANDS[b].handle}</i></span>
