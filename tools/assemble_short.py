@@ -6,6 +6,7 @@ voice, captions already burned in final-v4.mp4) -> SHORTS OUTRO FOOTAGE as-is. B
 fades out over 2 s.
 """
 import subprocess, sys, json
+sys.exit("tools/assemble_short.py is retired: it adds a montage, a welcome clip and the retired SHORTS OUTRO FOOTAGE.mov. Use the dan-shorts-chop builders (sb.py, tools/cinematic/shorts_render.py, tb.py), which end on edits/book-doc/gfx/out/v_outro_a.mp4.")
 from pathlib import Path
 import sys as _sys, os as _os; _sys.path.append(_os.path.dirname(_os.path.abspath(__file__))); from venc import x264  # DAN_VENC encoder switch (tools/venc.py); unset = libx264, args unchanged
 ROOT = Path(__file__).resolve().parents[1]

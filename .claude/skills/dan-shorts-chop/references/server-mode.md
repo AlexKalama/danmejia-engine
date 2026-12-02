@@ -28,7 +28,7 @@ RETURNING id;
 - `format`: `9x16` for Shorts, `16x9` for long-form (meditation, book doc). `recipe`: the skill name.
 - `title`: the on-feed title ("Everything Has a Checkout Date"). `hook`: the first line on screen / spoken hook.
 - `caption`: the post text in Dan's voice, as in the delivered caption files: title line, one or two plain sentences on what the viewer gets, a pointer to more ("Full conversation on YouTube: Dan Free Mind." / "More videos about meditation and the mind on @danfreemind"), then hashtags. `hashtags`: 4-6 lower-case tags without `#` in the array (`{meditation,buddhism,mindfulness,...}`).
-- `duration_s`: the planned total (Shorts include the 3.73 s outro). `platforms`: long-form `'{youtube}'`.
+- `duration_s`: the planned total (Shorts include the 4.0 s `v_outro_a` outro). `platforms`: long-form `'{youtube}'`.
 - Status flow after this (other lanes move it): `planned → rendering → ready / qa_failed (retry max 2)`; `ready → approved → scheduled → posted`, `rejected`, `fix_requested → planned`. On `fix_requested` read `fix_note`, change only what it asks, write a new bundle for the same `piece_id`.
 
 ## 4. One render bundle per piece (`deploy/CONTRACTS.md` "Render bundle")

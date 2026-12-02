@@ -7,7 +7,7 @@ This collects every style rule Dan has set from October to November 2026. Each r
 | Format | Order |
 |---|---|
 | **Long-form** (360 vlog, interview, monk talk), 16:9 | hook montage, about 10-13 s → welcome clip from DAN ESSENTIALS, muted, music only → title → body → THANKS FOR WATCHING 2, appended as is with a 0.3 s white flash in |
-| **Shorts**, 9:16 | body + SHORTS OUTRO FOOTAGE. No montage, no welcome clip. 60-90 s **including** the about 3.7 s outro, so it can be promoted on Instagram. One complete thought, a strong hook, and curiosity toward @danfreemind |
+| **Shorts**, 9:16 | body + the Shorts outro `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, silent, plus its three soft SFX hits: whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s); SHORTS OUTRO FOOTAGE.mov is retired. No montage, no welcome clip. 60-90 s **including** the 4.0 s outro, so it can be promoted on Instagram. One complete thought, a strong hook, and curiosity toward @danfreemind |
 | **Guided meditation** | its own recipe (memory `guided-meditation-format`): huge one-word negative Metropolis captions, about 70 % B-roll, pauses kept |
 
 - **Music is never absent.** Long-form uses song 1 for the montage and welcome clip, then song 2 (or location beds) from the first body frame to the end, fading over the end screen in about 2 s. Shorts use one track from frame 0, easing out over the outro.

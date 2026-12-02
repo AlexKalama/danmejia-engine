@@ -19,3 +19,5 @@ Montage rules (Dan, 2026-10-29): snippets need not follow video order; open with
 CORRECTION (2026-11-01): Shorts get NO montage and NO welcome clip (body + Shorts outro only). The hook montage + welcome clip are long-form only, always 16:9. Montage/dynamic text must have very tight tracking (about -1 to -2 character spacing, glyphs nearly touching) and more engaging animation than a plain pop-in; match references.
 
 MUSIC CONTINUITY (Dan, 2026-11-01): music never drops out. Shorts: one track from frame 0 through the Shorts outro, easing down (fading out softly) as the outro footage plays. Long-form: song 1 = montage + welcome clip; song 2 starts when the body starts and plays to the end, softly fading out over THANKS FOR WATCHING 2. At no point is the video without music.
+
+**SUPERSEDED (2026-11-27, confirmed by Dan 2026-12-02):** the Shorts outro is now `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, silent, plus its three soft SFX hits: whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s). Never append SHORTS OUTRO FOOTAGE.mov. Shorts length math uses 4.0 s (aim 62-85 s of content + 4.0 s).

@@ -13,7 +13,7 @@ FF = "/Users/aktorking/.local/bin/ffmpeg"; FP = FF.replace("ffmpeg", "ffprobe");
 # text and graphics centre on the safe column (x 64-888, centre 476), graphics stay above y 1248.
 SAFE_X0, SAFE_X1, SAFE_TOP, SAFE_GFX_BOTTOM = 64, 888, 288, 1248; CX = (SAFE_X0 + SAFE_X1) // 2
 FONTS = "/Users/aktorking/Downloads/danmejia-engine/library/fonts"; MUS = "/Users/aktorking/Documents/DAN FREE MIND HUB/DAN SOUNDTRAX/"
-OUTRO = "/Users/aktorking/Documents/DAN FREE MIND HUB/DAN ESSENTIALS/SHORTS OUTRO FOOTAGE.mov"
+OUTRO = "/Users/aktorking/Downloads/danmejia-engine/edits/book-doc/gfx/out/v_outro_a.mp4"   # Dan 2026-11-27/12-02: the black/yellow house-style Shorts outro (4.0 s, silent); the old SHORTS OUTRO FOOTAGE.mov is retired
 N = sys.argv[1]; ST = sys.argv[2].split(","); ALL = "all" in ST; D = SHORTS[N]; O = f"shorts/s{N}/"; os.makedirs(O, exist_ok=True)
 def want(s): return ALL or s in ST
 LF = json.load(open("full/edl.json"))["segs"]
@@ -57,7 +57,7 @@ if want("edl"):
                              gaps=[round(w[0], 3) for w0, w in zip(rawwords(c), rawwords(c)[1:]) if a1 < w[0] < b1 and w[0] - w0[1] > .12]))
             T += n / FPS
     json.dump(dict(segs=segs, dur=T), open(O + "edl.json", "w"), indent=1)
-    print("edl", len(segs), "segments", round(T, 2), "s  + outro 3.73 =", round(T + 3.733, 2))
+    print("edl", len(segs), "segments", round(T, 2), "s  + outro 4.0 =", round(T + 4.0, 2))
     for s in segs: print(f"  {s['t0']:6.2f} {s['clip']} {s['a']:7.2f}-{s['b']:7.2f} {s['text'][:110]}")
 E = json.load(open(O + "edl.json")); SEGS = E["segs"]; DUR = E["dur"]; NB = sum(s["n"] for s in SEGS)
 import full_plan as F
@@ -665,7 +665,8 @@ def lufs_norm(y, I, tag):
     wr(O + f"_{tag}_i.wav", y); subprocess.run([FF, "-v", "error", "-y", "-i", O + f"_{tag}_i.wav", "-af", f"loudnorm=I={I}:TP=-6:LRA=11:linear=true", "-ar", str(SR), O + f"_{tag}_o.wav"], check=True)
     o = rd(O + f"_{tag}_o.wav"); os.remove(O + f"_{tag}_i.wav"); os.remove(O + f"_{tag}_o.wav")
     return o[:len(y)] if len(o) >= len(y) else np.pad(o, ((0, len(y) - len(o)), (0, 0)))
-OUTD = 3.733
+OUTD = 4.0
+OUTRO_HITS = [(0.05, "whoosh 4 Low", -6.0), (1.75, "HUD Screen - 01", -6.0), (2.55, "Flare two", -8.0)]   # v_outro.py OUTRO_SFX["a"] (the outro is silent)
 if want("mix"):
     sys.path.insert(0, "/Users/aktorking/Downloads/danmejia-engine/tools/cinematic"); import sfx_tame
     TOT = NB / FPS + OUTD; NS = int(round(TOT * SR)); M = np.zeros((NS, 2), np.float32)
@@ -679,7 +680,6 @@ if want("mix"):
     env = np.ones(NS); k = int(.35 * SR); env[:k] = np.linspace(0, 1, k) ** 2
     o0 = int(round(NB / FPS * SR)); env[o0:] = np.cos(np.linspace(0, np.pi / 2, NS - o0)) ** 2 * .9 + .1 * np.linspace(1, 0, NS - o0)   # eases out over the outro
     put(mu * env[:, None], 0.0)
-    ou = rd(OUTRO, 2); put(ou, NB / FPS, .9)
     # SFX: varied, dark, tamed; never the same twice in a row; one per visual event
     shots = json.load(open(O + "shots.json")); ev = []
     pal_cut = ["Whoosh low slow", "5_Classical_Whoosh", "whoosh 4 Low", "Reverse riser 01", "swoosh-riser"]
@@ -709,7 +709,7 @@ if want("mix"):
         for q_, m in enumerate(json.load(open(O + "brands/manifest.json"))):
             nm_ = ["Select - 02", "Select - 01", "Select - 03"][q_ % 3]
             if nm_ in CAT_: PATHS.setdefault(nm_, CAT_[nm_]); ev.append((m["t"] + .06, nm_, -7.0))
-    ev = sorted(ev)[:16]
+    ev = sorted(ev)[:16] + [(NB / FPS + t_, n_, g_) for t_, n_, g_ in OUTRO_HITS]
     for t, name, gdb in ev:
         y = sfx_tame.tame(rd(sfx(name), 2), SR) if True else None
         pk = int(np.argmax(np.abs(y).sum(1))) / SR if "Riser" in name or "riser" in name else 0.0

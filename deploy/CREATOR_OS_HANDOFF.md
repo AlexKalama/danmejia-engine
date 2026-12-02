@@ -100,3 +100,15 @@ Pull these from danmejia-engine `main` as well:
 - **`library/lessons/`:** refreshed from the latest corrections.
 - **RunPod volume:** `deploy/runpod/stage_assets.sh` now also stages the house-style graphics kit `edits/book-doc/gfx/` (compositions plus the rendered `v_outro_*` Shorts outros and CTAs). It goes up with `deploy/runpod/upload_library.sh` under `assets/edits/book-doc/gfx/`.
 - **VPS:** run `deploy/vps/sync_engine.sh` after merging, so the server's skills, lessons and memory match.
+
+## 8. Shorts outro switch (2026-12-02): action needed on the server
+Dan still received Shorts with the old outro. Cause: the Shorts builders hardcoded `DAN ESSENTIALS/SHORTS OUTRO FOOTAGE.mov`. Fixed in this repo:
+- `.claude/skills/dan-shorts-chop/scripts/shanghai/sb.py`, `tools/cinematic/shorts_render.py` + `shorts_sound.py`, `.claude/skills/dan-guided-meditation/scripts/shorts_build.py` now end on `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, silent) and mix its three soft hits (whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s).
+- `tools/assemble_short.py` now refuses to run.
+
+On Creator OS:
+1. Pull/merge this repo, then re-run `VPS=root@<ip> deploy/vps/sync_engine.sh` (or your own sync) so the VPS has the new scripts.
+2. `v_outro_a.mp4` is already on the RunPod volume at `/assets/edits/book-doc/gfx/out/v_outro_a.mp4`; bundles map `edits/book-doc/...` there.
+3. Rebuild any worker image or bundle template that copied the old scripts.
+4. Search your own creator-os code: `grep -rn "SHORTS OUTRO FOOTAGE" .` must return nothing outside test baselines. Replace any hit with the path above and the three hits.
+5. QA: the last 120 frames of every Short must be `v_outro_a`.

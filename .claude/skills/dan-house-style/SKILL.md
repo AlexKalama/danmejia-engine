@@ -66,7 +66,8 @@ Approved finals per format are listed in `library/REFERENCES.md`. Compare agains
 
 **Shorts outro**
 - `edits/book-doc/gfx/out/v_outro_a.mp4`, 4.0 s (120 frames): "Watch the full episode on YouTube".
-- The old 3.733 s footage outro is retired.
+- Silent: its three soft hits are mixed in (whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s).
+- The old 3.733 s `SHORTS OUTRO FOOTAGE.mov` is retired. Every Shorts builder in this repo was switched to `v_outro_a` on 2026-12-02; a server that still shows the old outro is running old code or its own copy (pull, re-sync).
 
 **Framing**
 - **360 vlogs:**

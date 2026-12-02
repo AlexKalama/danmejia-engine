@@ -1,7 +1,7 @@
 """Come to Awareness -> 5 vertical Shorts (1080x1920, 30 fps), built from the FINISHED long-form timeline (words_v5.json = final body time).
 Same look as the long-form: huge Metropolis Extra Bold one-word 'negative' captions, yellow Bodoni cards for the blessing, B-roll heavy, Dan on camera where the long-form has him.
 Long pauses are tightened (the long-form keeps them) so each Short flows.  Picture: B-roll re-cropped to 9:16 (subject_x), Dan cropped 9:16 straight from the 4K raw.
-Total (content + 3.7 s Shorts outro) stays under 90 s.  Usage: python shorts_build.py s1 [s2 ...]"""
+Total (content + the 4.0 s Shorts outro v_outro_a) stays under 90 s.  Usage: python shorts_build.py s1 [s2 ...]"""
 import json, re, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -199,17 +199,20 @@ def build(key):
     extra = [] if cta_t0 is None else ["-itsoffset", f"{cta_t0:.3f}", "-i", "cta_vertical.mov"]
     sh(FF, "-v", "error", "-y", "-i", f"shorts/{key}_plain.mp4", "-f", "lavfi", "-i", f"color=c=black:s=1080x1920:r=30:d={T:.3f}", *extra, "-filter_complex_threads", 1, "-filter_complex", fc, "-map", "[v]",
        "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", f"shorts/{key}_cap.mp4")
-    # outro (as-is) + audio
-    sh(FF, "-v", "error", "-y", "-i", ESS / "SHORTS OUTRO FOOTAGE.mov", "-vf", "fps=30,scale=1080:1920,format=yuv420p", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-c:a", "aac", "-ar", "48000", "-ac", "2", "shorts/outro.mp4")
-    sh(FF, "-v", "error", "-y", "-i", "shorts/outro.mp4", "-an", "-c:v", "copy", "shorts/outro_v.mp4")
-    OD = float(subprocess.run([str(Path.home() / ".local/bin/ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "shorts/outro.mp4"], capture_output=True, text=True).stdout)
+    # outro: the house-style 4.0 s v_outro_a (Dan 2026-12-02; SHORTS OUTRO FOOTAGE.mov is retired). It is silent, so its three soft hits are mixed below.
+    OUTRO = "/Users/aktorking/Downloads/danmejia-engine/edits/book-doc/gfx/out/v_outro_a.mp4"
+    sh(FF, "-v", "error", "-y", "-i", OUTRO, "-vf", "fps=30,scale=1080:1920,format=yuv420p", "-an", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "shorts/outro_v.mp4")
+    OD = float(subprocess.run([str(Path.home() / ".local/bin/ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "shorts/outro_v.mp4"], capture_output=True, text=True).stdout)
     TOT = T + OD; assert TOT < 90, TOT
     vr = voice(key, runs)
     sh(FF, "-v", "error", "-y", "-i", vr, "-af", "acompressor=threshold=-27dB:ratio=2.5:attack=10:release=250:makeup=3,volume=10dB,alimiter=limit=0.89:attack=5:release=80:level=disabled,loudnorm=I=-15.5:TP=-1.5:LRA=14", "-ar", 48000, "-ac", 2, f"shorts/{key}_voice.wav")
     mn, ms = sp["music"]
     sh(FF, "-v", "error", "-y", "-ss", ms, "-i", SND / f"{mn}.mp3", "-t", TOT + 1, "-af", f"loudnorm=I=-27:TP=-3:LRA=7,afade=t=in:st=0:d=0.8,afade=t=out:st={TOT-3.2:.2f}:d=3.2", "-ar", 48000, "-ac", 2, f"shorts/{key}_music.wav")
-    sh(FF, "-v", "error", "-y", "-i", "shorts/outro.mp4", "-vn", "-af", f"volume=0.8,adelay={int(T*1000)}|{int(T*1000)}", "-ar", 48000, "-ac", 2, f"shorts/{key}_outro_a.wav")
-    mix_in = [f"shorts/{key}_voice.wav", f"shorts/{key}_music.wav", f"shorts/{key}_outro_a.wav"]
+    SFXP = json.load(open("/Users/aktorking/Downloads/danmejia-engine/tools/cinematic/sfx_paths.json")); sfx_ = lambda n: next(v for k, v in SFXP.items() if k.startswith(n))
+    mix_in = [f"shorts/{key}_voice.wav", f"shorts/{key}_music.wav"]
+    for j, (dt, nm, vol) in enumerate(((.05, "whoosh 4 Low", .30), (1.75, "HUD Screen - 01", .28), (2.55, "Flare two", .22))):   # v_outro.py OUTRO_SFX["a"], soft
+        at = int((T + dt) * 1000); p_ = f"shorts/{key}_outro_h{j}.wav"
+        sh(FF, "-v", "error", "-y", "-t", 2.5, "-i", sfx_(nm), "-af", f"volume={vol},afade=t=out:st=1.9:d=0.6,adelay={at}|{at}", "-ar", 48000, "-ac", 2, p_); mix_in.append(p_)
     if cta_t0 is not None:                                   # same UI sounds as the long-form CTA
         UI = "/Users/aktorking/Documents/DAN FREE MIND HUB/DAN SFX/1000+UR.FASTEDITOR SFX/450 cinematic sound effects/"
         PKW = sorted((Path("/Users/aktorking/Downloads/danmejia-engine/library/sfx_dan/picks") / "whoosh").glob("whoosh_3*"))[0]

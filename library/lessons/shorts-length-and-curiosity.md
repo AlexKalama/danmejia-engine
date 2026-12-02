@@ -19,3 +19,5 @@ Formats: Shorts = body + Shorts outro, no montage. Long-form (monk or civilian) 
 **Endings (Dan, 2026-11-18, Shanghai Shorts):**
 - Every Short must end naturally and feel complete. Never leave the viewer in the middle of the story or on a weird note. A suspenseful close is fine if it makes sense, but never hanging.
 - Re-order the pieces so the last line is a takeaway or a closing thought. Example: S5 ends "So yeah, you just need Alipay… DiDi or Uber is so easy and it's cheap", not on the premium-cars aside.
+
+**SUPERSEDED (2026-11-27, confirmed by Dan 2026-12-02):** the Shorts outro is now `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, silent, plus its three soft SFX hits: whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s). Never append SHORTS OUTRO FOOTAGE.mov. Shorts length math uses 4.0 s (aim 62-85 s of content + 4.0 s).

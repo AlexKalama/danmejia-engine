@@ -41,6 +41,8 @@ def build(sid, P_, T, TOT, D, track):
         if s["view"] in ("two", "broll"): low(s["f0"] / 30)
     if P_["cta"]: hit(P("HUD Screen - 02"), P_["cta"] + .05, -37, .02, .9)
     low(T - .1)                                                                       # into the Shorts outro
+    for dt, nm, tg in ((.05, "whoosh 4 Low", -36), (1.75, "HUD Screen - 01", -37), (2.55, "Flare two", -38)):   # the 4.0 s v_outro_a is silent: its own soft hits (v_outro.py OUTRO_SFX["a"], Dan 2026-12-02)
+        hit(P(nm), T + dt, tg, .05 if dt < 1 else .02, .9)
     y = SL.voice(sid)
     import wave
     def wav(path, x):

@@ -26,7 +26,7 @@ The files inside `DAN ESSENTIALS/`:
   - `INTRO MONK COOL WALK OUT.mp4`
 - **End screens:**
   - `THANKS FOR WATCHING 2.mp4` closes long-form.
-  - `SHORTS OUTRO FOOTAGE.mov` closes Shorts.
+  - Shorts close on `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, silent, plus its three soft SFX hits: whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s). `SHORTS OUTRO FOOTAGE.mov` is retired: never use it.
   - `DAN FREE MIND BLK END SUBSCRIBE.mp4`
 
 The songs in `DAN SOUNDTRAX/` that Shanghai used:

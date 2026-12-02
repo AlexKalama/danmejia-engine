@@ -57,4 +57,4 @@ def voice(sid):
     return y[:int(n / FPS * SR)]
 if __name__ == "__main__":
     for k in SLATE:
-        s, n = plan(k); ph = phrases(k); print(k, SLATE[k]["name"], "body", round(n / FPS, 1), "s, total with outro", round(n / FPS + 3.73, 1), "chunks", len(chunks(s)), "phrases", len(ph), "first:", ph[0]["plain"], "| last:", ph[-1]["plain"])
+        s, n = plan(k); ph = phrases(k); print(k, SLATE[k]["name"], "body", round(n / FPS, 1), "s, total with outro", round(n / FPS + 4.0, 1), "chunks", len(chunks(s)), "phrases", len(ph), "first:", ph[0]["plain"], "| last:", ph[-1]["plain"])

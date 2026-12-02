@@ -70,6 +70,8 @@ Run `gfx` before `shots` on a first build: `shots` reads `mg/manifest.json` to k
 - **Sound:** cleaned voice, one DAN SOUNDTRAX track from frame 0 through the outro (~7.5 dB under the voice, easing out over the outro), 8-10 varied, soft, tamed SFX, each well-timed on a deliberate moment (Dan 2026-12-02), never the same twice in a row, no per-caption pops. Final -15 LUFS, TP -1.5.
 - **Encode:** `-crf 18 -profile:v high -level:v 4.2 -maxrate 10M -bufsize 6M -g 60` (current V3 builds, `edits/expand-mind/build.py`; 14M/28M is retired; higher levels stall laptop players).
 
+**Shorts outro (hard rule, Dan 2026-12-02):** every Short ends on `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, 120 frames, silent) with its three soft hits mixed in (whoosh 4 Low at +0.05 s, HUD Screen - 01 at +1.75 s, Flare two at +2.55 s; `v_outro.py` OUTRO_SFX["a"]). Never `DAN ESSENTIALS/SHORTS OUTRO FOOTAGE.mov` (retired). The builders `sb.py`, `tools/cinematic/shorts_render.py` + `shorts_sound.py`, `tb.py`, `expand-mind/build.py` and the meditation `shorts_build.py` all use it; QA: the last 120 frames of every final must match `v_outro_a`.
+
 ## 5. QA gate (all of `references/qa.md`, before anything is delivered)
 
 - Length 60-90 s including the outro; frames = plan; shot files 30 fps with exactly their planned frames; no shot under 12 frames.

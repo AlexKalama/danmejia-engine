@@ -186,7 +186,7 @@ mid-video. One control reaches "Number one is…" only at 94% of the runtime. Wi
 
 **Structure**
 - Long-form (always 16:9): hook montage (10-13 s, 3 or 2 very short snippets of the strongest, most engaging lines, any order, never the payoff, text over footage) -> welcome clip from DAN ESSENTIALS (INTRO DAN MEDITATE, OUTSIDE WALK INTRO, INTRO MEDITATION TABLE, ...) -> body -> THANKS FOR WATCHING 2.mp4 as-is.
-- Shorts: NO montage and NO welcome clip. Body -> SHORTS OUTRO FOOTAGE.mov as-is.
+- Shorts: NO montage and NO welcome clip. Body -> the house-style outro `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, silent, plus its three soft SFX hits: whoosh 4 Low +0.05 s, HUD Screen - 01 +1.75 s, Flare two +2.55 s). SHORTS OUTRO FOOTAGE.mov is retired (superseded 2026-11-27, Dan confirmed 2026-12-02).
 - Montage cuts: fast, white-flash transitions (seen in Einstein Kite reference), dynamic text synced to the words.
 
 **Music (never silent)**

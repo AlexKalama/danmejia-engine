@@ -4,7 +4,7 @@ The last approved build (2026-11-19, delivered to `out/2026-11-19/pending/SHANGH
 
 ## 0. Prerequisites
 - The approved long-form project `edits/shanghai-wisdom/work/` (made by `dan-masterpiece-edit`): `full/edl.json`, `full/words_body.json`, `tx2/05.json`, `clean2/05.wav`, `track_all.json`, `export_offsets.json`, the FlowState export, `../broll/manifest.json`, `mg2_build.py` (beats `days`, `checkout`), `full_assemble.py` (`GRADE`, `FILM`).
-- Assets: `library/fonts/` (YUHelveticaBold, BodoniHBoldItalic, Bodoni72BookItalic, Archivo), `DAN FREE MIND HUB/DAN SOUNDTRAX/CHERUBIM.mp3`, `DAN ESSENTIALS/SHORTS OUTRO FOOTAGE.mov`, `tools/cinematic/sfx_paths.json` + `sfx_tame.py` + `matte_tools.py`, `edits/lumpi-river/mg/tex/ink.png`, the BiRefNet model under `edits/lumpi-river/models/`.
+- Assets: `library/fonts/` (YUHelveticaBold, BodoniHBoldItalic, Bodoni72BookItalic, Archivo), `DAN FREE MIND HUB/DAN SOUNDTRAX/CHERUBIM.mp3`, `edits/book-doc/gfx/out/v_outro_a.mp4` (the Shorts outro; the old SHORTS OUTRO FOOTAGE.mov is retired), `tools/cinematic/sfx_paths.json` + `sfx_tame.py` + `matte_tools.py`, `edits/lumpi-river/mg/tex/ink.png`, the BiRefNet model under `edits/lumpi-river/models/`.
 - The builder in `work/shorts/` (`sb.py`, `sdefs.py`, `run_s.sh`, `chain.sh`, `qa.sh`, `qa2.py`, `txcheck.py`, `stills.py`). For a new project copy them from `.claude/skills/dan-shorts-chop/scripts/shanghai/`.
 - `P=~/.ai-video-editor/venv/bin/python`, `cd edits/shanghai-wisdom/work`.
 
@@ -18,7 +18,7 @@ The last approved build (2026-11-19, delivered to `out/2026-11-19/pending/SHANGH
 ```bash
 $P shorts/sb.py 1 edl,voice
 ```
-Expect `edl 7 segments 76.7 s + outro 3.73 = 80.43` (the 0.85 s squeeze splits pieces at long silences) and `voice 76.7 s`. Read every printed segment's text against the long-form: the story runs "I know I have 30 days" → "same approach as when I'm traveling into life" → "same with the relationship, the relationship you have right now" (a rhetorical repeat he meant: keep) → "everything has a checkout date" → "just live in the present moment".
+Expect `edl 7 segments 76.7 s + outro 4.0 = 80.7` (the 0.85 s squeeze splits pieces at long silences) and `voice 76.7 s`. Read every printed segment's text against the long-form: the story runs "I know I have 30 days" → "same approach as when I'm traveling into life" → "same with the relationship, the relationship you have right now" (a rhetorical repeat he meant: keep) → "everything has a checkout date" → "just live in the present moment".
 Then run the join audit (`qa.md` §2) on all 6 joins before going on.
 
 ## 3. Graphics

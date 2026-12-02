@@ -175,14 +175,14 @@ def write_ass():
     for p in SL.phrases(sid): L.append(f"Dialogue: 0,{tc(p['a'])},{tc(p['b'])},S,,0,0,0,,{{\\an8\\pos(540,1478)\\blur1.2\\alpha&HFF&\\t(0,90,\\blur0\\alpha&H00&)\\fad(0,80)}}{wrap(clean_cap(p['t']))}")
     open(D / "subs.ass", "w", encoding="utf8").write(head_ + "\n".join(L) + "\n")
 def stage_final():
-    write_ass(); T = N / FPS; OD = 3.733; TOT = T + OD
+    write_ass(); T = N / FPS; OD = 4.0; TOT = T + OD   # Shorts outro v_outro_a is 4.0 s (Dan 2026-12-02)
     lst = D / "list.txt"; lst.write_text("".join(f"file '{os.path.abspath(piece(i))}'\n" for i in range(len(SH))))
     subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(D / "body.mp4")], check=True)
     # sound
     from shorts_sound import build
     build(sid, P_, T, TOT, D, MUSIC[sid])
     FD = "mg/fonts"; FILM = "noise=alls=5:allf=t,vignette=PI/7"
-    out = D / "final.mp4"; hook = f"mg/v{sid}h2.mov"; sub_mov = f"mg/v{sid}sub.mov"; sub_t, _ = sub_window(); OUTRO = f"{ESS}/SHORTS OUTRO FOOTAGE.mov"
+    out = D / "final.mp4"; hook = f"mg/v{sid}h2.mov"; sub_mov = f"mg/v{sid}sub.mov"; sub_t, _ = sub_window(); OUTRO = "/Users/aktorking/Downloads/danmejia-engine/edits/book-doc/gfx/out/v_outro_a.mp4"
     fc = f"[4:v]setpts=PTS-STARTPTS+{sub_t:.3f}/TB[su];[0:v][1:v]overlay=0:0:format=auto:eof_action=pass[h];[h][su]overlay=0:0:format=auto:eof_action=pass,{FILM},ass={D}/subs.ass:fontsdir={FD},fps=30,format=yuv420p,setsar=1,trim=end_frame={N},setpts=PTS-STARTPTS[b];[2:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[o];[b][o]concat=n=2:v=1:a=0[v]"
     subprocess.run([FF, "-v", "error", "-y", "-i", str(D / "body.mp4"), "-i", hook, "-i", OUTRO, "-i", str(D / "mix.wav"), "-i", sub_mov, "-filter_complex", fc, "-map", "[v]", "-map", "3:a", *x264("-c:v", "libx264", "-crf", "17", "-preset", "medium", short_final=True), "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(out)], check=True)
     print(sid, "final ok", flush=True)
