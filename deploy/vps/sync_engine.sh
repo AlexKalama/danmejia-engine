@@ -96,6 +96,14 @@ P /james/
 RULES
 
 echo "engine  $ENGINE -> $VPS:$REMOTE_ENGINE"
+# Creator OS keeps the engine as its own git checkout (/opt/creator-os/engine, repo creator-os).
+# rsync --delete-excluded would wipe its .git, docs and modules: update it with a patch instead
+# (git diff <last merged>..<new> | git apply on the server, see deploy/CREATOR_OS_HANDOFF.md §9).
+# shellcheck disable=SC2086
+if ssh $SSH_OPTS "$VPS" "test -d '$REMOTE_ENGINE/.git'"; then
+  echo "REFUSING: $REMOTE_ENGINE is a git checkout (Creator OS). Use the patch route in CREATOR_OS_HANDOFF.md §9." >&2
+  exit 2
+fi
 # shellcheck disable=SC2086
 ssh $SSH_OPTS "$VPS" "mkdir -p '$REMOTE_ENGINE' '$REMOTE_MEMORY'"
 # shellcheck disable=SC2086

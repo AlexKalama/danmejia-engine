@@ -112,3 +112,11 @@ On Creator OS:
 3. Rebuild any worker image or bundle template that copied the old scripts.
 4. Search your own creator-os code: `grep -rn "SHORTS OUTRO FOOTAGE" .` must return nothing outside test baselines. Replace any hit with the path above and the three hits.
 5. QA: the last 120 frames of every Short must be `v_outro_a`.
+
+## 9. How the VPS engine is updated (done 2026-12-02 for d1efd6e)
+The VPS is `hermes` (`~/.ssh/config`). Creator OS mounts `/opt/creator-os/engine` (a git checkout of creator-os, branch main) at `/engine`, `/opt/creator-os/claude-memory` as Claude's memory, `/opt/creator-os/assets` at `/assets`. Do NOT run `sync_engine.sh` against it (it now refuses). Instead:
+```
+ssh hermes 'cd /opt/creator-os/engine && sudo -u ubuntu git fetch -q https://github.com/AlexKalama/danmejia-engine.git main && git diff <LAST> FETCH_HEAD > /tmp/eng.patch && git apply --check --exclude=deploy/CREATOR_OS_HANDOFF.md /tmp/eng.patch && sudo -u ubuntu git apply --exclude=deploy/CREATOR_OS_HANDOFF.md /tmp/eng.patch'
+rsync -a --include='*.md' --exclude='*' ~/.claude/projects/-Users-aktorking-Downloads-danmejia-engine/memory/ hermes:/opt/creator-os/claude-memory/ && ssh hermes chown -R 1000:1000 /opt/creator-os/claude-memory
+```
+`<LAST>` = the last danmejia-engine commit applied (now **d1efd6e**). The 2026-12-02 update is applied to the working tree but NOT committed there: some `.git/objects` dirs are root-owned, so `git commit` as ubuntu fails; Creator OS should fix ownership (`chown -R ubuntu:ubuntu .git`) and commit it as "Merge danmejia-engine d1efd6e". `v_outro_a.mp4` was added at `/opt/creator-os/assets/edits/book-doc/gfx/out/`.
