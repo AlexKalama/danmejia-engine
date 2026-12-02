@@ -48,10 +48,10 @@ This collects every style rule Dan has set from October to November 2026. Each r
 
 | Footage | Rule |
 |---|---|
-| **360 vlog** | Dan always centred. **Level full-body** (stereographic, flat horizon, verticals upright) for 70-80 % of his time, WIDE 112° for variety, MEDIUM 98° rare, never CLOSE. Every splice changes size. Slow pushes on long takes. Smooth fast turns with a directional blur, never ghost copies. Opener centred from frame one. Hard cuts to real views ("rather a hard cut than long pans"). A look away from him is one held, composed shot, locked on its subject, with no cuts |
+| **360 vlog** | Dan always centred. **Level full-body** (stereographic, flat horizon, verticals upright) for 70-80 % of his time, WIDE 112° for variety, MEDIUM 98° rare, never CLOSE. In a conversation, no close singles (Dan, Temple r6: "feels low quality"); a zoom is the two-shot a little tighter (stereo hu 2.2), and no face is ever half out at the edge (run a face-at-edge scan). Dark interiors are lifted so they can be seen. Every splice changes size. Slow pushes on long takes. Smooth fast turns with a directional blur, never ghost copies. Opener centred from frame one. Hard cuts to real views ("rather a hard cut than long pans"). A look away from him is one held, composed shot, locked on its subject, with no cuts |
 | **Locked interview (long-form)** | Centred two-shot anchored to the bottom of the frame. Zoom ladder 1.08 / 1.12 / 1.25 / 1.35 / 1.5. Jump cuts on editorial splices. A slow push on about 1 shot in 10. Every zoom has a reason |
 | **Night/monk Shorts** | One fixed scale per camera. Holds of 3-6 s. Voice splices are same-framing jump cuts. No punch-ins or zoom ladder. Close camera: face width 0.38-0.41, face centre y 0.36. Wide camera: face width 0.22-0.26 |
-| **Interview Shorts** | Whoever talks fills the vertical frame. Full-screen reactions. The two-shot sometimes goes in the rounded black card (1037x998 at 21,403, radius 48) |
+| **Interview Shorts** | Only the person talking is on screen, the whole time they talk; never cut to the silent listener (Dan 2026-12-01). Reactions appear only inside the rounded square two-shot card (1036x998 at 22,412, radius 48, same size and place every time). Switch speakers only in a real pause or on an existing join |
 | **All** | The subject sits 45-55 % across. Never skewed or distorted, never cropped out, faces never covered by text or graphics |
 
 ## 4. Captions
@@ -67,7 +67,7 @@ This collects every style rule Dan has set from October to November 2026. Each r
   - Alternate with Bodoni 72 Book Italic, 124 px, soft shadow. No glitch entrances.
 - **Civilian Shorts, Dan's notes 2026-11-18:**
   - Never synthetic-bold the YU-Helvetica Bold cut (ASS Bold=0), and set tracking to -7 px at 85.
-  - Rotate premium in/out effects: sci-fi scan box with corner ticks, smooth blur-zoom in, a yellow frame drawing round the key words, typed Bodoni with a caret, a yellow marker sweep out, and a soft blur dissolve out. No glitch effects (Dan: not premium).
+  - ~~Rotate premium in/out effects: sci-fi scan box with corner ticks, blur-zoom, yellow frame, typed Bodoni with a caret, marker sweep, blur dissolve.~~ **Superseded 2026-11-28 (captions premium v5):** no scan boxes, corner ticks, marker sweeps or glitch on captions ("cartoony"); each word blurs in on its own spoken onset, the line breathes 2 %, key phrases settle from 112 %, the phrase blurs out. See `house-style.md` §Text.
   - Implementation: `shorts/sb.py` in the Shanghai work folder.
 - **Civilian Shorts, re-measured 2026-11-18 (supersedes the sizes above):**
   - YU-Helvetica 106 px, ScaleX 92, spacing -14, word gaps 62 %, Bold off.
@@ -144,8 +144,8 @@ This collects every style rule Dan has set from October to November 2026. Each r
   - Align each effect's loudest moment to its visual hit.
 - **Loudness:**
   - Long-form about -15.8 to -18 LUFS, true peak ≤ -1 dBTP.
-  - Shorts about -16.
-  - Encode with H.264 high@4.2 and maxrate 14M, or players stall.
+  - Shorts -15 LUFS, true peak ≤ -1.5 dBTP (current V3 builds).
+  - Shorts encode: H.264 high@4.2, maxrate 10M, bufsize 6M (14M is retired), or players stall.
 
 ## 8. The edit
 
@@ -166,3 +166,8 @@ This collects every style rule Dan has set from October to November 2026. Each r
 - "No video" or "I'm giving you information" means update the notes and memory only.
 - Run the QA before every delivery (`workflow-360.md` §13), then deliver to `out/<date>/pending/`. Nothing is posted.
 - Corrections become rules here, in memory and in the style bible the same day.
+
+## 2026-11-24 house rules (Dan, Temple of Truth)
+- **Subtitles:** Public Sans Italic, pure white #FFFFFF with yellow #FFE300 key words, every word. The cream #FFFBE6 / #FDF0CE versions are retired.
+- **Graphics:** the book-doc episode 1 black/yellow HyperFrames kit (edits/book-doc/gfx: fonts, palette, icon motion) is the house style for every video. Premium, 3D-feeling depth and light, never cartoonish.
+- **Health statements:** keep the speaker's words, add a small premium "Not medical advice" line in house style when a claim touches disease or treatment.

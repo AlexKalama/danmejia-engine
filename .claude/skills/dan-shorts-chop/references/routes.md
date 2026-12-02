@@ -20,7 +20,7 @@ Worked example: six Luang Pi River Shorts (`edits/lumpi-river/shorts/`, delivere
 2. `$P shorts_analyse.py s1` → `shorts/s1_analysis.json` (both heads, mouth motion = who speaks).
 3. `shorts_plan.py`: per-Short `TURNS` (who is full-screen when), `HOOK` question, `WORDS` (big print words), `EXTRA_CARDS` / `EXTRA_REACT` / `EXTRA_BROLL`. `$P shorts_plan.py s1` → `shorts/s1_shots.json`.
 4. `shorts_render.py`: `RAW`, `OUT_DIR`, `HOOK_PARTS`, `MUSIC` per Short. `zsh tools/cinematic/chain_shorts.sh s1 s2 ...` runs `mg base`, `words`, `final` for each (edit its `cd` line to the project).
-- Rules that came from this set: whoever talks fills the vertical frame, the listener gets full-screen reactions, the two-shot sits in the rounded black card now and then; the opening question stays 6-7 s in print style; big print word width 780 (95-130 px margin each side) and ~2.6 s on screen; subtitles 56 px; subscribe card on his chest when he says YouTube.
+- Rules that came from this set: whoever talks fills the vertical frame and only they are shown while they talk (2026-12-01: no cuts to the silent listener; reactions only inside the rounded square two-shot card); the opening question stays 6-7 s in print style; big print word width 780 (95-130 px margin each side) and ~2.6 s on screen; subtitles 56 px; subscribe card on his chest when he says YouTube.
 - Night monk interview framing (measured on 17 of Dan's Shorts, `spec.md` §3) overrides any "punch on every splice" habit. The night-shorts edit folder (`beats.py`, `vmg.py`, `repeat_check.py`) no longer exists; its rules live in `spec.md`.
 
 ## 3. Single-camera monk talk (robe), straight from a raw file → `tools/recut_short.sh` + `tools/finish_short.sh`
@@ -29,7 +29,7 @@ The original slate route (IMG_5277): vendor ai-editor cut, then `library/dan-tex
 1. Slate: `clips/<src>/slate.json` + `tools/build_slate.py` makes one `edits/<piece>/` per piece (`source.mp4` = the sentence ranges joined, 4K kept for the 9:16 crop, `words.raw.json`).
 2. Write `spans.json` (what stays), then `bash tools/recut_short.sh edits/<piece> 0.4` (reframe 9:16 → build → render → verify → captions → style → plan → face).
 3. `bash tools/finish_short.sh edits/<piece> "<hook phrase>" WORD1,WORD2` (dan-text tier plan, hook and 1-2 big caps words behind the head, overlay, -14 LUFS).
-- Then apply this skill's rules on top: 60-90 s with the Shorts outro appended, one music track through the outro, SFX planner, level 4.2 / 14M final encode. `tools/assemble_short.py` is marked OUTDATED (it adds a montage and welcome clip, which Shorts never get): don't use it.
+- Then apply this skill's rules on top: 60-90 s with the Shorts outro appended, one music track through the outro, SFX planner, level 4.2 / 10M final encode. `tools/assemble_short.py` is marked OUTDATED (it adds a montage and welcome clip, which Shorts never get): don't use it.
 
 ## 4. Flat civilian raw clip with no long-form project (Great Wall type)
 

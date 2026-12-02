@@ -83,7 +83,8 @@ if STAGE in ("matte", "all"):
         subprocess.run([FF, "-v", "error", "-y", "-i", "base1080.mp4", "-vf", f"select='between(n,{k0},{k1 - 1})',setpts=N/30/TB", "-frames:v", str(k1 - k0),
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-pix_fmt", "yuv420p", sub], check=True)
         na = int(subprocess.run([FF.replace("ffmpeg", "ffprobe"), "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", sub], capture_output=True, text=True).stdout)
-        al = MT.biref_alphas(sub, na, 0, step=3, tag=f"hook2_L{L}")
+        import hashlib; _h = hashlib.md5(open(sub, "rb").read()).hexdigest()[:10]   # the cache key is the line's own pixels, never just its number (a reframed line once reused stale cut-outs)
+        al = MT.biref_alphas(sub, na, 0, step=3, tag=f"hook4_L{L}_{_h}")
         al = list(al) + [al[-1]] * (k1 - k0 - na)          # select can drop the final frame: hold the last matte
         np.save(f"alpha_L{L}.npy", np.stack([(x * 255 + .5).astype(np.uint8) for x in al])); AL[L] = (k0, k1); print("matte line", L, k1 - k0, flush=True)
     json.dump(AL, open("alpha_index.json", "w")); os.chdir(WD)

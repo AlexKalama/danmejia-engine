@@ -30,3 +30,11 @@ Dan reviewed ep 1 of the book documentary on 2026-11-19 and set these rules:
 - Run `qa_sync.py` plus blackdetect before upload.
 
 See [[book-documentary-project]], [[final-qa-before-delivery]].
+
+**Ep 2 review (Dan, 2026-12-02):**
+- **Captions come back the instant a graphic / divider / text overlay ends.** caps.py used to drop any phrase that overlapped a hidden
+  window, so the clause after a graphic vanished (8:58 "and understanding that history can create space"). Now hidden per WORD: words under
+  the graphic go, the next words start right as it clears; no 1-2 word leftovers of a sentence begun under the graphic, no dangling last word.
+- **A text overlay stays until its whole line is spoken.** plan.py ended a quote at the first match of its last word ("life…" vs
+  "...experience of life.", 11:47); it now matches the last 1-3 words as a run.
+- Ep 2 ships without the hook montage (Dan: "remove the intro montage for this"): `NOMONTAGE=1 intro.py` = welcome clip only, file "... - V3 (4K).mp4".

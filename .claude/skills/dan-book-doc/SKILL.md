@@ -5,6 +5,8 @@ description: Faceless cinematic Buddhist-wisdom documentary episodes for Dan Mej
 
 # Dan book documentary (faceless)
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 Dan on 2026-11-18: "do not await permission, go straight into it". He wants it very premium, cinematic, intriguing, with perfect audio. Every rule below came from his review of episode 1; treat each as a QA gate.
 
 | File | Read it when |
@@ -22,6 +24,7 @@ Dan on 2026-11-18: "do not await permission, go straight into it". He wants it v
 
 ## 2. Order of work (scripts in `scripts/`, run inside `edits/<name>/`)
 
+0. **Source (from ep 2):** one episode = one book chapter (`edits/book-doc-ep2/book/book.epub`, text in `book/txt/`). Dan voices his script in Fish Audio Story Studio with his clone "Dan Free Mind": read every block first and check every block's voice is Dan's (ep 2's last lines + outro sat on the stock default "Jordan"), every chapter is generated and the export ends on his sign-off; the block texts are the exact words for `script.md`. Regeneration = 1 credit per byte, quote Dan first. Section starts for the pause rule come from the `dv` dividers.
 1. **VO:** Dan's WAV → `vo/vo_raw.wav`, 16 kHz copy → `vo/tx_small.py` (word times) → `vo/edit.py` (pauses shortened by punctuation: "…" 1.0 s, "?" 0.9, "." 0.72, "," 0.45, section start 1.4; words never cut) → `vo/voice_edit.wav`, `vo/words.json`. Check with `vo/tx_edit.py`. Ep 1: 17:48 → 14:52.
 2. **Beat sheet** `beats.py`: `B` = (script phrase, kind, key) per beat (`b` B-roll slot, `g` full-frame graphic, `dv` section divider, `dan` Dan's own B-roll, `k` black hold); `T` = dynamic text moments. Then `plan.py` → `timeline.json` + `gfx/cues.json` (B-roll lead-ins, minimum graphic lengths).
 3. **Show the plan** (beat sheet with times, graphic list, music per act) and go on unless Dan stops it.

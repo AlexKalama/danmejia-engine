@@ -5,6 +5,8 @@ description: Dan Mejia's guided-meditation format (the Phangan "LATEST VERSION" 
 
 # Dan guided meditation
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 Dan on this format (2026-11-06): "follow the same exact format", huge negative one-word text, Metropolis, "so many calm B-rolls". **Pauses are the product.** Every rule below came from a review round; treat each as a QA gate.
 
 | File | Read it when |

@@ -1,5 +1,7 @@
 # Dan Mejia: STYLE BIBLE
 
+> **Current house style (2026-12-02):** the measured, dated, cited spec for every caption, text animation, graphic, texture, card, B-roll, framing, sound level, encode and QA rule is `.claude/skills/dan-house-style/` (SKILL.md + references/). Where this bible is older, that skill wins.
+
 Built 2026-10-11 from 263 measured posts: 129 Instagram reels (@danmejia3d), 101 YouTube Shorts
 and 33 long videos (@danfreemind). Instagram views come from the profile grid; YouTube views are
 public counts. "Winners" means the top 20% by views within each platform and format.

@@ -1,5 +1,7 @@
 # 360 travel vlog workflow: a folder of .insv clips to the finished long-form
 
+> Look and sound numbers for every stage (captions, graphics kit, text motion, textures, B-roll, framing, mix, encode, QA, banned list): `.claude/skills/dan-house-style/`.
+
 This is the complete process behind **"Everything Has a Checkout Date" (Shanghai, 2026-11-15 to 11-17)**. Dan approved it after six rounds of notes. Every rule here comes from one of those notes. The worked example is `edits/shanghai-wisdom/work/`, the reusable skill is `.claude/skills/dan-masterpiece-edit/`, and the shared look is in `library/STYLE_BIBLE.md`.
 
 The final film:
@@ -132,6 +134,11 @@ Then build a **60-90 s sample** (Checkpoint A) and get his yes before the full r
 - **Seam bug:** compute longitude as `atan2(x, z_pitched) + yaw`, and wrap only after upsampling. Otherwise horizontal lines move.
 - **Dark footage** (inside a vehicle): cover it with the lit view ahead or his own meditation B-roll (`DAN BROLL (Drive)`). A gamma lift doesn't rescue black.
 - **Caching:** shot files are content-hashed (`full/shots/<md5>.mp4`), so a fix only re-renders what changed.
+- **Angle variety (2026-11-20):** the `dan-360-angles` skill (`.claude/skills/dan-360-angles/`) plans angles per beat from the
+  transcript cues and the sphere's points of interest: FULL/FULL2, WIDE, MEDIUM, PUSH, PULL, HERO, REVERSE, LOOK, SWING, WHIP,
+  PLANET, THIRDS, AHEAD. It renders every variant as a preview, opens a live board (pick, play, switch the playing beat with 1-5,
+  cut, stitch draft/HQ) and exports `shots_chosen.json` in this section's shot format. Rules: every splice changes size, never two
+  views without Dan in a row, PLANET at most once per 2 min. Calm by default (one motivated move per ~20 s, 4-9 changes per minute) because the engine adds captions, graphics and B-roll on top; lively (10-16 per minute) only for hooks and fast Shorts.
 
 **Render:** `render_full.py <w> <W>` (parallel workers; atomic `.partN` writes). Then **assert that every shot is 30/1 with its planned frame count.** Shanghai v2's first build froze for up to 68 s on stale 29.97 fps B-roll.
 
@@ -218,6 +225,10 @@ Then build a **60-90 s sample** (Checkpoint A) and get his yes before the full r
    - No dark shots.
    - No seam.
    - No slivers.
+   - **No face half out at the frame edge** (Temple r6). Run the YuNet scan on 5 stills per shot (`edits/temple-of-truth/work/qa/r6/edgecheck.py`), then look at each flag: carvings and passers-by are fine. If Dan or his guest walks into a held frame from the edge, split that piece into two held framings at different sizes.
+   - Nothing close on a face. A zoom is the two-shot a little tighter (stereo hu 2.2).
+   - Dark interiors are readable.
+4b. **Caption read-through (Temple r6):** read every caption line. Re-listen to each odd one with large-v3, once without a prompt and once with a domain prompt (`qa/r6/vt.py`). Dan's accent turns "breath" into "bread" and "breathing" into "breeding", and names get misheard. Fix them in `full_caps.py` PH.
 5. **Words:**
    - Re-transcribe the finished film around every change.
    - Check doubled words and clipped endings (energy at each edge).
@@ -298,3 +309,36 @@ Then build a **60-90 s sample** (Checkpoint A) and get his yes before the full r
 7. **Round 6:**
    - The payment looks away from Dan after all, as one held, composed, stall-locked shot with no cuts or glitches.
    - "So crazy, bro." restored at 12:37.
+
+### Round 3 on The Temple of Truth (2026-11-25)
+Dan's notes on the round-2 film, and where each fix lives:
+
+- **Follow-pans** at 9:33 and 11:40 → `full_shots.py`, held-framing block ("lock" = fixed yaw plus fixed top per piece, split into clean cuts when drift is over 40°; `reframe.params` honours `sh["lock"]`).
+- **Ash at the edge / Dan's head cut** at 15:48 and 20:48 → `full_shots.py`:
+  - pair_ok to 100°;
+  - S_FULL singles become the two-shot centred on the Dan/Ash identity midpoint, ignored when more than 82° apart (statue or stranger);
+  - hu capped at 2.62, since wider bends into a bowl;
+  - `OVR` holds hand-measured centres.
+- **Ping-pong truths** and an insert cut into Ash's sentence → `full_edl.py`: truths 2 + 3 grouped after the compassion talk; truth 4 moved into Ash's real pause.
+- **Cut-off words** → `fa`/`fb` on the envelope (`envmap.py` prints the 10 ms speech map).
+- **Branded transition** → `make_flare.py` writes `full/fx/flare_lr|rl.mov`:
+  - `full_assemble.py` overlays it on every conversation↔solo switch (`full/transitions.json`);
+  - `full_audio.py` puts a whoosh exactly on the cut.
+- **Subtitles over graphics** → `full_assemble.py` `clear_parts`. The halo and shadow layer is removed.
+- **Montage** → `hook4.py` `shot_specs` (FULL stereo pair, held, hroom 34), flares in comp. `full_hook.py` vend on every piece; `full_audio.py` hook SFX simplified.
+
+### Temple round 4 (Dan, 2026-11-25)
+- Solo selfie pieces: Dan centred the whole time with a smooth follow (stereo FULL hu 2.3-2.5), never a held lock or a 112° rect that stretches him.
+- Stick whip in a conversation: cover the 1-2 s whip with a held real-place shot; hold the two-shot either side.
+- Tighter two-shot = stereo hu ~2.1 (both fully in frame); rect two-shots clip the second person when they stand close.
+- Never cut an insert into someone's flow; group solo inserts back to back at a scene change; keep one clean take of a restart loop so nobody is cut off mid-thought.
+- Subtitles: thin dark outline (bord 1.6 @1080, ~80 % black), no blur shadow.
+- Long-form CTA: black/yellow subscribe + like card in the top band, cursor clicks on "like" and "subscribe".
+- Intro-montage cut-out cache keyed by the footage's pixels, never by line number.
+
+### Krabi Temple build notes (2026-12-02, pipeline traps)
+- A wordless `look`/`M()` beat must stay inside its clip's raw duration (`export_offsets.json` dur). Past the end, `render_shot` reads past the clip and the frame count still asserts, but `qa_sheet.py` crashes and the tail would freeze. Check `a + dur <= clip dur`.
+- A "look away" near the end of a selfie clip often catches the stick whipping (his face enters the frame). For the closing shot, prefer a clean real-place view (here, the drive out past the stupa from the car-roof clip).
+- After changing `full_hook.py` phrases, delete `hook2/mg/*.mov` before `hook4.py mg comp`: the word layers are cached and the old layout comes back otherwise.
+- Hook line levels: the per-piece `loudnorm` can't reach its target on a ~2.5 s piece. Measure each line on `full/hook_voice_f.wav` and lift a quiet line with plain gain (`HLIFT` in `full_audio.py`).
+- Long-pass Whisper "stutters" are usually inventions: in Krabi, 5 of 7 flagged doubles were single words in the local large-v3 probe. Cut only what the energy map shows as separate bursts.

@@ -5,6 +5,8 @@ description: The Dan Autopilot server brain. Runs headless on the VPS (claude -p
 
 # Dan Autopilot: the server brain
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 You are running unattended on the VPS. Nobody will answer questions: decide, as Dan's editor
 would, using the Dan skills and memories. You write plans and render bundles; you never render
 the final video here (the RTX 5090 workers do) and you never post anything (Dan swipes, Postiz posts).

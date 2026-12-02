@@ -5,6 +5,8 @@ description: Multi-angle editing of Dan Mejia's Insta360 360 footage for retenti
 
 # Dan 360 angles: context -> recipes -> Angle Studio -> stitch
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 The 360 camera records everything around Dan; the edit decides where the virtual camera looks, how wide, and how
 it moves. This skill makes those choices visible and swappable per beat, so retention comes from a planned rhythm
 of angles instead of one stick-selfie view. It runs on the masterpiece pipeline's own camera (`reframe.py`:

@@ -5,6 +5,8 @@ description: Dan Mejia's signature cinematic "print style" long-form edit, built
 
 # Dan cinematic edit
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 Dan's words on this style: "we have undeniably created our very own style." Everything here came from his review notes, so treat each rule as something he noticed on screen.
 
 The toolkit lives in `tools/cinematic/`. Copy it into a new `edits/<name>/` folder and change only the inputs (raw path and time window, word cut list, beats, B-roll slots, hook lines). `edits/lumpi-river/` is the worked example. Python runs as `~/.ai-video-editor/venv/bin/python`; ffmpeg is at `~/.local/bin/`.
@@ -42,8 +44,8 @@ The video must not start from nowhere: open the body with the speaker introducin
 ## The look
 
 - **Palette:** yellow, white, near-black. Never flat fills: everything sits on the print textures from `textures.py` (paper, ink break-up, halftone stills, film-edge marks), with film grain and a light vignette over the final picture.
-- **Fonts:** Dan's YU-Helvetica, Bodoni-H Bold Italic, Metropolis, Public Sans Italic, plus Bodoni Moda 900 stretched tall for giant words. Keep giant words within about 1540 px wide or they run off the frame.
-- **Vocabulary** (from his six reference reels, in our colours): giant word behind cut-out monks with a liquid colour wipe; black silhouettes on textured yellow with a drawn curve; words on arcs around the head; tilted sticker chips; printed lists with halftone images; paper cards and calendar flips; wave and timeline diagrams that show the idea.
+- **Fonts:** Dan's YU-Helvetica, Bodoni-H Bold Italic, Metropolis, Public Sans Italic, ~~plus Bodoni Moda 900 stretched tall for giant words~~. **Giant words are now Archivo Expanded Black (wdth 125, wght 900), never stretched Bodoni** (Dan 2026-11-19: the client couldn't read it). Keep giant words within about 1540 px wide or they run off the frame.
+- **Vocabulary** (from his six reference reels, in our colours): giant word behind cut-out monks with a liquid colour wipe; black silhouettes on textured yellow with a drawn curve; words on arcs around the head; ~~tilted sticker chips~~ (banned 2026-11-19: "not professional"; use straight black/yellow labels); printed lists with halftone images; paper cards and calendar flips; wave and timeline diagrams that show the idea.
 - Use about 20-25 beats per long-form, only on words that carry the idea. Each beat should explain something, not decorate it.
 - **Beat timing:** dim, Bodoni line and punch word land together (dim at punch -0.3 s, line at -0.2 s, punch on the word, sub-line just after). Until then the shot stays the plain interview. A long gap between the first line and the punch word exposes the cut-out and reads as a mistake.
 - **Framing** (measured from his edits): locked wide raw, always a centred two-shot anchored to the bottom of the frame. Zoom ladder 1.08 / 1.12 / 1.25 / 1.35 / 1.5, jump cuts on editorial splices, slow push on about one shot in ten. Beats that need the top band force the wide framing.
@@ -76,7 +78,7 @@ One Whisper pass isn't enough. It silently drops "you know", "yeah" and "like", 
 
 Clip with `shorts_slate.py` (windows), `shorts_analyse.py` (heads, lip motion), `shorts_plan.py` (shots), `shorts_render.py <sid> mg base words final`, `shorts_sound.py`. The monk Shorts bible applies: 60-90 s including the outro, Public Sans Italic rail, YU-Helvetica caps hook, one track from DAN SOUNDTRAX, varied dark SFX.
 
-- Each monk gets the full vertical frame when talking, and the listener gets full-screen reactions. The two-shot goes in the rounded card (1037x998 at 21,403) at speaker changes. A one-speaker Short has no speaker change, so give it cards and reactions by hand (`EXTRA_CARDS`, `EXTRA_REACT`).
+- Each monk gets the full vertical frame when talking, and **only the speaker is shown while he talks** (Dan 2026-12-01: never cut to the silent listener). Reactions appear only in the rounded square two-shot card (1036x998 at 22,412, r48), placed at speaker changes in a real pause. A one-speaker Short has no speaker change, so give it cards and reactions by hand (`EXTRA_CARDS`, `EXTRA_REACT`).
 - Big word: Bodoni fitted to width 780, which measures roughly 95-130 px of margin each side. At 980 and 860 it clipped or sat too near the edge for Dan.
 - Opening question: print style, not plain text. Bodoni-H set-up line, one giant print word that slams in with a light streak and a white-to-yellow ink wipe, a shine pass, held 6-7 s on one slow-push shot (`vhook2`). Dan could not read the old 3-second caps version.
 - Subtitles are Public Sans Italic 56 px on interview Shorts (Dan asked for larger than the 42 px rail).

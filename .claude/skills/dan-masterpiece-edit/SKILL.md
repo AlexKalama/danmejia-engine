@@ -5,6 +5,8 @@ description: The master recipe for turning a folder of raw videos into a finishe
 
 # Dan masterpiece edit: raw folder to finished long-form
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 Dan has approved this pipeline over six review rounds. Every rule below is something he noticed on screen, so treat each one as a quality gate, not a suggestion. When a rule has a "why", it is in `references/workflow-360.md` §16 or `references/style-system.md`.
 
 What to read, and when:

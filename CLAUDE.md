@@ -29,3 +29,5 @@ Titles, descriptions, captions, hashtags, SEO tags or chapters for any piece (Da
 YouTube thumbnails ("thumbnail for this", "thumbnail options", every finished long-form): use the `dan-thumbnails` skill (`.claude/skills/dan-thumbnails/SKILL.md`); measured bible in its `references/`, builder in `PROCESSED THUMBNAILS/_studio`. Never spend Higgsfield credits without showing the estimate and getting a yes.
 
 Before planning any edit, read `library/lessons/` (every rule learned from Dan's corrections) and `library/REFERENCES.md` (approved finals per format); check the result against them before finishing.
+
+Every look and sound number (captions, text motion, giant word, black/yellow graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) is in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read it before designing any piece; the format skills say how to build, it says what the result must look and sound like.

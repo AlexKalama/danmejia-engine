@@ -77,3 +77,26 @@ Build what `library/lessons/README.md` describes:
 - Endpoint id and region, GPU list, and the benchmark (seconds per stage, cost per job).
 - Both Postiz accounts exist and registration is locked.
 - One test lesson proposed on WhatsApp, approved, and visible as a commit.
+
+## 7. House style for every edit (2026-12-02)
+
+Pull these from danmejia-engine `main` as well:
+
+- **New skill `.claude/skills/dan-house-style/`:** one measured, cited spec of everything an edit must look and sound like.
+  - `references/text.md`: every caption system, text animation curves, the giant Archivo word, the question opener, hook text, CTA/outro text.
+  - `references/graphics.md`: the black/yellow HyperFrames kit, icons, explainers, dividers, cards, overlays, textures, the animation vocabulary, transitions, CTA, Shorts outro, banned list.
+  - `references/broll-framing-sound-qa.md`: B-roll, 360 and interview framing, cutting, voice/music/SFX levels, structure per format, encode, the QA gate, delivery naming.
+  - Its SKILL.md lists the open decisions Dan still has to make.
+- **Every format skill links to it:** `dan-masterpiece-edit`, `dan-shorts-chop`, `dan-cinematic-edit`, `dan-book-doc`, `dan-guided-meditation`, `dan-360-angles`, `dan-brand-callouts`, `dan-autopilot`. `CLAUDE.md` and `library/STYLE_BIBLE.md` point to it too.
+  - The planner's system prompt should name it next to `library/lessons/` and `library/REFERENCES.md`.
+- **Stale rules corrected** (newest dated rule wins):
+  - Shorts outro is `v_outro_a.mp4`, 4.0 s.
+  - Shorts encode is high@4.2 with maxrate 10M / bufsize 6M.
+  - 9:16 text centres on x 540 with 192 px margins.
+  - Interview Shorts show only the speaker, with reactions only in the square card.
+  - Giant words are Archivo Expanded Black, never stretched Bodoni.
+  - Sticker chips, scan boxes and marker sweeps are banned.
+- **`dan-masterpiece-edit`:** merged with the copy that only lived on the Mac (Temple of Truth rounds 3-4, the face-at-edge scan, the hook cut-out cache keyed by pixels).
+- **`library/lessons/`:** refreshed from the latest corrections.
+- **RunPod volume:** `deploy/runpod/stage_assets.sh` now also stages the house-style graphics kit `edits/book-doc/gfx/` (compositions plus the rendered `v_outro_*` Shorts outros and CTAs). It goes up with `deploy/runpod/upload_library.sh` under `assets/edits/book-doc/gfx/`.
+- **VPS:** run `deploy/vps/sync_engine.sh` after merging, so the server's skills, lessons and memory match.

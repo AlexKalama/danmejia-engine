@@ -1,5 +1,7 @@
 # 360 travel vlog workflow: a folder of .insv clips to the finished long-form
 
+> Look and sound numbers for every stage (captions, graphics kit, text motion, textures, B-roll, framing, mix, encode, QA, banned list): `.claude/skills/dan-house-style/`.
+
 This is the complete process behind **"Everything Has a Checkout Date" (Shanghai, 2026-11-15 to 11-17)**. Dan approved it after six rounds of notes. Every rule here comes from one of those notes. The worked example is `edits/shanghai-wisdom/work/`, the reusable skill is `.claude/skills/dan-masterpiece-edit/`, and the shared look is in `library/STYLE_BIBLE.md`.
 
 The final film:
@@ -333,3 +335,10 @@ Dan's notes on the round-2 film, and where each fix lives:
 - Subtitles: thin dark outline (bord 1.6 @1080, ~80 % black), no blur shadow.
 - Long-form CTA: black/yellow subscribe + like card in the top band, cursor clicks on "like" and "subscribe".
 - Intro-montage cut-out cache keyed by the footage's pixels, never by line number.
+
+### Krabi Temple build notes (2026-12-02, pipeline traps)
+- A wordless `look`/`M()` beat must stay inside its clip's raw duration (`export_offsets.json` dur). Past the end, `render_shot` reads past the clip and the frame count still asserts, but `qa_sheet.py` crashes and the tail would freeze. Check `a + dur <= clip dur`.
+- A "look away" near the end of a selfie clip often catches the stick whipping (his face enters the frame). For the closing shot, prefer a clean real-place view (here, the drive out past the stupa from the car-roof clip).
+- After changing `full_hook.py` phrases, delete `hook2/mg/*.mov` before `hook4.py mg comp`: the word layers are cached and the old layout comes back otherwise.
+- Hook line levels: the per-piece `loudnorm` can't reach its target on a ~2.5 s piece. Measure each line on `full/hook_voice_f.wav` and lift a quiet line with plain gain (`HLIFT` in `full_audio.py`).
+- Long-pass Whisper "stutters" are usually inventions: in Krabi, 5 of 7 flagged doubles were single words in the local large-v3 probe. Cut only what the energy map shows as separate bursts.

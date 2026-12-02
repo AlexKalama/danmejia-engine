@@ -5,6 +5,8 @@ description: Subtle, premium brand callouts for Dan Mejia's videos plus the soci
 
 # Dan brand callouts and safe zones
 
+**House style:** every look and sound number (captions, text animation, giant word, graphics kit, cards, textures, B-roll, framing, music/SFX levels, encode, QA, banned list) lives in the `dan-house-style` skill (`.claude/skills/dan-house-style/`). Read its SKILL.md before designing anything, and the matching `references/` file before building it. Where this skill and it disagree, the newer dated rule wins.
+
 Asked for on 2026-11-20: when Dan mentions a brand, show its logo, subtle, with proper effects and life, text inside the frame, the top and right of the frame left empty for the TikTok / Instagram UI, all text centred, and nothing that looks like AI slop. The design and the slop checklist: `references/design.md`. The researched safe zones with sources: `references/safe-zones.md`.
 
 Python: `P=~/.ai-video-editor/venv/bin/python`. Scripts: `B=.claude/skills/dan-brand-callouts/scripts`.

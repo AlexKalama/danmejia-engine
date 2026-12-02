@@ -2,6 +2,36 @@
 
 Updated by the danmejia-factory skill after every phase. Newest first.
 
+## 2026-12-01 - Krabi Temple 360 long-form: intake (dan-masterpiece-edit)
+
+- Footage: Wat Bang Thong (Wat Maha That Wachiramongkol), Krabi. Dan had already unzipped the Drive parts into `~/Downloads/KRABBI TEMPLE RAW` (7 .insv, 788.6 s). No zips or .crdownload files remain in Downloads.
+- FlowState export: `.../CLAUDE EDIT RAW FILES/Shanghai Wisdom - Yuyuan Garden and The Bund/FLOWSTATE 360 MP4/KRABBI RAW 360.mp4` (5760x2880, 30/1, 788.5 s, finished 17:44). Hard-linked as `edits/krabi-temple/raw/KRABI TEMPLE 360 FLOWSTATE.mp4`.
+- Raw: hard links `edits/krabi-temple/raw/RAW 360 insv/NN_D1_<time>_<orig>.insv` (RENAME_LOG.txt). Originals untouched, so Dan's Insta360 Studio project still opens.
+- Project: `edits/krabi-temple/work` (doctor ALL OK). Aligned: corr .96-1.0. Clip 06 head/tail too quiet, so it was locked by hand at 449.562 (mid corr .97-.98).
+- Clips: 01 = drive in on the car roof (no speech, arrival B-roll); 02 = outside a booth; 03/04 = courtyard by the golden stupa; 05 = inside the painted hall (echo); 06 = courtyard with another man; 07 = big plaza.
+- Done: tx2 transcripts (tx2/NN.txt), clean + dereverb (05 hall RT .9), track_all (91 % face), sphere sheets in work/full/qa/sphere/.
+- PLAN written: `edits/krabi-temple/PLAN.md` (Middle Way story, hook lines, 5 questions). WAITING for Dan's answers before the word-level edit.
+- Next (after his yes): probe unclear words (07 list, friend's name, 05 ending at 161 s), full_edl.py paper edit, then a 60-90 s Checkpoint A sample.
+- 2026-12-01 evening ("GO ON NOW"): building on the plan's defaults (story once in the hall, "Fratelito", title "The Middle Way", no invented CTA).
+  - EDL `work/full_edl.py`: body 9:14; arrival = 2 drive looks (01); cuts only "in in in" (04) and a 2nd quiet "so" (04 45.6); long-pass doubles checked with local large-v3 (most were Whisper inventions, kept).
+  - Plan `full_plan.py`: 9 real-place cutaways (stupa hero, hall reverse views), 15 graphic beats (`mg2_krabi.py`, exec'd by mg2_build.py).
+  - Hook `full_hook.py` 13.3 s: PEACEFUL / DESIRE / SILENCE. Beds (drum-scanned): CHERUBIM, Organlight Silences, SOL CHILD, SKY DADDY, Organlight Silence; hook MOONLIGHT.
+  - Captions `full_caps.py` + `full_assemble.py`: premium v5 (white, yellow keys, no outline, blurred shadow, per-word onsets snapped out of silence, breathe, blur-out).
+  - Rendering: body shots (render_full x2), graphics (HyperFrames), hook4 all. Then: caps, chunks, join, preview, QA.
+- 2026-12-02 DELIVERED v1: `out/2026-12-02/pending/KRABI-TEMPLE/` - "The Middle Way - Krabi Temple" (4K) + (1080p preview) + NOTES.md (hard links of work/full/asm FINAL_4K / PREVIEW_1080p).
+  - 9:48 (17,631 frames). Every shot asserted 30/1 at its planned frame count. 0 black / 0 frozen (preview scan). -16.3 LUFS, peak -1.8 dBFS. Hook lines -19.1/-20.1/-19.2 LUFS.
+  - Fixes made during QA: dark hall reverse view removed (3:05); closing shot moved to the drive-out view (the clip-07 tail ran past the clip end and caught the stick whip + a car); hook "peaceful" phrase order; emotions/paths panel text; caption doubles dropped (10).
+  - Snapshot: work/full/bak_first/ (chunks, edl, shots). Review round = copy finish_v2j.sh pattern.
+  - Not done: Dan's 60-90 s Checkpoint A sample was skipped ("GO ON NOW"); thumbnail/SEO not made; zips already gone (nothing to delete); `~/Downloads/KRABBI TEMPLE RAW` originals kept (hard-linked into edits/krabi-temple/raw).
+- 2026-12-02 ROUND 1 (Dan's notes on v1) in progress, `work/finish_r1.sh` (log full/finish_r1.log):
+  - Hook: line 2 picture holds 0.26 s after "suffer" (45 ms voice fade); line 3 picture leads, voice enters in the silence before "Sometimes".
+  - Camera faces Dan whenever he talks: all reverse "pov" cutaways removed (2:41, 8:40...); only the stupa reveal + wordless arrival/closing views stay.
+  - Framing: FULL body only (no WIDE/MEDIUM rect = no close faces), long takes cut every ~7 s on word starts; two-shot with Fratelito centred on
+    the pair midpoint (faces_all.py -> pair_path.py -> pairs.json, reframe.pair_off) in 06 raw 0-37, 07 raw 190-199 and 246-264.6 (from 9:19).
+  - Graphics rebuilt as open scenes (silence 7:18, sights 4:08 held through "release suffering", emotions gauge, fast ring, then/now road, chatter head,
+    middleway balance, paths numerals). GSAP lesson: never overwrite:true (kills earlier tweens); SVG children rotate with svgOrigin.
+  - Machine note: swap was ~19/20 GB during this round; run BiRefNet/HyperFrames after the shot renders, not alongside.
+
 ## 2026-11-20 - Book doc ep 1: chapters removed, then V2 with hook montage
 
 - Chapter cards replaced by section dividers that use only spoken words (gfx/g_divider.py). The invented title card and the early "Hedonic Adaptation" card are gone, 8 overlays reworded to Dan's exact words, NEWER/BIGGER/BETTER re-timed.
@@ -656,3 +686,34 @@ Next steps (new session):
 - Spans backed up in sN/bak_v3/; previous V2 files in out/2026-11-30/pending/LUANG-PI-PEEM-WISDOM-SHORTS-V2/_before_v3/.
 - Lesson: Whisper word ends sit 0.1-0.3 s early on "-s"/"-ing" tails; place join edges with the 10 ms energy + high-frequency
   (sibilance) profile, not Whisper times, and re-transcribe the FINAL around every join (a quiet "okay" only showed there).
+
+## 2026-12-01 Luang Pi Peem V3 (mirrored + brightened, speaker-only framing, S2/S5 slips cut from audio)
+- Builds in `edits/expand-mind/m1`-`m6` (`MIRROR=1`: footage flipped + gamma 1.2; text/graphics unflipped), chain `work/mchain.sh`.
+- Speaker-only: no cuts to the silent listener; reactions only in the rounded square two-shot card; switches in pauses/joins.
+- S2 Is Hell Real: removed "heaven is a punishment" slip + Dan's "did they say heaven?" (real words, original order). 70.0 s.
+- S5 Thief: removed the three reversed "enemy of your thoughts is happiness" lines; added the real follow-on (to "I don't think they're going to be like that"). 68.9 s.
+- QA all six: sync OK, -15.0..-15.2 LUFS, TP <= -1.5, High@4.2, 1-s peak <= 12.1 Mb/s, 0 black/freeze. Lengths 77.4/70.0/60.2/77.7/68.9/75.8 s.
+- Delivered `out/2026-12-01/pending/LUANG-PI-PEEM-WISDOM-SHORTS-V3/` "<n> <Title> V3.mp4" -> Drive "LUANG PI PEEM WISDOM SHORTS V3" subfolder.
+
+- 2026-12-01: V2 build folders `edits/expand-mind/s1`-`s6` moved to the Trash (`~/.Trash/LPP-V2-build`) at Dan's request; V2 finals stay in `out/2026-11-30/` and on Drive. V3 builds are `m1`-`m6`.
+
+## 2026-12-01 Disk clean-up (Dan's request): free space 18 GB -> 117 GB
+- Permanently deleted raw footage: Temple of Truth (Documents/.../CLAUDE EDIT RAW FILES), Come to Awareness + Monk Life meditation raws, Great Wall UNEDITED .movs, Desktop/DAN RAW FOOTAGE contents.
+- Deleted media only (scripts, plans, json, .ass kept as worked examples) in edits/temple-of-truth, monk-qa, awareness, book-doc/shorts, lumpi-river/shorts + qa, clips/work_long/work_short; deleted edits/book-doc/broll4k and lumpi-river matte_cache except expmind_* (Luang Pi Peem V3 cut-outs).
+- Kept: Shanghai raw + edit (S4 fix pending), expand-mind (V3 review), book-doc-ep2, book-doc gfx/outros, lumpi-river models + mg textures, DAN BROLL/ESSENTIALS/SFX/SOUNDTRAX/thumbnails, engine raw/thumbs (thumbnail catalogue).
+- Rebuilding any deleted project now needs its raw re-downloaded from Drive.
+
+## 2026-12-01 Book doc EP 2 "THE LENS OF PERCEPTION" (book chapter 2) - DELIVERED (edits/book-doc-ep2)
+- Source: Dan's script voiced in Fish Audio Story Studio ("The Lens of Perception", Dan Free Mind clone). The last 2 lines + the whole outro
+  chapter were on the stock voice "Jordan" and the outro was never generated: recast to Dan's voice, added the spoken "Chapter Three: Your
+  Mind Is Making Shit Up." line, generated 15 blocks (1,231 credits, Dan's yes), re-exported. Book EPUB saved to edits/book-doc-ep2/book/.
+- VO 16:12 -> 15:12 (pauses only; one 0.2 s non-word burst removed at 263.7 s); every script word verified with large-v3.
+- 214 shots: 189 unique 4K Storyblocks clips (7 sourcing agents) + 6 hook clips, 10 new HyperFrames explainers (wind, event, nochange,
+  frames, sound, touch, layers, lens, pattern, practice), 10 dividers, 37 text overlays, CTA + book CTA. Replaced after contact-sheet QA:
+  criticizes (readable test paper) and absorbed_years (near-black); lifted opened_instagram / where_are_you (new per-shot `lift`).
+- Music beds: Glass Current, Lemon Kingdom, MOONLIGHT, Organlight Silence, DARKEST HOUR, WINGS TO FRY, SKY DADDY (HPSS scan); hook SULTAN OF ABABUA.
+- QA: 28,091 frames (645 intro + 27,446 body), 3840x2160 30 fps, -16.0 LUFS, TP -1.4, no black/freeze, sync points low only under text overlays.
+- Delivered: out/2026-12-01/pending/BOOK-DOC-EP2/THE LENS OF PERCEPTION - V2 (4K).mp4 + UPLOAD_NOTES.md (title "Your Mind Isn't Showing
+  You Reality", chapters, tags, [BOOK LINK] placeholder) -> Drive YOUTUBE LONG VIDEOS/THE LENS OF PERCEPTION - BOOK DOC EP 2 (4K only).
+- Fixed: intro.py had ep 1's output name hard-coded (skill script now derives it from MASTER).
+- 2026-12-02: new skill `dan-house-style` (measured text/graphics/B-roll/framing/sound/QA spec, linked from every edit skill); masterpiece skill copies merged (user-level is now a symlink to the repo copy); stale Shorts rules fixed (outro v_outro_a 4.0 s, 10M encode, x 540, speaker-only); RunPod staging adds the book-doc gfx kit; Creator OS handoff §7.

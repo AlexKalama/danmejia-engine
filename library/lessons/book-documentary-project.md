@@ -35,3 +35,15 @@ Related: [[motion-graphics-references]], [[vlog-graphics-black-yellow]], [[civil
 - Sound: sunset flash + camera click on each cut. SULTAN OF ABABUA starts at 24.6 s so its drop lands on the welcome cut, with a flare riser into it.
 - Limiter must use `level=disabled` (auto-level made it -14.4 LUFS with +0.6 dB peaks).
 - Delivered as "... - V2 (4K).mp4" in the YOUTUBE LONG VIDEOS folder.
+
+**Episode 2 (2026-12-01), book chapter 2 "Your Perception Is F*cking Up Your Life", built in `edits/book-doc-ep2/`** (master name "THE LENS OF PERCEPTION"):
+- One episode = one book chapter. The book is `edits/book-doc-ep2/book/book.epub` (Dan sent it on WhatsApp; chapter text in `book/txt/`):
+  Intro; 1 The Mind That Always Wants More; 2 Your Perception Is F*cking Up Your Life; 3 Your Mind Is Making Shit Up; 4 It's Not All About You;
+  5 You Are Not Your Thoughts; 6 The Problem Isn't Desire. It's Clinging; 7 Everything You Love Will Change; 8 Stop Fighting What Already Happened;
+  9-12 are listed in the contents but not in the EPUB. Dan's episode script is a spoken adaptation of the chapter, not the chapter text.
+- **The VO is no longer recorded:** Dan voices his script in Fish Audio Story Studio with his cloned voice "Dan Free Mind" (project per episode,
+  e.g. "The Lens of Perception"; tags like [soft] in brackets). Before editing: read every block (`studio_read_blocks`) and check (a) every block's
+  voice is "Dan Free Mind" (ep 2's last lines and outro were on the stock default voice "Jordan"), (b) every chapter is generated (ep 2's outro
+  chapter was never generated), (c) the export ends on his sign-off. The block texts ARE the exact words: build `script.md` from them.
+  Regenerating costs 1 credit per UTF-8 byte; get Dan's yes on the estimate first (ep 2: 1,231 credits).
+- Small.en "hears" doubled words in the TTS (maybe maybe, five five) that are not there: verify with large-v3 on narrow padded windows before cutting.

@@ -7,7 +7,7 @@ metadata:
   modified: 2026-11-12T15:25:50.541Z
 ---
 
-Dan's own B-roll lives in his Google Drive folder <Dan B-roll Drive folder> It was downloaded on 2026-11-12 to `/Users/aktorking/Documents/DAN FREE MIND HUB/DAN BROLL (Drive)/` (DAY 1 B-ROLL, DAY 2 B-ROLL). gdown hits a rate limit, so re-run it with `--continue` for missing files.
+Dan's own B-roll lives in his Google Drive folder https://drive.google.com/drive/folders/1gCFgPwIxQz6tda5WBRN4Yk7hMw8jCnXC. It was downloaded on 2026-11-12 to `/Users/aktorking/Documents/DAN FREE MIND HUB/DAN BROLL (Drive)/` (DAY 1 B-ROLL, DAY 2 B-ROLL). gdown hits a rate limit, so re-run it with `--continue` for missing files.
 
 **Contents (2026-11-12):**
 - `C1-44xx` (DAY 1): vertical, handheld (noticeable shake). Dan with eyes closed in a golden temple. Use only short, steady stretches.

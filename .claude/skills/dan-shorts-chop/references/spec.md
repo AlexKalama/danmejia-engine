@@ -3,7 +3,7 @@
 All numbers were measured on Dan's own videos or set by his review notes (dates in brackets). Canvas 1080x1920, 30 fps. Fonts: `library/fonts/` (YUHelveticaBold.ttf, BodoniHBoldItalic.ttf, Bodoni72BookItalic.ttf, Archivo.ttf variable, Metropolis-ExtraBold.otf) and `library/fonts/dan-exact/` (Public Sans Italic from the CapCut cache). Longer history: `library/TEXT_BLUEPRINT.md`, `library/STYLE_BIBLE.md`.
 
 ## 1. Length and story
-- Total 60-90 s **including** the 3.733 s Shorts outro (`DAN ESSENTIALS/SHORTS OUTRO FOOTAGE.mov`, appended as is). Over 90 s can't be promoted on Instagram. Aim 62-85 s of content. [2026-11-02]
+- Total 60-90 s **including** the Shorts outro: since 2026-11-29 the house-style card `edits/book-doc/gfx/out/v_outro_a.mp4` (4.0 s, 120 frames; "Watch the full episode on YouTube"). The old 3.733 s `SHORTS OUTRO FOOTAGE.mov` is retired. Over 90 s can't be promoted on Instagram. Aim 62-85 s of content. [2026-11-02]
 - Shorts get no montage and no welcome clip: body + Shorts outro only. [2026-11-01]
 - One complete thought, a hook first, curiosity toward @danfreemind at the end ("I have more videos about meditation, about the mind"). Ends on a takeaway or his sign-off; re-order passages so it does. A suspenseful close is fine; hanging is not. [2026-11-18]
 - Monk footage: no MIT / AIT content at all; iMonastery; Luang Pi River; cut Luang Pi Duke lines. [2026-11-11]
@@ -18,7 +18,7 @@ All numbers were measured on Dan's own videos or set by his review notes (dates 
 ## 3. Framing
 - **360 vlog (sb.py):** Dan centred 45-55 % across, whole body ~75 % of his on-camera time (sizes FULL hu 2.62 / FULL2 2.40, face pinned at 0.19-0.21 of the height), one closer WAIST shot (hu 2.05, face at 0.28) only while the closer share is under 25 %, never two in a row, never over 8 s; every cut changes size. Under a graphic or the giant word: FULLG (hu 3.1-3.4, face at 0.50) so the graphic keeps its size and nothing touches his face. Real 360 turns for places; a look-away moment is one held, locked shot. Flat horizon, no shot under 12 frames.
 - **Two-camera interview (night monk Shorts, measured on 17 of his):** close camera face width 0.38-0.41 of the frame, centre x 0.50, face y 0.36; wide camera face width 0.22-0.26, x 0.50, y 0.45. One fixed scale per camera per Short, no punch-ins, no zoom ladder (median in-shot zoom 0 %/s). Holds median 3.5 s (2-6 s, up to 8-10), 2.2-3.3 cuts per 10 s, 4-12 angle switches, ~3 same-framing jump cuts per Short. Screen time close 40-60 %, wide 30-50 %, B-roll cards 5-30 %. On the facing camera centre between the face and the robe centre and re-centre per shot. [2026-11-12/13]
-- **Interview Shorts:** the speaker fills the frame, the listener gets reactions, the two-shot in the rounded card now and then. [2026-11-09]
+- **Interview Shorts:** show ONLY the person talking, the whole time they talk; never cut to the silent listener. A reaction is shown only inside the rounded square two-shot card (1036x998, radius 48, same size and place every time). Switch speakers only in a real pause or on an existing join. [2026-12-01; replaces the 2026-11-09 "listener gets reactions" rule]
 - Face never covered by text or graphics; the text keeps ONE position and the framing (`face_at`) keeps the face clear.
 
 ## 4. Captions
@@ -28,7 +28,7 @@ All numbers were measured on Dan's own videos or set by his review notes (dates 
   - `Y` BodoniH 138 px, ScaleY 112, Spacing -8, bold italic, yellow &H0000FCFC, hard olive shadow (`\4c&H001C1E&\4a&H2E&\xshad3\yshad4`).
   - `B` Bodoni 72 (Book Italic) 110 px, ScaleY 108, Spacing -3, yellow: the alternate second line.
 - Position: white line top y 1215; yellow line y 1264 (Y1+49); Bodoni-72 second line y 1269; second white line y 1277; stacked Bodoni-H line step 97 px. ONE fixed position for the whole Short.
-- 760 px column centred on the safe column (x 476, so 96-856), never under the right-hand buttons (2026-11-20; it used to centre on x 540). A white line too long splits into two lines at the same size; a yellow phrase too long becomes two stacked Bodoni-H lines (two-word phrases) or Bodoni 72 at its fixed size. Never scale to fit.
+- 760 px column centred on x 540 with 192 px side margins (2026-11-22; the 2026-11-20 x 476 column is retired), never under the right-hand buttons. A white line too long splits into two lines at the same size; a yellow phrase too long becomes two stacked Bodoni-H lines (two-word phrases) or Bodoni 72 at its fixed size. Never scale to fit.
 - Phrases of up to 3-4 words appear on their spoken time (never word by word); a phrase never crosses a sentence start, never ends on a small connecting word (I, the, to, a, and, of, that, so, but, you, in, is, at, for, with...), never crosses a pause over 0.40 s. Every other two-line phrase switches its second line to yellow Bodoni 72. Names and numbers can go yellow inline.
 - In-effects rotate, never the same twice in a row: rise (14 px, blur 6→0, 0.22 s), smooth blur-zoom (blur 14→0, scale 110→100, 0.32 s), sci-fi scan box (smoked box + white corner ticks wiping L→R), yellow frame drawing around the key words, typed Bodoni with a white caret. Out: blur-dissolve (0.24-0.26 s) or yellow marker sweep turning the words black. **No RGB glitch in or out** (Dan dislikes glitch). Out animations are dropped when speech is fast (next phrase within 0.2 s, or a phrase on screen under 0.7 s).
 - One phrase on screen at a time (gone 0.07 s before the next). A soft dark glow (black, alpha A8, blur 40) behind the words only where the picture under the caption band is bright (mean > 135 or > 22 % near-white).
@@ -43,7 +43,7 @@ All numbers were measured on Dan's own videos or set by his review notes (dates 
 - A full-screen card starts on the word it illustrates; Dan stays on camera until then. Numbers in Metropolis ExtraBold, never condensed Bodoni. [2026-11-12]
 
 ## 5b. Safe box and brand chips (2026-11-20)
-- Nothing above y 288 or right of x 888 on any frame: captions, graphics, giant word, chips. Text centres on x 476. Dan's own framing stays centred on the picture. Research and sources: `.claude/skills/dan-brand-callouts/references/safe-zones.md`.
+- Nothing above y 288 or right of x 888 on any frame: captions, graphics, giant word, chips. Text centres on x 540 with 192 px margins (2026-11-22). Dan's own framing stays centred on the picture. Research and sources: `.claude/skills/dan-brand-callouts/references/safe-zones.md`.
 - Brand chips (real logo tile + name on a black pill, yellow hairline, 100 px tall, spring-in with life, gone with the sentence): `.claude/skills/dan-brand-callouts/references/design.md`.
 
 ## 6. B-roll
@@ -57,4 +57,4 @@ All numbers were measured on Dan's own videos or set by his review notes (dates 
 - Final mix: loudnorm I -15, TP -1.5, LRA 9, then a 0.84 limiter; AAC 256k 48 kHz.
 
 ## 8. Encode (playback)
-`-c:v libx264 -preset slow -crf 18 -profile:v high -level:v 4.2 -maxrate 14M -bufsize 28M -g 60 -pix_fmt yuv420p -movflags +faststart`. A 50 Mb/s peak at level 6.2 stalled laptop players for ~2 s at the giant-word moments. [2026-11-12] On the server the same flags go through `$DAN_VENC` (the bundle's ffmpeg shim).
+`-c:v libx264 -preset slow -crf 18 -profile:v high -level:v 4.2 -maxrate 10M -bufsize 6M -g 60 -pix_fmt yuv420p -movflags +faststart`. A 50 Mb/s peak at level 6.2 stalled laptop players for ~2 s at the giant-word moments. [2026-11-12] On the server the same flags go through `$DAN_VENC` (the bundle's ffmpeg shim).

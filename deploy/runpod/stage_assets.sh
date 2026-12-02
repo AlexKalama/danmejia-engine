@@ -12,6 +12,10 @@ cp_ "$E/models/birefnet-portrait.onnx" "$OUT/models/birefnet-portrait.onnx"
 cp_ "$E/mg/tex"                        "$OUT/edits/lumpi-river/mg/tex"
 cp_ "$E/mg/chaos/tex"                  "$OUT/edits/lumpi-river/mg/chaos/tex"
 [[ -f "$E/sfx_paths.json" ]] && cp_ "$E/sfx_paths.json" "$OUT/edits/lumpi-river/sfx_paths.json"
+# the house-style graphics kit (Dan 2026-11-24: book-doc ep 1 HyperFrames graphics are the style for every video):
+# compositions + rendered outros/CTAs (v_outro_* is the Shorts outro every monk/interview Short ends on)
+B="$ROOT/edits/book-doc/gfx"; need "$B/out"
+cp_ "$B" "$OUT/edits/book-doc/gfx"
 cp_ "$HOME/.ai-video-editor/models/yunet.onnx" "$OUT/home-models/yunet.onnx"
 # the HUB folders bundles reference as /assets/hub/... (music beds, SFX packs, intros/end screens/Shorts outro, ALL BROLLS)
 HUB="${DAN_HUB:-$HOME/Documents/DAN FREE MIND HUB}"
