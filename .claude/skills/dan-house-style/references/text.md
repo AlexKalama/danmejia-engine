@@ -12,6 +12,9 @@ Handoff spec for Creator OS. It covers every piece of on-screen text, its look a
 - ASS alpha is transparency. Opacity = (255 - alpha) / 255, so `&H70&` is 56 %, `&H8C&` is 45 % and `&H6A&` is 58 %.
 - Vertical (9:16) sizes are in a 1080x1920 frame. Long-form sizes are in a 1920x1080 frame, scaled up to 4K at compose.
 
+
+> **Decided by Dan on 2026-12-02 (overrides this file where they differ):** hook montage = soft sunset flash + quiet camera click; 8-10 well-timed, intentional, soft SFX per Short; Shorts question opener 2.8 s; every Public Sans caption = white, occasional yellow on important words, soft black outline / very soft shadow (book-doc included). See SKILL.md.
+
 ## Contents
 0. [Global rules (all text)](#0-global-rules-all-text)
 1. [Monk captions (Public Sans, Shorts)](#1-monk-captions-public-sans-shorts)

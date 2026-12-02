@@ -183,7 +183,7 @@ Then build a **60-90 s sample** (Checkpoint A) and get his yes before the full r
 ## 10. Captions: `full_caps.py`
 
 - Every spoken word, as phrases.
-- Style: **Public Sans Italic 47 px (1080 space), cream #FFFBE6, key words in yellow**, no box, soft entrance, bottom centre.
+- Style: **Public Sans Italic 47 px (1080 space), pure white #FFFFFF, yellow #FFE300 occasionally on important words, soft black outline / very soft shadow** (Dan 2026-12-02; cream is retired), no box, soft entrance, bottom centre.
 - Words are the large-v3 list of each raw clip, keeping exactly the words whose middle lies inside a kept segment.
 - A spelling map fixes names and apps (Alipay, Amap, DiDi, Pudong, Bund, QR, ...).
 - Lint for doubled words. The long Whisper pass invents them, so confirm each with a local large-v3 probe before cutting audio.

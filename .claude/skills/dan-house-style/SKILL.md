@@ -35,15 +35,16 @@ Approved finals per format are listed in `library/REFERENCES.md`. Compare agains
   - **Archivo Expanded Black** (wdth 125, wght 900): every giant word. Never stretched Bodoni.
 
 **Subtitles: captions premium v5 (2026-11-28, all videos)**
-- Pure white with #FFE300 key words.
-- No outline and no hard shadow, only a soft blurred drop shadow. No box, glow or halo behind them.
+- **Public Sans captions (every format, Dan 2026-12-02):** pure white #FFFFFF, yellow #FFE300 only occasionally on the important words, and a soft black outline / very soft shadow: a thin blurred dark edge that lifts the letters, never a hard stroke or heavy drop shadow.
+- Civilian YU-Helvetica/Bodoni captions: no outline, only a soft blurred drop shadow. No box, glow or halo behind any caption.
 - Phrases are set by meaning and never end on a dangling word. Each line stays under 690 px.
 - The text says exactly the spoken words, on their spoken time, taken from this piece's own cut voice.
 - Motion: a soft blur-in, the line breathes 2 %, key phrases settle from 112 %, and the phrase blurs out.
 - No glitch, scan boxes, corner ticks or marker sweeps on captions.
 
 **Captions by format**
-- **Monk/interview Shorts:** Public Sans Italic 64 at (540, 1628), bottom-centred. The whole phrase appears on its first word.
+- **Monk/interview Shorts:** Public Sans Italic 64 at (540, 1628), bottom-centred, white with occasional yellow, soft black outline / very soft shadow. The whole phrase appears on its first word.
+- **Book-doc and long-form subtitles:** Public Sans Italic 47 (1080 space), same white / occasional yellow / soft outline look (book-doc's hard drop shadow is retired, 2026-12-02).
 - **Civilian Shorts:** YU-Helvetica 88 (ScaleX 94, spacing -5), Bodoni-H 138 (ScaleY 112) or Bodoni 72 110, top at y 1215. Every word fades in on its own onset.
 - **Guided meditations:** one huge lowercase "negative" Metropolis word at a time.
 
@@ -93,8 +94,9 @@ Approved finals per format are listed in `library/REFERENCES.md`. Compare agains
 **Sound**
 - Cleaned close voice.
 - One drum-free DAN SOUNDTRAX bed: Shorts about 7.5 dB under the voice, through the outro.
-- 8-16 varied, tamed SFX, never the same one twice in a row, no per-caption pops, and no SFX over the welcome clip.
-- **Hook:** sunset flash plus camera click between lines, then a flare into the welcome clip.
+- **SFX (Dan 2026-12-02):** 8-10 per Short, soft and tamed, each well-timed on a deliberate moment (a cut, a graphic, a stressed word), never filler, never the same one twice in a row, no per-caption pops, and no SFX over the welcome clip.
+- **Hook montage (Dan 2026-12-02):** a soft sunset flash plus a quiet camera click between lines, easy on the SFX (no extra whooshes), then the flare riser into the welcome clip.
+- **Question opener (Shorts):** 2.8 s (kicker, yellow rule, giant Archivo question), then a clean cut into the answer.
 - **Loudness:** Shorts -15 LUFS with true peak ≤ -1.5 dBTP. Long-form about -16 to -18 LUFS with true peak ≤ -1 dBTP.
 
 **Structure**
@@ -118,16 +120,18 @@ Approved finals per format are listed in `library/REFERENCES.md`. Compare agains
 - Finals go to `out/<date>/pending/<SET>/` and are never posted automatically.
 - Each fix round goes to a new Drive subfolder `<SET> V<n>` as `<n> <Title> V<n>.mp4`.
 
-## Open decisions (sources disagree and Dan has not settled them; ask him, don't guess)
-1. **Montage transitions:** sunset flash + camera click (2026-11-08 rule, masterpiece template, book-doc intro) or flare streak + whoosh with no clicks (Temple r3, 2026-11-25)?
-2. **Corner ticks:** banned on captions (11-28) but part of the approved book-doc panels and dividers. Read so far as "captions only".
-3. **SFX per Short:** the rule says 12-16; the V3 interview Shorts use 8-10, plus a riser and 3 outro hits.
-4. **Soft-shadow opacity:** the note says about 40-45 %; the code uses 45-60 % depending on the line.
-5. **Question opener length:** 6-7 s (11-09) or 2.8 s (V3, not yet reviewed)?
-6. **Outro and brand chips:** still laid out on the old x 476 centre. Check the outro render centring.
-7. **v5 coverage:** book-doc subtitles still use a hard drop shadow with no breathe. Meditation captions are their own system.
-8. **Long-form music level:** about 13 LU under the voice in the docs, 10.5 LU in the Shanghai code.
-9. **Drum-free beds:** CHERUBIM, DARKEST HOUR and SKY DADDY are labelled "rhythmic" but were used as beds.
+## Decided by Dan on 2026-12-02 (these override anything older in references/)
+1. **Montage transitions:** sunset flash + camera click, soft and easy on the SFX. The Temple r3 flare-streak + whoosh variant is retired; the flare riser into the welcome clip stays.
+2. **SFX per Short:** 8-10 is right, as long as every one is well-timed, intentional and soft.
+3. **Question opener in Shorts:** 2.8 s.
+4. **All Public Sans captions** (Shorts, long-form, book-doc): white, yellow occasionally on important words, soft black outline / very soft shadow. This also settles the shadow-opacity question and moves book-doc subtitles off the hard drop shadow.
+
+## Still open (sources disagree; ask Dan, don't guess)
+1. **Corner ticks:** banned on captions (11-28) but part of the approved book-doc panels and dividers. Read so far as "captions only".
+2. **Outro and brand chips:** still laid out on the old x 476 centre. Check the outro render centring.
+3. **Meditation captions:** their own Metropolis "negative" system, outside v5.
+4. **Long-form music level:** about 13 LU under the voice in the docs, 10.5 LU in the Shanghai code.
+5. **Drum-free beds:** CHERUBIM, DARKEST HOUR and SKY DADDY are labelled "rhythmic" but were used as beds.
 
 Each reference file ends with its full contradictions and gaps section.
 

@@ -80,7 +80,7 @@ Clip with `shorts_slate.py` (windows), `shorts_analyse.py` (heads, lip motion), 
 
 - Each monk gets the full vertical frame when talking, and **only the speaker is shown while he talks** (Dan 2026-12-01: never cut to the silent listener). Reactions appear only in the rounded square two-shot card (1036x998 at 22,412, r48), placed at speaker changes in a real pause. A one-speaker Short has no speaker change, so give it cards and reactions by hand (`EXTRA_CARDS`, `EXTRA_REACT`).
 - Big word: Bodoni fitted to width 780, which measures roughly 95-130 px of margin each side. At 980 and 860 it clipped or sat too near the edge for Dan.
-- Opening question: print style, not plain text. Bodoni-H set-up line, one giant print word that slams in with a light streak and a white-to-yellow ink wipe, a shine pass, held 6-7 s on one slow-push shot (`vhook2`). Dan could not read the old 3-second caps version.
+- Opening question: print style, not plain text. Bodoni-H set-up line, one giant print word that slams in with a light streak and a white-to-yellow ink wipe, a shine pass, on one slow-push shot (`vhook2`). Hold: 2.8 s in Shorts, then a clean cut into the answer (Dan 2026-12-02; the 6-7 s hold is retired). Dan could not read the old 3-second caps version.
 - Subtitles are Public Sans Italic 56 px on interview Shorts (Dan asked for larger than the 42 px rail).
 - When Dan says "YouTube channel", the long-form print subscribe card plays on his chest with a YouTube sticker and the cursor click on the word (`vsub`).
 - A big word owns its slot: B-roll gives way to it. Shots under half a second merge into a neighbour. Otherwise a slot can shrink to a 14-frame word or a 3-frame flash.

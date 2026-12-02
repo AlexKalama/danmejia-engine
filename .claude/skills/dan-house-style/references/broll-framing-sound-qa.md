@@ -9,6 +9,9 @@ Nothing here is invented. Where sources disagree, the newest rule wins and the o
   - Line numbers were taken from Claude's memory copy of each rule; in `library/lessons/` they can be one lower.
 - "V3" means the current approved build of the interview Shorts: `edits/expand-mind/`, 2026-12-01. Dan's review of V3 is still pending (`edits/expand-mind/HANDOFF.md:31`).
 
+
+> **Decided by Dan on 2026-12-02 (overrides this file where they differ):** hook montage = soft sunset flash + quiet camera click; 8-10 well-timed, intentional, soft SFX per Short; Shorts question opener 2.8 s; every Public Sans caption = white, occasional yellow on important words, soft black outline / very soft shadow (book-doc included). See SKILL.md.
+
 ## Contents
 1. [B-roll](#1-b-roll)
 2. [Framing](#2-framing)

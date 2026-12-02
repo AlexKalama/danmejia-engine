@@ -40,7 +40,7 @@ A visual beat every 4-6 s, a bigger scene change every 2-4 min, a recurring moti
 - Styles: `big` (YU-Helvetica white set-up + Bodoni-H yellow key word), `giant` (Archivo print words, thesis lines), `quote` (two-line Bodoni italic), `stack` (words stacking, each on its spoken word). On-screen words are his exact words ("mentally somewhere else", not "elsewhere"); reword only when he misspoke. Alpha overlays (`.mov`) composed over the shots.
 
 ## Subtitles (`caps.py`)
-- Public Sans Italic 47, #FFFBE6, soft shadow, centred at y 928 (1920x1080 space, scaled in the 4K compose), lower-case phrases, sentence-aware breaks; key words yellow (`KEY`); proper nouns capitalised. Hidden while a full-frame graphic, divider or text overlay is on screen.
+- Public Sans Italic 47, pure white #FFFFFF, soft black outline / very soft shadow (Dan 2026-12-02; cream #FFFBE6 and the hard drop shadow are retired), centred at y 928 (1920x1080 space, scaled in the 4K compose), lower-case phrases, sentence-aware breaks; key words yellow (`KEY`); proper nouns capitalised. Hidden while a full-frame graphic, divider or text overlay is on screen.
 
 ## Sound (`mix.py`)
 - One drum-free DAN SOUNDTRAX bed per act, picked with an HPSS percussion scan (ep 1: DARKEST HOUR, Lemon Voltage, COUSIN, Organlight Silences, WINGS TO FRY, SKY DADDY at -27.5 .. -30.5 LUFS before the mix), crossfaded in pauses, ducked under the voice, +2.5 dB swells at the turns (promise → "Hey, I'm Dan", "This is your life", the close).

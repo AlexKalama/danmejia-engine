@@ -40,7 +40,7 @@ Overlay each `c<k>.mov` at its `t` (ffmpeg `setpts=PTS-STARTPTS+t/TB`, `overlay=
 ffmpeg -v error -ss <t+1.1> -i "<final>.mp4" -frames:v 1 -vf "drawbox=x=64:y=288:w=824:h=960:color=yellow@0.6:t=3,drawbox=x=888:y=0:w=192:h=1920:color=red@0.25:t=fill,drawbox=x=0:y=0:w=1080:h=288:color=red@0.25:t=fill,scale=-2:800" chip<k>.png
 ```
   Inside the box, straight, small, on the word, not over his face or a caption, the right logo.
-- Chips per Short ≤ 4, total SFX still 12-16.
+- Chips per Short ≤ 4, total SFX still 8-10 (Dan 2026-12-02).
 - Captions and graphics: nothing above y 288 or right of x 888 on any frame (check the contact sheet with the boxes drawn).
 
 ## 6. Rules and why

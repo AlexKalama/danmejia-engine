@@ -1,6 +1,6 @@
 ---
 name: sfx-variety-no-spam
-description: Dan's SFX rules for Shorts - no spammed pop-ins/whooshes, ~12-15 varied events, HUD/sci-fi/riser/glitch from his packs; planner lives in tools/sfx_plan.py
+description: Dan's SFX rules for Shorts - no spammed pop-ins/whooshes, 8-10 well-timed intentional events (2026-12-02), HUD/sci-fi/riser/glitch from his packs; planner lives in tools/sfx_plan.py
 metadata:
   type: feedback
 ---
@@ -13,3 +13,5 @@ After Great Wall v7 he said the pop-in sound and the whoosh were overused (42 te
 
 **Why:** he heard the same pop/whoosh on every caption and card and called it overdone.
 **How to apply:** use the planner for every new Short; extend its palette lists rather than adding per-caption sounds. See [[broll-context-and-sound-design]], [[great-wall-shorts-pipeline-v6]].
+
+**Dan 2026-12-02:** 8-10 SFX per Short is fine (replaces the 12-16 count), as long as every one is well-timed and intentional: each lands on a deliberate moment (a cut, a graphic, a stressed word), never filler. Keep them soft.

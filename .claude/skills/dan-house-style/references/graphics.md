@@ -7,6 +7,9 @@ Path prefixes:
 
 Precedence rule used in this file: when two sources disagree, the newer dated rule wins and the old one is marked **SUPERSEDED**.
 
+
+> **Decided by Dan on 2026-12-02 (overrides this file where they differ):** hook montage = soft sunset flash + quiet camera click; 8-10 well-timed, intentional, soft SFX per Short; Shorts question opener 2.8 s; every Public Sans caption = white, occasional yellow on important words, soft black outline / very soft shadow (book-doc included). See SKILL.md.
+
 ## Contents
 1. [The one rule: book-doc kit is the house style](#1-the-one-rule)
 2. [Palette](#2-palette)

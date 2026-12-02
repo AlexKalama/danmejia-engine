@@ -90,7 +90,7 @@ These are the ones Dan has caught most often.
   - The giant word sits **behind** his head.
   - A sunset flash and a click between lines, then a flare into the welcome clip, with no SFX over the welcome clip.
 - **Graphics explain, they don't decorate.** Black and yellow, moving premium icons, in the side thirds or top band, never over Dan, and only after the spoken idea completes.
-- **Captions on every word:** Public Sans Italic, cream, yellow key words. Lint doubles against a second transcript.
+- **Captions on every word:** Public Sans Italic, pure white, yellow occasionally on important words, soft black outline / very soft shadow (Dan 2026-12-02). Lint doubles against a second transcript.
 - **QA before sending, always:**
   - shot rate and frame asserts
   - black and freeze scan

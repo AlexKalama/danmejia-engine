@@ -25,3 +25,5 @@ Dan's review of the monk Q&A Shorts N1-N7 (2026-11-23):
 - Cut-outs must be clean and steady: BiRefNet on a 1080x1080 square (never squash the 9:16 frame into its 1024 square), keys every 2 frames + 3-frame median (mq.clean_alphas).
 - Never clip a word: pause trims keep 0.26 s after the last word; window ends checked for loud edges.
 - Screen time: B-roll >= 2.5 s, graphics >= 4 s, no sub-second slivers anywhere (build.py asserts; book-doc shorts/build.py merges slivers < 1 s). B-roll never runs past its clip end (freeze) and is face-centred.
+
+**Dan 2026-12-02:** the question opener in Shorts is **2.8 s** (kicker, yellow rule, giant Archivo question, then a clean cut into the answer). This replaces the 6-7 s hold from the night Shorts.

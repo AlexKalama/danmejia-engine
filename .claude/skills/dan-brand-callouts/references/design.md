@@ -23,7 +23,7 @@ When Dan names an app or a company ("order an Uber", "pay with Alipay"), the vie
 | 0.42-0.97 | one light sheen crosses the tile |
 | hold | the chip breathes: 4 px float, sine, never stops while it holds |
 | last 0.28 | lifts 10 px, scales to 0.97, blurs 8 px and fades (power2.in) |
-Sound: one quiet HUD "Select" (-7 dB, tamed), alternating 01/02/03, counted inside the Short's 12-16 SFX. Never a whoosh, never a pop on every chip.
+Sound: one quiet HUD "Select" (-7 dB, tamed), alternating 01/02/03, counted inside the Short's 8-10 SFX (Dan 2026-12-02). Never a whoosh, never a pop on every chip.
 
 ## Timing rules
 - Lands on the brand's first spoken word (-0.08 s) and holds to the end of that sentence: min 1.8 s, max 3.2 s.

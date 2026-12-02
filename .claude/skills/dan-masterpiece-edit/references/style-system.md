@@ -56,10 +56,10 @@ This collects every style rule Dan has set from October to November 2026. Each r
 
 ## 4. Captions
 
-- **Long-form (every kind):** Public Sans Italic, about 47 px in 1080 space, cream #FFFBE6, key words in yellow, on every spoken word, as phrases, bottom centre, no box, no hard shadow.
-- **Monk Shorts:** Public Sans Italic 56, #FDF0CE, thin outline plus a soft shadow, lines up to about 730 px.
+- **Long-form (every kind):** Public Sans Italic, about 47 px in 1080 space, pure white #FFFFFF, yellow occasionally on important words, soft black outline / very soft shadow (Dan 2026-12-02), on every spoken word, as phrases, bottom centre, no box, no hard shadow.
+- **Monk Shorts:** Public Sans Italic 64 (56 read too small, 2026-11-29), pure white with occasional yellow key words, soft black outline / very soft shadow (2026-12-02), lines up to about 730 px.
   - At most one caps opening hook and 1-2 giant words.
-  - The opening question is print style: Bodoni-H set-up line plus one giant Archivo word, held 6-7 s.
+  - The opening question is print style: Bodoni-H set-up line plus one giant Archivo word. Shorts: 2.8 s, then a clean cut into the answer (Dan 2026-12-02; the old 6-7 s hold is retired).
 - **Civilian Shorts:** dynamic text on every word.
   - White YU-Helvetica about 85 px at -0.066 em.
   - Yellow Bodoni-H Bold Italic about 120 px at -0.09 em on a second line.
@@ -140,7 +140,7 @@ This collects every style rule Dan has set from October to November 2026. Each r
   - Dark and low: glitch, HUD, flare and dark risers, low whooshes, sub drops, reverse sweeps, soft impacts.
   - None of these: bells (outside a Short's outro), sparkles, pops, button chirps, or per-caption pops.
   - Every effect is tamed (`sfx_tame`: -5 dB, ≤ -16 dBFS peak, ≤ -25 dBFS RMS) and felt, never louder than the voice.
-  - Amount: Shorts get about 12-16 per 85 s, never the same one twice in a row. In the montage, any one effect is used 2-3 times at most.
+  - Amount: Shorts get 8-10, each well-timed and intentional on a deliberate moment, kept soft (Dan 2026-12-02; was 12-16), never the same one twice in a row. In the montage, any one effect is used 2-3 times at most.
   - Align each effect's loudest moment to its visual hit.
 - **Loudness:**
   - Long-form about -15.8 to -18 LUFS, true peak ≤ -1 dBTP.

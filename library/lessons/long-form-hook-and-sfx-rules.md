@@ -16,3 +16,5 @@ metadata:
 **How to apply:** default for every monk long-form; see [[interview-longform-recipe]], [[video-structure-intro-outro]], [[motion-graphics-references]].
 
 **v4 notes (2026-11-09):** big-type beats must land together (dim, Bodoni line, punch word within 0.3 s), never a long gap that exposes the cut-out. Body music: one continuous drum-free bed starting the frame after the welcome clip; scan the whole track for beats in 10 s windows (Storyblocks plan doesn't include music; ElevenLabs Music v2.5 via Higgsfield makes 10 min, about 87 credits). Keep all relevant information in the edit; remove a question when the answer has moved on. The whole recipe is now the `dan-cinematic-edit` skill.
+
+**Dan 2026-12-02 (settles the Temple r3 flare/whoosh variant):** montage transitions stay the **sunset flash + camera click**, done softly and easy on the SFX (a quiet click, gentle flash, no extra whooshes between lines). The flare riser into the welcome clip stays.

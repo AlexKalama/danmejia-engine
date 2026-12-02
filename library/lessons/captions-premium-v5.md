@@ -32,3 +32,5 @@ Dan, on the Temple of Truth Shorts (2026-11-28), "the font thing goes to all vid
 - A `[fix]` display word (e.g. [reap] for Whisper's "leave") times to the NEXT real word, 0.36 s late: pin it `[reap@t]`.
 - The first words of the answer right after the question opener were 0.4 s late (Whisper compressed "I started my" onto one burst): pin `[I@t]`. Check every answer start.
 - Hidden spoken words ({Okay.}) that are clear speech should be shown.
+
+**Dan 2026-12-02 (all Public Sans captions, every format, long-form, Shorts, book-doc):** pure white #FFFFFF text, yellow #FFE300 only *occasionally* on the important words, plus a **soft black outline / very soft shadow**: a thin, blurred dark edge that just lifts the letters off the picture, never a hard stroke or a heavy drop shadow. This settles the open "shadow opacity" and "book-doc hard shadow" questions: book-doc subtitles move to this look too. (The YU-Helvetica/Bodoni civilian captions keep the soft blur shadow above.)
